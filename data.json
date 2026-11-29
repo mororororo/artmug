@@ -42,29 +42,38 @@
       {
         "items": [
           {
+            "src": "images/p-mx1ydry9sdi9.webp",
+            "alt": "",
+            "nick": "아티님",
+            "platforms": [
+              "치지직"
+            ],
+            "link": "https://chzzk.naver.com/f31b4d1066b0fad10a86e0cc416c74d0"
+          },
+          {
+            "src": "images/p-mx1yekdlvmny.webp",
             "alt": "",
             "nick": "류설히님",
             "platforms": [
               "치지직"
             ],
-            "src": "images/p-mwbux4nu9arr.webp",
             "link": "https://chzzk.naver.com/01019087f12d3244000ba0f794dd999c"
           },
           {
+            "src": "images/p-mx1yf0ba1brq.webp",
             "alt": "",
             "nick": "유르밍님",
             "platforms": [
               "치지직",
               "SOOP"
             ],
-            "src": "images/p-mwbuxducxniu.webp",
             "link": "https://chzzk.naver.com/bdf93e882bfdee135e110b2fcc7061f2"
           },
           {
+            "src": "images/p-mx1yf27vbj6x.webp",
             "alt": "",
             "nick": "오묘(예정)님",
             "platforms": [],
-            "src": "images/p-mwbuxfhctlx0.webp",
             "link": ""
           },
           {
@@ -80,15 +89,6 @@
             "src": "images/p-mwd5u0moh0sf.webp",
             "alt": "",
             "nick": "사쿠라노 코이누님",
-            "platforms": [
-              "치지직"
-            ],
-            "link": ""
-          },
-          {
-            "src": "images/p-mwd5u3qdmi8g.webp",
-            "alt": "",
-            "nick": "설나람님",
             "platforms": [
               "치지직"
             ],
