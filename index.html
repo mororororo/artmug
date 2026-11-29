@@ -3248,6 +3248,7 @@ a.g-tag{cursor:pointer;transition:color .2s}
   function extSend(msg) {
     if (!inFrame) return;
     msg.leuin = 'remote';
+    try { if (ext && ext.closed) { ext = null; document.body.classList.remove('ext-remote'); } } catch (e) { ext = null; }
     var targets = ext ? [ext] : [];
     if (!ext) { try { for (var i = 0; i < parent.frames.length; i++) if (parent.frames[i] !== window) targets.push(parent.frames[i]); } catch (e) {} }
     targets.forEach(function (w) { try { w.postMessage(msg, location.origin); } catch (e) {} });
@@ -3271,7 +3272,9 @@ a.g-tag{cursor:pointer;transition:color .2s}
         if (d.w > 60) { ext = e.source; document.body.classList.add('ext-remote'); extMenu(); }
         else if (e.source === ext) { ext = null; document.body.classList.remove('ext-remote'); }
         setTimeout(function () { fitFrame(); moveInd(); }, 50);
-      } else if (e.source === ext) {
+      } else if (d.t === 'go' || d.t === 'top') {
+        /* 예전 리모컨이 지워지고 새 리모컨이 바로 누른 경우에도 이동하도록 보낸 창을 리모컨으로 등록 */
+        if (e.source !== ext) { ext = e.source; document.body.classList.add('ext-remote'); extMenu(); }
         if (d.t === 'go') goTo(d.id);
         else if (d.t === 'top') { paintActive(0); lockFor(smoothTo(0)); }
       }

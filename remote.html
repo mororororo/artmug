@@ -45,11 +45,14 @@ ul{list-style:none}
   'use strict';
   var remote = document.getElementById('remote'), list = document.getElementById('list');
   var ind = document.getElementById('ind'), topBtn = document.getElementById('topBtn');
-  var main = null, links = [], active = 0, hover = -1, built = '';
+  var main = null, links = [], active = 0, hover = -1, built = '', pending = null;
 
   function send(w, msg) { msg.leuin = 'remote'; try { w.postMessage(msg, location.origin); } catch (e) {} }
+  /* 연결된 본문 창이 아직 살아 있는지 : 아트머그가 예전 본문 iframe 을 지우면 그 창은 닫힘(closed) 상태가 됨 */
+  function alive(w) { try { return !!w && !w.closed; } catch (e) { return false; } }
   function hello() {
     var msg = { t: 'hello', w: window.innerWidth };
+    if (main && !alive(main)) main = null;   /* 지워진 예전 본문에 붙어 있으면 끊고 다시 찾기 */
     if (main) { send(main, msg); return; }
     try { for (var i = 0; i < parent.frames.length; i++) if (parent.frames[i] !== window) send(parent.frames[i], msg); } catch (e) {}
   }
@@ -102,7 +105,8 @@ ul{list-style:none}
       a.addEventListener('click', function (e) {
         e.preventDefault();
         active = k; move();
-        if (main) send(main, { t: 'go', id: items[k].id });
+        if (alive(main)) send(main, { t: 'go', id: items[k].id });
+        else { main = null; pending = { t: 'go', id: items[k].id }; hello(); }
       });
       a.addEventListener('mouseenter', function () { hover = k; move(); });
     });
@@ -114,7 +118,8 @@ ul{list-style:none}
     if (topBtn.target === '_top') return;      /* 아트머그 글 주소가 있으면 글 맨 위로 이동 */
     e.preventDefault();
     active = 0; move();
-    if (main) send(main, { t: 'top' });
+    if (alive(main)) send(main, { t: 'top' });
+    else { main = null; pending = { t: 'top' }; hello(); }
   });
 
   window.addEventListener('message', function (e) {
@@ -125,6 +130,8 @@ ul{list-style:none}
        잠깐 함께 열려 'hello' 를 보내는데, 그걸 본문으로 착각하면 메뉴를 영영 못 받음 (리모컨이 사라지던 원인) */
     if (d.t !== 'menu' && d.t !== 'state') return;
     main = e.source;
+    /* 다시 연결되기 전에 누른 메뉴가 있으면 지금 보냄 */
+    if (pending) { send(main, pending); pending = null; }
     if (d.t === 'menu') {
       build(d.items || []);
       if (d.post) { topBtn.href = d.post.split('#')[0] + '#'; topBtn.target = '_top'; }
@@ -142,6 +149,8 @@ ul{list-style:none}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { move(true); });
   /* 본문 iframe 이 늦게 열리는 경우를 대비해 연결될 때까지 몇 번 더 인사 */
   var tries = 0, t = setInterval(function () { if (main || ++tries > 20) { clearInterval(t); return; } hello(); }, 500);
+  /* 연결된 본문이 나중에 지워져도(예전 iframe 정리) 새 본문을 다시 찾아 연결 */
+  setInterval(function () { if (main && !alive(main)) { main = null; hello(); } }, 1000);
 })();
 </script>
 </body>
