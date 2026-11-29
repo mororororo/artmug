@@ -854,6 +854,18 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
     }));
   }
 
+  /* 이미지 교체 : 글·플랫폼·링크·태그 등은 그대로 두고 그림 파일만 바꿈 */
+  function replaceBtn(it, accept, label) {
+    var f = h('input', { type: 'file', accept: accept, style: 'display:none', onchange: function (e) {
+      var file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
+      busy++; setStatus('이미지 처리 중…', '');
+      processImage(file).then(function (r) {
+        pending[r.path] = { blob: r.blob, url: r.url }; it.src = r.path;
+        busy--; touch(); render();
+      }, function (er) { busy--; setStatus(er.message, 'err'); render(); });
+    } });
+    return h('span', { style: 'display:contents' }, [h('button', { type: 'button', class: 'btn sm', text: label || '이미지 교체', onclick: function () { f.click(); } }), f]);
+  }
   function gallery(items, key, rig, cat) {
     var sel = Math.min(iSel[key] || 0, Math.max(0, items.length - 1)); iSel[key] = sel;
     var it = items[sel];
@@ -887,6 +899,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
       file
     ]);
     if (it) {
+      tl.appendChild(replaceBtn(it, 'image/*', it.src ? '이미지 교체' : '이 칸에 이미지 넣기'));
       tl.appendChild(h('button', { type: 'button', class: 'btn sm', text: '◀ 앞으로', onclick: function () { if (sel > 0) { var t = items[sel]; items[sel] = items[sel - 1]; items[sel - 1] = t; iSel[key] = sel - 1; touch(); render(); } } }));
       tl.appendChild(h('button', { type: 'button', class: 'btn sm', text: '뒤로 ▶', onclick: function () { if (sel < items.length - 1) { var t = items[sel]; items[sel] = items[sel + 1]; items[sel + 1] = t; iSel[key] = sel + 1; touch(); render(); } } }));
       tl.appendChild(h('button', { type: 'button', class: 'btn sm danger', text: '이 작업물 삭제', onclick: function () { if (!confirm('이 작업물을 삭제할까요?')) return; items.splice(sel, 1); iSel[key] = Math.max(0, sel - 1); touch(); render(); } }));
@@ -1076,7 +1089,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
           h('input', { type: 'text', value: it.group || '', placeholder: '묶음 이름 (예: 퀄리티업 · 이어진 같은 이름끼리 한 상자, 비우면 묶지 않음)', 'aria-label': (i + 1) + '번 묶음',
             oninput: function (e) { it.group = e.target.value; touch(); } })
         ]),
-        tools(cur.items, i, (i + 1) + '번 움짤')
+        (function () { var t = tools(cur.items, i, (i + 1) + '번 움짤'); t.insertBefore(replaceBtn(it, 'image/gif,.gif,image/*,video/mp4,.mp4,video/webm,.webm', '교체'), t.firstChild); return t; })()
       ]));
     });
     if (!cur.items.length) list.appendChild(h('p', { class: 'hint', style: 'margin:0', text: '등록된 움짤이 없습니다.' }));
