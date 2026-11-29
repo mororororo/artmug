@@ -1359,6 +1359,18 @@ a.g-tag{cursor:pointer;transition:color .2s}
 (function () {
   'use strict';
 
+  /* 이미지·영상 안전장치 : images/ 파일이 아직 GitHub Pages 에 반영되지 않았거나 '없음' 응답이 캐시돼
+     깨질 때, 저장소 원본(raw) 주소로 한 번 더 불러옵니다. (img·video 모두, 나중에 만든 요소도 적용) */
+  var RAW = 'https://raw.githubusercontent.com/mororororo/artmug/main/';
+  document.addEventListener('error', function (e) {
+    var el = e.target, tag = el && el.tagName;
+    if (tag !== 'IMG' && tag !== 'VIDEO') return;
+    var src = el.getAttribute('src') || '';
+    var m = src.match(/^(?:\.\/)?(images\/[^?#]+)(#.*)?$/);
+    if (!m) return;          /* raw 주소는 images/ 로 시작하지 않으므로 한 번만 재시도됨 */
+    el.setAttribute('src', RAW + m[1] + '?t=' + Date.now() + (m[2] || ''));
+  }, true);
+
   var D = window.LEUIN_DEFAULTS || {};
   var inFrame = (window.top !== window.self);
   if (inFrame) { document.body.classList.add('inframe'); document.documentElement.classList.add('inframe'); }

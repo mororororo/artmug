@@ -807,7 +807,31 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
     return r;
   }
   function ytId(u) { var m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : ''; }
-  function srcOf(it) { return pending[it.src] ? pending[it.src].url : it.src; }
+  function srcOf(it) { return mediaSrc(it.src); }
+  /* 화면에 보여 줄 주소 : 저장 전 새 이미지 → 내 PC 미리보기,
+     방금 저장한 이미지(20분 이내) → GitHub Pages 반영 전이라도 바로 보이도록 해당 커밋의 raw 주소.
+     (Pages 반영 전에 주소를 불러 버리면 '없는 파일' 응답이 캐시돼 한동안 깨져 보일 수 있어서 피함) */
+  var RECENT_KEY = 'artmug-admin-recent-v1';
+  function recentMap() {
+    var m = {}, now = Date.now();
+    try { m = JSON.parse(localStorage.getItem(RECENT_KEY) || '{}') || {}; } catch (e) { m = {}; }
+    Object.keys(m).forEach(function (k) { if (!m[k] || now - m[k].t > 20 * 60 * 1000) delete m[k]; });
+    return m;
+  }
+  function markRecent(paths, sha) {
+    var m = recentMap(), now = Date.now();
+    paths.forEach(function (p) { m[p] = { sha: sha, t: now }; });
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+  function mediaSrc(src) {
+    if (!src) return '';
+    if (pending[src]) return pending[src].url;
+    if (/^images\//.test(src)) {
+      var r = recentMap()[src];
+      if (r && r.sha) { var c = getCfg(); return 'https://raw.githubusercontent.com/' + c.owner + '/' + c.repo + '/' + r.sha + '/' + src; }
+    }
+    return src;
+  }
   /* 방송 플랫폼 : 여러 개 선택 가능 (platforms 배열). 예전의 platform 한 개 값은 배열로 옮김 */
   function platsOf(it) {
     if (!Array.isArray(it.platforms)) { it.platforms = it.platform ? [it.platform] : []; }
@@ -959,7 +983,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
       var th = h('div', { class: 'rthumb' });
       function paintThumb() {
         th.innerHTML = '';
-        var id = ytId(it.video), src = id ? 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg' : (it.src ? (pending[it.src] ? pending[it.src].url : it.src) : '');
+        var id = ytId(it.video), src = id ? 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg' : mediaSrc(it.src);
         if (src) th.appendChild(h('img', { src: src, alt: '' }));
         else th.textContent = it.video ? '주소 확인' : '영상 없음';
       }
@@ -1040,7 +1064,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
     var list = h('div', { class: 'rlist' });
     cur.items.forEach(function (it, i) {
       var th = h('div', { class: 'rthumb sq' });
-      var tsrc = it.src ? (pending[it.src] ? pending[it.src].url : it.src) : '';
+      var tsrc = mediaSrc(it.src);
       if (tsrc && /\.(mp4|webm|mov)$/i.test(it.src)) th.appendChild(h('video', { src: tsrc, muted: true, autoplay: true, loop: true, playsinline: true }));
       else if (tsrc) th.appendChild(h('img', { src: tsrc, alt: '' })); else th.textContent = '이미지 없음';
       list.appendChild(h('div', { class: 'rrow' }, [
@@ -1072,7 +1096,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
     var P = S.platforms, box = h('div', { class: 'plats' });
     ILL_PLATS.forEach(function (n) {
       var src = P.logos[n], im = h('div', { class: 'im' });
-      if (src) im.appendChild(h('img', { src: pending[src] ? pending[src].url : src, alt: n })); else im.textContent = '로고 없음 (글자로 표시)';
+      if (src) im.appendChild(h('img', { src: mediaSrc(src), alt: n })); else im.textContent = '로고 없음 (글자로 표시)';
       var file = h('input', { type: 'file', accept: 'image/*', style: 'display:none', onchange: function (e) {
         var f = e.target.files[0]; e.target.value = ''; if (!f) return;
         busy++; setStatus('로고 처리 중…', '');
@@ -1224,26 +1248,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
       fr.readAsDataURL(blob);
     });
   }
-  function getSha(c, path) {
-    return api('GET', '/contents/' + path + '?ref=' + encodeURIComponent(c.branch)).then(function (r) {
-      if (r.status === 200) return r.json().then(function (j) { return j.sha; });
-      if (r.status === 404) return undefined;
-      throw new Error(explain(r.status));
-    });
-  }
   function wait(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
-  /* 저장 : 매번 최신 sha 를 받아서 저장하고, 그 사이 다른 저장이 끼어들어 충돌하면 최신 sha 로 최대 4번 다시 시도 */
-  function putFile(c, path, b64, msg, withSha, tries) {
-    tries = tries || 0;
-    return getSha(c, path).then(function (sha) {
-      var body = { message: msg, content: b64, branch: c.branch };
-      if (sha) body.sha = sha;
-      return api('PUT', '/contents/' + path, body).then(function (r) {
-        if ((r.status === 409 || r.status === 422) && tries < 4) return wait(700 * (tries + 1)).then(function () { return putFile(c, path, b64, msg, withSha, tries + 1); });
-        if (!r.ok) throw new Error(explain(r.status));
-      });
-    });
-  }
   function usedSrcs() {
     var all = [];
     S.gallery.illustration.forEach(function (c) { c.items.forEach(function (i) { all.push(i.src); }); });
@@ -1256,6 +1261,49 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
     /* 월 라벨 공백 정리 등 가벼운 정리 */
     S.slots.months.forEach(function (m) { delete m.status; m.label = String(m.label || '').trim(); m.total = Math.max(0, parseInt(m.total, 10) || 0); m.booked = Math.min(m.total, Math.max(0, parseInt(m.booked, 10) || 0)); });
   }
+  /* 이미지 + data.json 을 '커밋 하나'로 한 번에 저장 (Git Data API)
+     예전처럼 파일마다 따로 커밋하면 GitHub Pages 배포가 여러 번 겹쳐 취소되거나,
+     data.json 이 이미지보다 먼저 보이는 순간이 생겨 새 이미지가 깨져 보였음. */
+  function gitJson(method, path, body) {
+    return api(method, path, body).then(function (r) {
+      if (!r.ok) { var e = new Error(explain(r.status)); e.status = r.status; throw e; }
+      return r.json();
+    });
+  }
+  function commitAll(c, paths, json) {
+    var blobs = {}, n = 0;
+    function upBlobs() {
+      return paths.reduce(function (p, path) {
+        return p.then(function () {
+          if (blobs[path]) return;
+          n++; setStatus('이미지 올리는 중… (' + n + '/' + paths.length + ')', '');
+          return blobB64(pending[path].blob).then(function (b64) {
+            return gitJson('POST', '/git/blobs', { content: b64, encoding: 'base64' });
+          }).then(function (j) { blobs[path] = j.sha; });
+        });
+      }, Promise.resolve());
+    }
+    function attempt(tries) {
+      var ref = '/git/refs/heads/' + encodeURIComponent(c.branch), head;
+      setStatus('data.json 저장 중…', '');
+      return gitJson('GET', '/git/ref/heads/' + encodeURIComponent(c.branch)).then(function (j) {
+        head = j.object.sha;
+        return gitJson('GET', '/git/commits/' + head);
+      }).then(function (cm) {
+        var tree = paths.map(function (p) { return { path: p, mode: '100644', type: 'blob', sha: blobs[p] }; });
+        tree.push({ path: 'data.json', mode: '100644', type: 'blob', content: json });
+        return gitJson('POST', '/git/trees', { base_tree: cm.tree.sha, tree: tree });
+      }).then(function (t) {
+        return gitJson('POST', '/git/commits', { message: paths.length ? 'Update data.json + ' + paths.length + ' image(s)' : 'Update data.json', tree: t.sha, parents: [head] });
+      }).then(function (nc) {
+        return gitJson('PATCH', ref, { sha: nc.sha, force: false }).then(function () { return nc.sha; });
+      }).catch(function (e) {
+        if ((e.status === 409 || e.status === 422) && tries < 4) return wait(700 * (tries + 1)).then(function () { return attempt(tries + 1); });
+        throw e;
+      });
+    }
+    return upBlobs().then(function () { return attempt(0); });
+  }
   function save() {
     if (busy) { setStatus('이미지 처리가 끝난 뒤 다시 눌러 주세요.', 'err'); return; }
     var c = checkCfg(); if (!c) return;
@@ -1263,17 +1311,11 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
     var btn = $('btnSave'); btn.disabled = true;
     var used = usedSrcs();
     var paths = Object.keys(pending).filter(function (p) { return used.indexOf(p) >= 0; });
-    var n = 0;
     setStatus('저장 중…', '');
-    paths.reduce(function (p, path) {
-      return p.then(function () {
-        n++; setStatus('이미지 올리는 중… (' + n + '/' + paths.length + ')', '');
-        return blobB64(pending[path].blob).then(function (b64) { return putFile(c, path, b64, 'Add image', false); }).then(function () { delete pending[path]; });
-      });
-    }, Promise.resolve()).then(function () {
-      setStatus('data.json 저장 중…', '');
-      return putFile(c, 'data.json', b64utf8(JSON.stringify(S, null, 2) + '\n'), 'Update data.json', true);
-    }).then(function () {
+    var json = JSON.stringify(S, null, 2) + '\n';
+    commitAll(c, paths, json).then(function (sha) {
+      markRecent(paths, sha);
+      paths.forEach(function (p) { delete pending[p]; });
       dirty = false;
       setStatus('저장되었습니다. 페이지에는 보통 1~3분 뒤 반영됩니다.', 'ok');
       btn.disabled = false; render();
