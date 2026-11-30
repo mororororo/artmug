@@ -2894,8 +2894,6 @@ a.g-tag{cursor:pointer;transition:color .2s}
       var type = [sel.kind, sel.size].filter(Boolean).join(' · ');
       var est = $('f_est').value.trim();
       return [
-        '♦ 모델 디자인 참고용 사진 자료 첨부 부탁드립니다 ♦',
-        '', '',
         '[커미션 신청서]', '',
         '■ 방송 정보',
         line('방송 닉네임', isTbd(tbd) ? '미정' : nick.value),
@@ -2910,7 +2908,9 @@ a.g-tag{cursor:pointer;transition:color .2s}
         '■ 상세 내용',
         line('캐릭터 특징', $('f_desc').value),
         line('추가 옵션', $('f_opts').value),
-        line('기타 문의사항 및 질문', $('f_etc').value)
+        line('기타 문의사항 및 질문', $('f_etc').value),
+        '', '',
+        '♦ 모델 디자인 참고용 사진 자료 첨부 부탁드립니다 ♦'
       ].join('\n');
     }
 
