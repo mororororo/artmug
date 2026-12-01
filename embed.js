@@ -176,6 +176,9 @@
       '.lzm-x{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer;opacity:.85;outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent}' +
       '.lzm-w{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}' +
       '.lzm.multi .lzm-w{padding:0 74px}' +
+      '.lzm.cap .lzm-w{padding-bottom:40px}' +
+      '.lzm-c{position:absolute;left:0;right:0;top:0;display:none;margin:0;padding:0 16px;color:#fff;font:15px/1.4 sans-serif;text-align:center;pointer-events:none}' +
+      '.lzm.cap .lzm-c{display:block}' +
       '.lzm-w img,.lzm-w video{display:block;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}' +
       '.lzm-a{position:absolute;top:50%;z-index:2;display:none;place-items:center;width:46px;height:46px;margin-top:-23px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;opacity:.85;outline:none;transition:opacity .2s,background .2s;-webkit-tap-highlight-color:transparent}' +
       '@media (hover:hover){.lzm-a:hover{opacity:1;background:rgba(255,255,255,.24)}}' +
@@ -201,7 +204,7 @@
     zbox.className = 'lzm';
     zbox.innerHTML = '<button type="button" class="lzm-x" aria-label="닫기">✕</button>' +
       '<div class="lzm-w"><button type="button" class="lzm-a p" aria-label="이전 이미지">' + ZARW.replace('__', '14.5 6l-6 6 6 6') + '</button>' +
-      '<button type="button" class="lzm-a n" aria-label="다음 이미지">' + ZARW.replace('__', '9.5 6l6 6-6 6') + '</button></div>' +
+      '<button type="button" class="lzm-a n" aria-label="다음 이미지">' + ZARW.replace('__', '9.5 6l6 6-6 6') + '</button><p class="lzm-c" aria-live="polite"></p></div>' +
       '<div class="lzm-nav"><div class="lzm-d"></div><div class="lzm-t"></div></div>';
     zwrap = zbox.querySelector('.lzm-w'); zdots = zbox.querySelector('.lzm-d'); zthumbs = zbox.querySelector('.lzm-t');
     zbox.querySelector('.lzm-a.p').addEventListener('click', function (e) { e.stopPropagation(); zStep(-1); });
@@ -234,21 +237,31 @@
     N.style.right = Math.max(0, W - zmedia.offsetLeft - zmedia.offsetWidth - 25 - aw) + 'px';
   }
   window.addEventListener('resize', zArrows);
+  /* 리깅 샘플 이름 : 확대한 움짤 바로 아래 */
+  function zCap() {
+    if (!zOpen() || !zmedia || !zmedia.offsetHeight) return;
+    var c = zbox.querySelector('.lzm-c');
+    c.style.top = (zmedia.offsetTop + zmedia.offsetHeight + 10) + 'px';
+  }
+  window.addEventListener('resize', function () { zCap(); });
   function zShow(i, first) {
     var n = zList.length;
     zIdx = ((i % n) + n) % n;
     var it = zList[zIdx];
     zClearMedia();
+    var zc = zbox.querySelector('.lzm-c'); zc.textContent = it.cap || ''; zc.style.top = '';
     var m = document.createElement(it.video ? 'video' : 'img');
     function fit(w, h) {
       fit0(w, h);
-      zArrows();
+      zArrows(); zCap();
     }
     function fit0(w, h) {
       if (!zSmall || !w || !h) return;
       var cs = getComputedStyle(zwrap);
       var bw = zwrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), bh = zwrap.clientHeight;
-      var k = Math.min(1, bw / w, bh / h) * zZoom;
+      var bh2 = bh - parseFloat(cs.paddingBottom) - parseFloat(cs.paddingTop);
+      /* 정사각형 움짤은 EXPRESSION 과 같은 60% */
+      var k = Math.min(1, bw / w, bh2 / h) * (w === h ? 0.6 : (it.zoom || zZoom));
       m.style.width = Math.round(w * k) + 'px';
       m.style.height = Math.round(h * k) + 'px';
     }
@@ -274,7 +287,7 @@
     /* 예전 형식 { src, video } 도 받음 */
     var list = d.items && d.items.length ? d.items : [{ src: d.src, video: d.video }];
     list = list.filter(function (x) { return x && /^https:\/\//.test(String(x.src || '')); })
-               .map(function (x) { return { src: String(x.src), video: !!x.video, alt: String(x.alt || '') }; });
+               .map(function (x) { var z = +x.zoom; return { src: String(x.src), video: !!x.video, alt: String(x.alt || ''), cap: String(x.cap || ''), zoom: z > 0 && z <= 1 ? z : 0 }; });
     if (!list.length) return;
     if (!zbox) zBuild();
     zoomClose();
@@ -283,6 +296,7 @@
     zSmall = !!d.gif && !touch && window.matchMedia && matchMedia('(min-width:761px)').matches;
     var multi = list.length > 1;
     zbox.classList.toggle('multi', multi);
+    zbox.classList.toggle('cap', list.some(function (x) { return !!x.cap; }));
     zdots.innerHTML = ''; zthumbs.innerHTML = '';
     if (multi) list.forEach(function (x, k) {
       var b = document.createElement('button');

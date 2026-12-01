@@ -44,32 +44,6 @@ window.LEUIN_DEFAULTS = {
         "items": [
           {
             "alt": "",
-            "nick": "류설히님",
-            "platforms": [
-              "치지직"
-            ],
-            "src": "images/p-mwbux4nu9arr.webp",
-            "link": ""
-          },
-          {
-            "alt": "",
-            "nick": "유르밍님",
-            "platforms": [
-              "치지직",
-              "SOOP"
-            ],
-            "src": "images/p-mwbuxducxniu.webp",
-            "link": ""
-          },
-          {
-            "alt": "",
-            "nick": "오묘(예정)님",
-            "platforms": [],
-            "src": "images/p-mwbuxfhctlx0.webp",
-            "link": ""
-          },
-          {
-            "alt": "",
             "nick": "홍림님",
             "platforms": [
               "치지직"
