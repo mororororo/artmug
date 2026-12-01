@@ -2067,7 +2067,6 @@ a.g-tag{cursor:pointer;transition:color .2s}
         b.setAttribute('aria-selected', i === ci ? 'true' : 'false');
         b.addEventListener('click', function () {
           ci = i;
-          cats[ci]._gi = 0;      /* 탭을 누르면 소메뉴는 항상 맨 앞(움짤이 있는 첫 소메뉴)부터 */
           each(tabsEl.querySelectorAll('.tab'), function (x, k) { x.setAttribute('aria-selected', k === ci ? 'true' : 'false'); });
           build();
         });
@@ -2164,7 +2163,6 @@ a.g-tag{cursor:pointer;transition:color .2s}
         b.setAttribute('aria-selected', i === ci ? 'true' : 'false');
         b.addEventListener('click', function () {
           ci = i;
-          cats[ci]._gi = 0;      /* 탭을 누르면 소메뉴는 항상 맨 앞(움짤이 있는 첫 소메뉴)부터 */
           each(tabsEl.querySelectorAll('.tab'), function (x, k) { x.setAttribute('aria-selected', k === ci ? 'true' : 'false'); });
 
           renderRig(body, cats[ci]);
