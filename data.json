@@ -179,6 +179,21 @@
             "src": "images/BXYZ-Q1.mp4",
             "caption": "XYZ",
             "group": "퀄리티업"
+          },
+          {
+            "src": "images/BX-Q1.mp4",
+            "caption": "X",
+            "group": "퀄리티업"
+          },
+          {
+            "src": "images/BY-Q1.mp4",
+            "caption": "Y",
+            "group": "퀄리티업"
+          },
+          {
+            "src": "images/BZ-Q1.mp4",
+            "caption": "Z",
+            "group": "퀄리티업"
           }
         ],
         "name": "BODY",
