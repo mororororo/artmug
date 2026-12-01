@@ -1073,6 +1073,11 @@ a.g-tag{cursor:pointer;transition:color .2s}
 .ggrid.c3 .gimg{aspect-ratio:auto;min-height:60px}
 .ggrid.c3 .gimg img,.ggrid.c3 .gimg video{height:auto}
 .ggrid.c3 .gcap{margin-top:7px}
+/* HEAD 베이직 · BODY 퀄리티업 : XY · XYZ 첫 줄 가운데, X·Y·Z 둘째 줄 (모바일도 3칸 유지) */
+.ggrid.gsplit{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ggrid.gsolo>li{grid-column:2}
+.ggrid.gsolo+.ggrid.gsplit{margin-top:20px;padding-top:0!important}
+@media (max-width:760px){.ggrid.gsolo+.ggrid.gsplit{margin-top:14px}}
 /* HEAD · BODY 움짤 1.1배 : 칸 200 → 220px (3칸 + 사이 29.5px ×2 = 719px, 720px 안) */
 @media (min-width:761px){.ggrid.c3{grid-template-columns:repeat(3,minmax(0,220px))}}
 /* 가격 카드 : 위 여백 +1.5px, 타입명 ~ 가격 간격 절반 (할인 카드는 타입명 ~ 할인 전 가격 간격 1.5배) */
@@ -2113,8 +2118,16 @@ a.g-tag{cursor:pointer;transition:color .2s}
       items = items.filter(function (x) { return String(x.group || '').trim() === groups[gi]; });
     }
     function cells(from, to) {
-      return '<ul class="ggrid' + ((cols || 3) === 3 ? ' c3' : '') + '" style="--gc:' + (cols || 3) + '">' + items.slice(from, to).map(function (it, k) {
-        var i = from + k;
+      /* 3칸 묶음에 'XYZ' · 'XY' · '아에이오우' 움짤이 있으면 첫 줄 가운데에 따로, 나머지(X·Y·Z 등)는 둘째 줄부터 */
+      var idx = [], solo = [], rest = [];
+      for (var q = from; q < to; q++) idx.push(q);
+      if ((cols || 3) === 3) idx.forEach(function (i) { (/^\s*(xyz?|아에이오우)\s*$/i.test(items[i].caption || '') ? solo : rest).push(i); });
+      if (solo.length && rest.length) return ul(solo, ' gsplit gsolo') + ul(rest, ' gsplit');
+      return ul(idx, '');
+    }
+    function ul(idx, extra) {
+      return '<ul class="ggrid' + ((cols || 3) === 3 ? ' c3' : '') + extra + '" style="--gc:' + (cols || 3) + '">' + idx.map(function (i) {
+        var it = items[i];
         return '<li><button type="button" class="gimg" data-i="' + i + '" aria-label="' + esc(it.caption || ((i + 1) + '번 움짤')) + ' 크게 보기">' +
           (isFile(it.src) ? '<video src="' + esc(it.src) + '" muted autoplay loop playsinline preload="metadata"></video>'
                           : '<img src="' + esc(it.src) + '" alt="' + esc(it.caption || '') + '" loading="lazy" decoding="async">') + '</button>' +

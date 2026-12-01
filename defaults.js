@@ -74,11 +74,11 @@ window.LEUIN_DEFAULTS = {
             "platforms": [
               "치지직"
             ],
-            "src": "images/p-mwbuxwkho7dw.webp",
+            "src": "images/illust/p-mwbuxwkho7dw.webp",
             "link": ""
           },
           {
-            "src": "images/p-mwd5u0moh0sf.webp",
+            "src": "images/illust/p-mwd5u0moh0sf.webp",
             "alt": "",
             "nick": "사쿠라노 코이누님",
             "platforms": [
@@ -87,7 +87,7 @@ window.LEUIN_DEFAULTS = {
             "link": ""
           },
           {
-            "src": "images/p-mwd5u3qdmi8g.webp",
+            "src": "images/illust/p-mwd5u3qdmi8g.webp",
             "alt": "",
             "nick": "설나람님",
             "platforms": [
@@ -139,8 +139,8 @@ window.LEUIN_DEFAULTS = {
       {
         "cols": 3,
         "items": [
-          {"src": "images/hair-long2.mp4", "caption": "펌헤어", "group": "헤어"},
-          {"src": "images/hair-long1.mp4", "caption": "생머리", "group": "헤어"}
+          {"src": "images/head/hair-long2.mp4", "caption": "펌헤어", "group": "헤어"},
+          {"src": "images/head/hair-long1.mp4", "caption": "생머리", "group": "헤어"}
         ],
         "name": "HEAD",
         "type": "gif",
@@ -171,31 +171,31 @@ window.LEUIN_DEFAULTS = {
         "cols": 4,
         "items": [
           {
-            "src": "images/p-mwbuo3opj25t.webp",
+            "src": "images/head/p-mwbuo3opj25t.webp",
             "caption": "발그레"
           },
           {
-            "src": "images/p-mwbuo5fhj1g4.webp",
+            "src": "images/head/p-mwbuo5fhj1g4.webp",
             "caption": "정색"
           },
           {
-            "src": "images/p-mwcdhb3cgfmj.mp4",
+            "src": "images/head/p-mwcdhb3cgfmj.mp4",
             "caption": "반짝눈"
           },
           {
-            "src": "images/p-mwcdhf527dmx.mp4",
+            "src": "images/head/p-mwcdhf527dmx.mp4",
             "caption": "하트눈"
           },
           {
-            "src": "images/p-mwcdhjypd253.mp4",
+            "src": "images/head/p-mwcdhjypd253.mp4",
             "caption": "눈물"
           },
           {
-            "src": "images/p-mwcdhly23g59.mp4",
+            "src": "images/head/p-mwcdhly23g59.mp4",
             "caption": "눈물 (애니메이션)"
           },
           {
-            "src": "images/p-mwcdhnlnkjgg.mp4",
+            "src": "images/head/p-mwcdhnlnkjgg.mp4",
             "caption": "빙글눈"
           }
         ],
@@ -222,7 +222,7 @@ window.LEUIN_DEFAULTS = {
     "post": "https://artmug.kr/index.php?channel=view&uid=36914"
   },
   "notice": {
-    "announce": "리깅 퀄리티업 타입 추가로 5만원 할인 이벤트를 진행하고 있습니다. (샘플 12월 중 추가 예정)",
+    "announce": "리깅 퀄리티업 타입 추가로 5만원 할인 이벤트를 진행하고 있습니다. (최신 샘플은 HEAD, BODY 탭을 참고 부탁드립니다)",
     "details": [
       {
         "body": "**문의**\n가격 안내를 통해 대략적인 견적 확인 후 **신청서를 작성하여 문의글을 남겨주시면** 내용에 따른 견적 및 일정을 안내드립니다.\n**의뢰 여부를 결정하는 데 필요한 중요한 사항**을 먼저 확인하고 싶으신 경우에는 양식 없이 문의하셔도 괜찮습니다.\n단, 의뢰 의사와 무관한 단순 문의, 페이지에 기재되어 있는 내용에 대한 재질문은 답변하지 않을 수 있습니다.\n\n**견적 및 추가금**\n페이지에 기재된 금액은 기본 작업 기준의 최소 금액이며, **==디자인의 복잡도와 세부 작업 내용에 따라 안내 견적은 다를 수 있습니다.==**\n파츠 분리 난이도, 추가 파츠 및 기능, 물리 연산 난이도 등 **작업량이 증가하는 요청**에는 추가금이 발생할 수 있습니다.\n**견적에 포함되지 않은 추가 요청이나 확정된 작업 내용의 변경** 또한 진행이 제한되거나 추가금이 발생할 수 있습니다.\n\n**예약 및 응답 **\n문의는 확인 후 순차적으로 답변드립니다.\n평균 응답 시간은 2시간 이내이며, 주 응답 시간대는 낮 12시부터 새벽 1시까지입니다.\n견적 안내 후 **==24시간 이내==**에 회신하지 않으시는 경우 의뢰 의사가 없는 것으로 간주합니다.\n견적 확인만으로는 작업 일정이 예약되지 않으며, 의뢰 진행 의사를 회신한 후 **{{전액 입금}}**이 확인되어야 예약이 확정됩니다.\n동일한 시간대에 문의가 겹치는 경우, **입금 순서에 따라 작업 일정이 다른 의뢰자에게 먼저 배정**될 수 있습니다.\n이에 대해 최대한 사전에 안내드리나, 회신이 늦는 경우에는 안내가 어려울 수 있습니다.",
@@ -498,12 +498,12 @@ window.LEUIN_DEFAULTS = {
       "Twitch"
     ],
     "logos": {
-      "치지직": "images/logo-chzzk.png",
-      "SOOP": "images/logo-soop.png",
-      "씨미": "images/logo-cime.jpg",
-      "유튜브": "images/logo-youtube.png",
-      "트위치": "images/logo-twitch.png",
-      "빌리빌리": "images/logo-bilibili.ico"
+      "치지직": "images/icon/logo-chzzk.png",
+      "SOOP": "images/icon/logo-soop.png",
+      "씨미": "images/icon/logo-cime.jpg",
+      "유튜브": "images/icon/logo-youtube.png",
+      "트위치": "images/icon/logo-twitch.png",
+      "빌리빌리": "images/icon/logo-bilibili.ico"
     }
   },
   "price": {

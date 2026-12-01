@@ -859,7 +859,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
     var f = h('input', { type: 'file', accept: accept, style: 'display:none', onchange: function (e) {
       var file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
       busy++; setStatus('이미지 처리 중…', '');
-      processImage(file).then(function (r) {
+      processImage(file, dirOf(it.src)).then(function (r) {
         pending[r.path] = { blob: r.blob, url: r.url }; it.src = r.path;
         busy--; touch(); render();
       }, function (er) { busy--; setStatus(er.message, 'err'); render(); });
@@ -1096,7 +1096,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
     var file = h('input', { type: 'file', accept: 'image/gif,.gif,image/*,video/mp4,.mp4,video/webm,.webm', multiple: true, style: 'display:none', onchange: function (e) {
       var fs = Array.prototype.slice.call(e.target.files || []); e.target.value = ''; if (!fs.length) return;
       busy++; setStatus('움짤 처리 중… (' + fs.length + '개)', '');
-      fs.reduce(function (p, f) { return p.then(function () { return processImage(f).then(function (r) { pending[r.path] = { blob: r.blob, url: r.url }; cur.items.push({ src: r.path, caption: '' }); }); }); }, Promise.resolve())
+      fs.reduce(function (p, f) { return p.then(function () { return processImage(f, rigDir(cur)).then(function (r) { pending[r.path] = { blob: r.blob, url: r.url }; cur.items.push({ src: r.path, caption: '' }); }); }); }, Promise.resolve())
         .then(function () { busy--; touch(); render(); }, function (er) { busy--; setStatus(er.message, 'err'); render(); });
     } });
     kids.push(list);
@@ -1113,7 +1113,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
       var file = h('input', { type: 'file', accept: 'image/*', style: 'display:none', onchange: function (e) {
         var f = e.target.files[0]; e.target.value = ''; if (!f) return;
         busy++; setStatus('로고 처리 중…', '');
-        processImage(f).then(function (r) { pending[r.path] = { blob: r.blob, url: r.url }; P.logos[n] = r.path; busy--; touch(); render(); },
+        processImage(f, 'icon').then(function (r) { pending[r.path] = { blob: r.blob, url: r.url }; P.logos[n] = r.path; busy--; touch(); render(); },
           function (er) { busy--; setStatus(er.message, 'err'); });
       } });
       box.appendChild(h('div', { class: 'th' }, [
@@ -1136,18 +1136,22 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
     ]));
   }
 
-  function processImage(file) {
+  /* 올릴 폴더 : images/icon (플랫폼 로고) · images/head · images/body (리깅 움짤) · images/illust (일러스트 샘플) */
+  function dirOf(src) { var m = String(src || '').match(/^images\/([^\/]+)\//); return m ? m[1] : ''; }
+  function rigDir(cat) { return /BODY/i.test((cat && cat.name) || '') ? 'body' : 'head'; }
+  function processImage(file, dir) {
+    var base = 'images/' + (dir ? dir + '/' : '') + 'p-';
     /* mp4 · webm 영상은 그대로 올립니다 (페이지에서 자동 반복 재생) */
     var vm = file && ((file.type || '').indexOf('video/') === 0 || /\.(mp4|webm|mov)$/i.test(file.name || '')) ? (/\.webm$/i.test(file.name || '') || file.type === 'video/webm' ? 'webm' : 'mp4') : '';
     if (vm) {
       if (file.size > 25 * 1024 * 1024) return Promise.reject(new Error(file.name + ' 이(가) 25MB 를 넘습니다. 용량을 줄여 다시 올려 주세요.'));
-      return Promise.resolve({ path: 'images/p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + vm, blob: file, url: URL.createObjectURL(file) });
+      return Promise.resolve({ path: base + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + vm, blob: file, url: URL.createObjectURL(file) });
     }
     /* GIF 는 캔버스로 바꾸면 움직임이 사라지므로 그대로 올립니다 */
     /* 파일 형식 정보가 비어 있는 경우가 있어 확장자(.gif)로도 확인합니다 */
     if (file && (file.type === 'image/gif' || /\.gif$/i.test(file.name || ''))) {
       if (file.size > 25 * 1024 * 1024) return Promise.reject(new Error(file.name + ' 이(가) 25MB 를 넘습니다. 용량을 줄여 다시 올려 주세요.'));
-      return Promise.resolve({ path: 'images/p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.gif', blob: file, url: URL.createObjectURL(file) });
+      return Promise.resolve({ path: base + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.gif', blob: file, url: URL.createObjectURL(file) });
     }
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(file), img = new Image();
@@ -1160,7 +1164,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
         cv.toBlob(function (blob) {
           if (!blob) return reject(new Error('변환 실패'));
           var ext = blob.type === 'image/webp' ? 'webp' : 'png';
-          var path = 'images/p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + ext;
+          var path = base + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + ext;
           resolve({ path: path, blob: blob, url: URL.createObjectURL(blob) });
         }, 'image/webp', 0.9);
       };
@@ -1175,7 +1179,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
     busy++;
     list.reduce(function (p, f) {
       return p.then(function () {
-        return processImage(f).then(function (r) {
+        return processImage(f, rig ? '' : 'illust').then(function (r) {
           pending[r.path] = { blob: r.blob, url: r.url };
           /* 빈 칸이 있으면 먼저 채우고, 없으면 뒤에 추가 */
           var empty = items.filter(function (x) { return !x.src; })[0];
