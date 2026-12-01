@@ -147,6 +147,21 @@
             "src": "images/hair-long1.mp4",
             "caption": "생머리",
             "group": "헤어"
+          },
+          {
+            "src": "images/X1.mp4",
+            "caption": "X(40˚)",
+            "group": "베이직"
+          },
+          {
+            "src": "images/Y1.mp4",
+            "caption": "Y",
+            "group": "베이직"
+          },
+          {
+            "src": "images/Z1.mp4",
+            "caption": "Z",
+            "group": "베이직"
           }
         ],
         "name": "HEAD",
@@ -159,9 +174,14 @@
       },
       {
         "cols": 3,
-        "items": [],
+        "items": [
+          {
+            "src": "images/BXYZ-Q1.mp4",
+            "caption": "XYZ",
+            "group": "퀄리티업"
+          }
+        ],
         "name": "BODY",
-        "soon": true,
         "type": "gif",
         "subs": [
           "퀄리티업",

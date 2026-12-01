@@ -1073,6 +1073,8 @@ a.g-tag{cursor:pointer;transition:color .2s}
 .ggrid.c3 .gimg{aspect-ratio:auto;min-height:60px}
 .ggrid.c3 .gimg img,.ggrid.c3 .gimg video{height:auto}
 .ggrid.c3 .gcap{margin-top:7px}
+/* HEAD · BODY 움짤 1.1배 : 칸 200 → 220px (3칸 + 사이 29.5px ×2 = 719px, 720px 안) */
+@media (min-width:761px){.ggrid.c3{grid-template-columns:repeat(3,minmax(0,220px))}}
 /* 가격 카드 : 위 여백 +1.5px, 타입명 ~ 가격 간격 절반 (할인 카드는 타입명 ~ 할인 전 가격 간격 1.5배) */
 .pch,.pc.off .pch{padding-top:22.5px}
 .pc>.pk{top:25.5px}
