@@ -154,8 +154,18 @@
             "group": "베이직"
           },
           {
+            "src": "images/head/XY2.mp4",
+            "caption": "XY",
+            "group": "베이직"
+          },
+          {
+            "src": "images/head/XY3.mp4",
+            "caption": "XY",
+            "group": "베이직"
+          },
+          {
             "src": "images/head/X1.mp4",
-            "caption": "X(40˚)",
+            "caption": "X[[(40˚)]]",
             "group": "베이직"
           },
           {
@@ -169,8 +179,48 @@
             "group": "베이직"
           },
           {
+            "src": "images/head/X2.mp4",
+            "caption": "X",
+            "group": "베이직"
+          },
+          {
+            "src": "images/head/Y2.mp4",
+            "caption": "Y",
+            "group": "베이직"
+          },
+          {
+            "src": "images/head/Z2.mp4",
+            "caption": "Z",
+            "group": "베이직"
+          },
+          {
+            "src": "images/head/X3.mp4",
+            "caption": "X",
+            "group": "베이직"
+          },
+          {
+            "src": "images/head/Y3.mp4",
+            "caption": "Y",
+            "group": "베이직"
+          },
+          {
+            "src": "images/head/Z3.mp4",
+            "caption": "Z",
+            "group": "베이직"
+          },
+          {
             "src": "images/head/AEIOU1.mp4",
             "caption": "아에이오우",
+            "group": "V Bridger"
+          },
+          {
+            "src": "images/head/AEIOUx.mp4",
+            "caption": "아에이오우\n[[(V Bridger 미추가)]]",
+            "group": "V Bridger"
+          },
+          {
+            "src": "images/head/V-Chewing1.mp4",
+            "caption": "오물오물",
             "group": "V Bridger"
           },
           {
@@ -196,6 +246,21 @@
           {
             "src": "images/head/AnimalEar1.mp4",
             "caption": "염소귀",
+            "group": "소품"
+          },
+          {
+            "src": "images/head/Acc-Keyring1.mp4",
+            "caption": "인형키링",
+            "group": "소품"
+          },
+          {
+            "src": "images/head/Acc-Necklace1.mp4",
+            "caption": "목걸이",
+            "group": "소품"
+          },
+          {
+            "src": "images/head/Acc-Tassel1.mp4",
+            "caption": "노리개",
             "group": "소품"
           }
         ],
@@ -233,13 +298,63 @@
             "group": "퀄리티업"
           },
           {
+            "src": "images/body/BXYZ1.mp4",
+            "caption": "XYZ",
+            "group": "베이직"
+          },
+          {
+            "src": "images/body/BXYZ2.mp4",
+            "caption": "XYZ",
+            "group": "베이직"
+          },
+          {
+            "src": "images/body/BX1.mp4",
+            "caption": "X",
+            "group": "베이직"
+          },
+          {
+            "src": "images/body/BY1.mp4",
+            "caption": "Y",
+            "group": "베이직"
+          },
+          {
+            "src": "images/body/BZ1.mp4",
+            "caption": "Z",
+            "group": "베이직"
+          },
+          {
+            "src": "images/body/BX2.mp4",
+            "caption": "X",
+            "group": "베이직"
+          },
+          {
+            "src": "images/body/BY2.mp4",
+            "caption": "Y",
+            "group": "베이직"
+          },
+          {
+            "src": "images/body/BZ2.mp4",
+            "caption": "Z",
+            "group": "베이직"
+          },
+          {
             "src": "images/body/Upper1.mp4",
             "caption": "상체물리",
             "group": "의상"
           },
           {
+            "src": "images/body/C-Cloak1.mp4",
+            "caption": "망토",
+            "group": "의상"
+          },
+          {
             "src": "images/body/Pose-Pray1.mp4",
             "caption": "기도",
+            "group": "포즈"
+          },
+          {
+            "src": "images/body/Pose-MIC1.mp4",
+            "caption": "마이크",
             "group": "포즈"
           }
         ],

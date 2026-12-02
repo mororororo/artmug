@@ -366,6 +366,8 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}
 .sc-dots button[aria-current="true"]{background:var(--bell-deep);transform:scale(1.25)}
 /* 리깅 움짤 그리드 (얼굴·몸 3장, 표정 4장 / 모바일은 2장) */
 .ggrid{display:grid;grid-template-columns:repeat(var(--gc,3),minmax(0,1fr));gap:18px 14px}
+/* 움짤 이름 속 [[작은 글자]] : 보조 설명 (예: X(40˚)의 괄호, '(V Bridger 미추가)') → 작고 연한 회색 */
+.gcap .t-sm{font-size:11px;color:#A4A5BF}
 /* EXPRESSION 소메뉴 거르기 : 숨긴 움짤은 자리도 비우고, 다시 보이는 움짤은 살짝 나타나게 */
 .ggrid>li[hidden]{display:none!important}
 .ggrid>li.gin{animation:gin .25s ease-out}
