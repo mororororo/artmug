@@ -164,7 +164,9 @@
     zthumbs.innerHTML = '';
     document.documentElement.style.overflow = zOverflow;
   }
+  var zLoader = null;
   function zClearMedia() {
+    if (zLoader) { zLoader.removeAttribute('src'); zLoader.load(); zLoader = null; }
     if (zmedia) { if (zmedia.pause) zmedia.pause(); zmedia.removeAttribute('src'); if (zmedia.load) zmedia.load(); zmedia.parentNode.removeChild(zmedia); zmedia = null; }
   }
   function zBuild() {
@@ -242,6 +244,7 @@
     if (!zOpen() || !zmedia || !zmedia.offsetHeight) return;
     var c = zbox.querySelector('.lzm-c');
     c.style.top = (zmedia.offsetTop + zmedia.offsetHeight + 10) + 'px';
+    c.style.visibility = '';   /* 자리를 잡은 뒤에만 보이게 */
   }
   window.addEventListener('resize', function () { zCap(); });
   function zShow(i, first) {
@@ -249,7 +252,8 @@
     zIdx = ((i % n) + n) % n;
     var it = zList[zIdx];
     zClearMedia();
-    var zc = zbox.querySelector('.lzm-c'); zc.textContent = it.cap || ''; zc.style.top = '';
+    /* 설명은 움짤이 떠서 자리를 잡을 때까지 숨김 (로딩 중 위쪽에 잠깐 뜨지 않게) */
+    var zc = zbox.querySelector('.lzm-c'); zc.textContent = it.cap || ''; zc.style.top = ''; zc.style.visibility = 'hidden';
     var m = document.createElement(it.video ? 'video' : 'img');
     function fit(w, h) {
       fit0(w, h);
@@ -261,7 +265,8 @@
       var bw = zwrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), bh = zwrap.clientHeight;
       var bh2 = bh - parseFloat(cs.paddingBottom) - parseFloat(cs.paddingTop);
       /* 정사각형 움짤은 EXPRESSION 과 같은 60% */
-      var k = Math.min(1, bw / w, bh2 / h) * (w === h ? 0.6 : (it.zoom || zZoom));
+      /* 작은 움짤(pre)을 먼저 띄울 땐 원본과 같은 크기가 되도록 '원본 크기 이하' 제한 없이 */
+      var k = Math.min(m._pre ? Infinity : 1, bw / w, bh2 / h) * (w === h ? 0.6 : (it.zoom || zZoom));
       m.style.width = Math.round(w * k) + 'px';
       m.style.height = Math.round(h * k) + 'px';
     }
@@ -269,10 +274,28 @@
       m.muted = true; m.loop = true; m.autoplay = true; m.setAttribute('playsinline', '');
       m.addEventListener('loadedmetadata', function () { fit(m.videoWidth, m.videoHeight); });
     } else { m.alt = it.alt || ''; m.draggable = false; m.addEventListener('load', function () { fit(m.naturalWidth, m.naturalHeight); }); }
-    m.src = it.src;
+    /* 빨리 띄우기 : 이미 받아 둔 작은 움짤(pre)을 먼저 보여 주고, 원본이 끊김 없이 재생될 만큼 받아지면 같은 재생 위치로 바꿔 끼움 */
+    m._pre = !!(it.video && it.pre);
+    m.src = m._pre ? it.pre : it.src;
     zwrap.insertBefore(m, zwrap.firstChild);
     zmedia = m;
     if (it.video) { var p = m.play && m.play(); if (p && p.catch) p.catch(function () {}); }
+    if (m._pre) {
+      var L = zLoader = document.createElement('video'), old = m;
+      L.muted = true; L.loop = true; L.setAttribute('playsinline', ''); L.preload = 'auto'; L.src = it.src;
+      L.addEventListener('canplaythrough', function once() {
+        L.removeEventListener('canplaythrough', once);
+        if (zLoader !== L || zmedia !== old || !zOpen()) return;
+        zLoader = null;
+        try { L.currentTime = old.currentTime % (L.duration || 1e9); } catch (e) {}
+        L.style.width = old.style.width; L.style.height = old.style.height;
+        old.parentNode.replaceChild(L, old); old.pause(); old.removeAttribute('src'); old.load();
+        zmedia = m = L; L.autoplay = true;
+        var p2 = L.play(); if (p2 && p2.catch) p2.catch(function () {});
+        fit(L.videoWidth, L.videoHeight);
+      });
+      L.load();
+    }
     else if (m.complete) fit(m.naturalWidth, m.naturalHeight);
     var k;
     for (k = 0; k < zdots.children.length; k++) zdots.children[k].setAttribute('aria-current', k === zIdx ? 'true' : 'false');
@@ -287,7 +310,7 @@
     /* 예전 형식 { src, video } 도 받음 */
     var list = d.items && d.items.length ? d.items : [{ src: d.src, video: d.video }];
     list = list.filter(function (x) { return x && /^https:\/\//.test(String(x.src || '')); })
-               .map(function (x) { var z = +x.zoom; return { src: String(x.src), video: !!x.video, alt: String(x.alt || ''), cap: String(x.cap || ''), zoom: z > 0 && z <= 1 ? z : 0 }; });
+               .map(function (x) { var z = +x.zoom; return { src: String(x.src), pre: /^https:\/\//.test(String(x.pre || '')) ? String(x.pre) : '', video: !!x.video, alt: String(x.alt || ''), cap: String(x.cap || ''), zoom: z > 0 && z <= 1 ? z : 0 }; });
     if (!list.length) return;
     if (!zbox) zBuild();
     zoomClose();
@@ -306,7 +329,8 @@
       var t = document.createElement('button');
       t.type = 'button'; t.setAttribute('aria-label', (k + 1) + '번 이미지 보기');
       var tm = document.createElement(x.video ? 'video' : 'img');
-      if (x.video) { tm.muted = true; tm.setAttribute('playsinline', ''); tm.preload = 'metadata'; tm.src = x.src + '#t=0.1'; }
+      /* 아래 작은 목록은 작은 움짤(pre)로 → 원본 여러 개를 동시에 받느라 확대가 늦어지지 않게 */
+      if (x.video) { tm.muted = true; tm.setAttribute('playsinline', ''); tm.preload = 'metadata'; tm.src = (x.pre || x.src) + '#t=0.1'; }
       else { tm.alt = ''; tm.loading = 'lazy'; tm.draggable = false; tm.src = x.src; }
       t.appendChild(tm);
       t.addEventListener('click', function () { zShow(k); });

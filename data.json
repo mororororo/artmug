@@ -156,12 +156,15 @@
           {
             "src": "images/head/XY2.mp4",
             "caption": "XY",
-            "group": "베이직"
+            "group": "베이직",
+            "page": 2
           },
           {
             "src": "images/head/XY3.mp4",
             "caption": "XY",
-            "group": "베이직"
+            "group": "베이직",
+            "page": 3,
+            "credit": "I: 멩긴님"
           },
           {
             "src": "images/head/X1.mp4",
@@ -180,43 +183,58 @@
           },
           {
             "src": "images/head/X2.mp4",
-            "caption": "X",
-            "group": "베이직"
+            "caption": "X[[(40˚)]]",
+            "group": "베이직",
+            "page": 2
           },
           {
             "src": "images/head/Y2.mp4",
             "caption": "Y",
-            "group": "베이직"
+            "group": "베이직",
+            "page": 2
           },
           {
             "src": "images/head/Z2.mp4",
             "caption": "Z",
-            "group": "베이직"
+            "group": "베이직",
+            "page": 2
           },
           {
             "src": "images/head/X3.mp4",
-            "caption": "X",
-            "group": "베이직"
+            "caption": "X[[(40˚)]]",
+            "group": "베이직",
+            "page": 3,
+            "credit": "I: 멩긴님"
           },
           {
             "src": "images/head/Y3.mp4",
             "caption": "Y",
-            "group": "베이직"
+            "group": "베이직",
+            "page": 3,
+            "credit": "I: 멩긴님"
           },
           {
             "src": "images/head/Z3.mp4",
             "caption": "Z",
-            "group": "베이직"
+            "group": "베이직",
+            "page": 3,
+            "credit": "I: 멩긴님"
           },
           {
             "src": "images/head/AEIOU1.mp4",
             "caption": "아에이오우",
-            "group": "V Bridger"
+            "group": "V Bridger",
+            "lb": "images/head/AEIOU-pair.mp4",
+            "lbCap": "아에이오우 · 아에이오우 (V Bridger 미추가)",
+            "lbZoom": 0.375
           },
           {
             "src": "images/head/AEIOUx.mp4",
             "caption": "아에이오우\n[[(V Bridger 미추가)]]",
-            "group": "V Bridger"
+            "group": "V Bridger",
+            "lb": "images/head/AEIOU-pair.mp4",
+            "lbCap": "아에이오우 · 아에이오우 (V Bridger 미추가)",
+            "lbZoom": 0.375
           },
           {
             "src": "images/head/V-Chewing1.mp4",
@@ -249,18 +267,8 @@
             "group": "소품"
           },
           {
-            "src": "images/head/Acc-Keyring1.mp4",
-            "caption": "인형키링",
-            "group": "소품"
-          },
-          {
-            "src": "images/head/Acc-Necklace1.mp4",
-            "caption": "목걸이",
-            "group": "소품"
-          },
-          {
-            "src": "images/head/Acc-Tassel1.mp4",
-            "caption": "노리개",
+            "src": "images/head/C-Cloak1.mp4",
+            "caption": "망토",
             "group": "소품"
           }
         ],
@@ -272,7 +280,14 @@
           "V Bridger",
           "헤어",
           "소품"
-        ]
+        ],
+        "perRow": {
+          "V Bridger": [
+            2,
+            3,
+            1
+          ]
+        }
       },
       {
         "cols": 3,
@@ -280,62 +295,92 @@
           {
             "src": "images/body/BXYZ-Q1.mp4",
             "caption": "XYZ",
-            "group": "퀄리티업"
+            "group": "퀄리티업",
+            "cmp": "images/body/BXYZ1.mp4",
+            "cmpLabel": "베이직"
           },
           {
             "src": "images/body/BX-Q1.mp4",
             "caption": "X",
-            "group": "퀄리티업"
+            "group": "퀄리티업",
+            "cmp": "images/body/BX1.mp4",
+            "cmpLabel": "베이직",
+            "cmpSide": "left"
           },
           {
             "src": "images/body/BY-Q1.mp4",
             "caption": "Y",
-            "group": "퀄리티업"
+            "group": "퀄리티업",
+            "cmp": "images/body/BY1.mp4",
+            "cmpLabel": "베이직"
           },
           {
             "src": "images/body/BZ-Q1.mp4",
             "caption": "Z",
-            "group": "퀄리티업"
+            "group": "퀄리티업",
+            "cmp": "images/body/BZ1.mp4",
+            "cmpLabel": "베이직"
           },
           {
             "src": "images/body/BXYZ1.mp4",
             "caption": "XYZ",
-            "group": "베이직"
+            "group": "베이직",
+            "cmp": "images/body/BXYZ-Q1.mp4",
+            "cmpLabel": "퀄리티업",
+            "box": 1.8278
           },
           {
             "src": "images/body/BXYZ2.mp4",
             "caption": "XYZ",
-            "group": "베이직"
+            "group": "베이직",
+            "page": 2,
+            "box": 1.8278
           },
           {
             "src": "images/body/BX1.mp4",
             "caption": "X",
-            "group": "베이직"
+            "group": "베이직",
+            "cmp": "images/body/BX-Q1.mp4",
+            "cmpLabel": "퀄리티업",
+            "cmpSide": "left",
+            "box": 1.8278
           },
           {
             "src": "images/body/BY1.mp4",
             "caption": "Y",
-            "group": "베이직"
+            "group": "베이직",
+            "cmp": "images/body/BY-Q1.mp4",
+            "cmpLabel": "퀄리티업",
+            "box": 1.8278
           },
           {
             "src": "images/body/BZ1.mp4",
             "caption": "Z",
-            "group": "베이직"
+            "group": "베이직",
+            "cmp": "images/body/BZ-Q1.mp4",
+            "cmpLabel": "퀄리티업",
+            "box": 1.8278
           },
           {
             "src": "images/body/BX2.mp4",
             "caption": "X",
-            "group": "베이직"
+            "group": "베이직",
+            "page": 2,
+            "box": 1.8278
           },
           {
             "src": "images/body/BY2.mp4",
             "caption": "Y",
-            "group": "베이직"
+            "group": "베이직",
+            "page": 2,
+            "box": 1.8278
           },
           {
             "src": "images/body/BZ2.mp4",
             "caption": "Z",
-            "group": "베이직"
+            "group": "베이직",
+            "page": 2,
+            "box": 1.8278
           },
           {
             "src": "images/body/Upper1.mp4",
@@ -343,8 +388,8 @@
             "group": "의상"
           },
           {
-            "src": "images/body/C-Cloak1.mp4",
-            "caption": "망토",
+            "src": "images/body/C-Skirt1.mp4",
+            "caption": "치마",
             "group": "의상"
           },
           {
@@ -356,6 +401,21 @@
             "src": "images/body/Pose-MIC1.mp4",
             "caption": "마이크",
             "group": "포즈"
+          },
+          {
+            "src": "images/body/Acc-Keyring1.mp4",
+            "caption": "인형키링",
+            "group": "소품"
+          },
+          {
+            "src": "images/body/Acc-Necklace1.mp4",
+            "caption": "목걸이",
+            "group": "소품"
+          },
+          {
+            "src": "images/body/Acc-Tassel1.mp4",
+            "caption": "노리개",
+            "group": "소품"
           }
         ],
         "name": "BODY",
@@ -364,44 +424,45 @@
           "퀄리티업",
           "베이직",
           "의상",
-          "포즈"
+          "포즈",
+          "소품"
         ]
       },
       {
         "cols": 3,
         "items": [
           {
-            "src": "images/head/E-Flush1.mp4",
+            "src": "images/expression/E-Flush1.mp4",
             "caption": "발그레",
-            "group": "전체, 기본"
+            "group": "전체, 기본제공"
           },
           {
-            "src": "images/head/E-Serious1.mp4",
+            "src": "images/expression/E-Serious1.mp4",
             "caption": "정색",
-            "group": "전체, 기본"
+            "group": "전체, 기본제공"
           },
           {
-            "src": "images/head/E-Twinkle1.mp4",
+            "src": "images/expression/E-Twinkle1.mp4",
             "caption": "반짝눈",
-            "group": "전체, 기본"
+            "group": "전체, 기본제공"
           },
           {
-            "src": "images/head/E-Heart1.mp4",
+            "src": "images/expression/E-Heart1.mp4",
             "caption": "하트눈",
-            "group": "전체, 기본"
+            "group": "전체, 기본제공"
           },
           {
-            "src": "images/head/E-Tears1.mp4",
+            "src": "images/expression/E-Tears1.mp4",
             "caption": "눈물",
-            "group": "전체, 추가"
+            "group": "전체, 단축키"
           },
           {
-            "src": "images/head/E-Tears2.mp4",
-            "caption": "눈물",
-            "group": "전체, 추가"
+            "src": "images/expression/E-Tears2.mp4",
+            "caption": "눈물[[(I: 멩긴님)]]",
+            "group": "전체, 단축키"
           },
           {
-            "src": "images/head/E-TearsAni1.mp4",
+            "src": "images/expression/E-TearsAni1.mp4",
             "caption": "눈물",
             "group": "전체, 애니메이션"
           }
@@ -410,11 +471,14 @@
         "type": "gif",
         "subs": [
           "전체",
-          "기본",
-          "추가",
+          "기본제공",
+          "단축키",
           "루프",
           "애니메이션"
-        ]
+        ],
+        "perRow": {
+          "기본제공": 4
+        }
       }
     ],
     "rigTags": [

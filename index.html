@@ -280,10 +280,12 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}
 .tab{position:relative}
 .tab:not(:disabled):not([aria-selected="true"]):hover{border-color:var(--bell);background:var(--chalk);color:var(--bell-deep)}
 .tab:disabled{border-color:#E8E8F0;background:#EFEFF5;color:#B6B7CC;cursor:not-allowed}
-.tab:disabled::after{content:"준비중";position:absolute;left:50%;bottom:calc(100% + 10px);padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff;font:600 12px var(--font);white-space:nowrap;letter-spacing:-.05em;opacity:0;pointer-events:none;transform:translate(-50%,4px);transition:opacity .2s,transform .2s}
-.tab:disabled::before{content:"";position:absolute;left:50%;bottom:calc(100% + 5px);border:5px solid transparent;border-top-color:var(--ink);border-bottom:0;opacity:0;transform:translateX(-50%);transition:opacity .2s}
-.tab:disabled:hover::after{opacity:1;transform:translate(-50%,0)}
-.tab:disabled:hover::before{opacity:1}
+/* 준비중 말풍선 : 비활성 탭 + 리깅 소메뉴(.gsub)도 똑같이 */
+.gsub button{position:relative}
+.tab:disabled::after,.gsub button:disabled::after{content:"준비중";position:absolute;left:50%;bottom:calc(100% + 10px);padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff;font:600 12px var(--font);white-space:nowrap;letter-spacing:-.05em;opacity:0;pointer-events:none;transform:translate(-50%,4px);transition:opacity .2s,transform .2s}
+.tab:disabled::before,.gsub button:disabled::before{content:"";position:absolute;left:50%;bottom:calc(100% + 5px);border:5px solid transparent;border-top-color:var(--ink);border-bottom:0;opacity:0;transform:translateX(-50%);transition:opacity .2s}
+.tab:disabled:hover::after,.gsub button:disabled:hover::after{opacity:1;transform:translate(-50%,0)}
+.tab:disabled:hover::before,.gsub button:disabled:hover::before{opacity:1}
 .tab[aria-selected="true"]{border-color:var(--bell);background:var(--bell);color:var(--on-bell)}
 .gcard{border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden}
 .viewer{position:relative;aspect-ratio:5/4;overflow:hidden;background:#FAFAFE}
@@ -368,6 +370,9 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}
 .ggrid{display:grid;grid-template-columns:repeat(var(--gc,3),minmax(0,1fr));gap:18px 14px}
 /* 움짤 이름 속 [[작은 글자]] : 보조 설명 (예: X(40˚)의 괄호, '(V Bridger 미추가)') → 작고 연한 회색 */
 .gcap .t-sm{font-size:11px;color:#A4A5BF}
+/* 줄을 바꾼 작은 설명 (예: '(V Bridger 미추가)') : 위 줄과의 간격 절반 (약 9px → 4.5px) */
+.gcap br:has(+.t-sm){display:none}
+.gcap br+.t-sm{display:block;line-height:1.5;margin-top:-2px}
 /* EXPRESSION 소메뉴 거르기 : 숨긴 움짤은 자리도 비우고, 다시 보이는 움짤은 살짝 나타나게 */
 .ggrid>li[hidden]{display:none!important}
 .ggrid>li.gin{animation:gin .25s ease-out}
@@ -1085,7 +1090,11 @@ a.g-tag{cursor:pointer;transition:color .2s}
 .ggrid.c3 .gcap{margin-top:7px}
 /* HEAD 베이직 · BODY 퀄리티업 : XY · XYZ 첫 줄 가운데, X·Y·Z 둘째 줄 (모바일도 3칸 유지) */
 .ggrid.gsplit{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ggrid.gsolo>li{grid-column:2}
+/* 윗줄(XYZ · XY · 아에이오우) : 3칸과 같은 폭으로 한 줄에 가운데 정렬 (1개는 가운데, 2개는 나란히 가운데, 3개는 꽉 채움) */
+.ggrid.gsolo{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ggrid.gsolo>li{grid-column:auto/span 2}
+.ggrid.gsolo>li:first-child:nth-last-child(1){grid-column:3/span 2}
+.ggrid.gsolo>li:first-child:nth-last-child(2){grid-column:2/span 2}
 .ggrid.gsolo+.ggrid.gsplit{margin-top:20px;padding-top:0!important}
 @media (max-width:760px){.ggrid.gsolo+.ggrid.gsplit{margin-top:14px}}
 /* HEAD · BODY 움짤 1.1배 : 칸 200 → 220px (3칸 + 사이 29.5px ×2 = 719px, 720px 안) */
@@ -1127,6 +1136,45 @@ a.g-tag{cursor:pointer;transition:color .2s}
   .ptip-t{gap:7px}
   .pch{padding-bottom:12px}
   .pf{padding-top:17.5px}
+}
+/* 소메뉴별 줄 개수 지정 (perRow) : 줄 사이 간격은 일반 줄과 같게 */
+.ggrid.grow+.ggrid.grow{margin-top:20px;padding-top:0!important}
+@media (max-width:760px){.ggrid.grow+.ggrid.grow{margin-top:14px}}
+/* 비교 움짤 : 마우스를 올린 움짤 옆(기본 오른쪽, X 는 왼쪽)에 같은 크기로 띄움 */
+.gcmp-host{position:relative}
+.gcmp{position:absolute;top:0;left:calc(100% + 12px);z-index:20;pointer-events:none;opacity:0;transition:opacity .18s}
+.gcmp.left{left:auto;right:calc(100% + 12px)}
+.gcmp.on{opacity:1}
+/* 칸과 같은 테두리 두께(1px) · 모서리 → 높이 · 위치가 정확히 같게. 올린 칸도 떠오르지 않게 고정 */
+.gcmp-m{box-sizing:border-box;border:1px solid var(--bell);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(80,84,170,.22)}
+.gcmp-m video{display:block;width:100%;height:100%;object-fit:contain}
+/* 비교 안내 : 움짤 묶음 오른쪽 아래, X(40˚)의 괄호와 같은 크기 · 색 */
+/* 아래 줄 : 페이지 점은 가운데, 비교 안내는 오른쪽 (같은 줄) */
+.gfoot{position:relative;max-width:720px;min-height:16px;margin:14px auto 0;display:flex;justify-content:center;align-items:center}
+.gcmp-note{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0;font-size:11px;color:#A4A5BF;white-space:nowrap}
+/* 페이지 점 (리깅 움짤 · 일러스트 샘플 · 쇼케이스 공통) : 지금 페이지는 길쭉한 보라 점, 넘기면 미끄러지듯 옮겨감 */
+.gdots{display:flex;gap:7px}
+.gdots button,.sc-dots button{width:7px;height:7px;padding:0;border:0;border-radius:4px;background:#D9DAF4;cursor:pointer;transform:none;transition:width .3s cubic-bezier(.45,0,.2,1),background .3s}
+.gdots button[aria-selected="true"],.sc-dots button[aria-current="true"]{width:18px;background:var(--bell);transform:none}
+@media (max-width:760px){.sc-dots button{width:7px;height:7px}.sc-dots button[aria-current="true"]{width:18px}}
+@media (max-width:760px){.gfoot{max-width:none}}
+/* 리깅 움짤 : 첫 장면이 준비되기 전 빈 영상(검게 보일 수 있음)은 숨기고, 칸은 영상 배경과 같은 흰색 → 페이지를 넘길 때 어둡게 깜빡이지 않음 */
+.ggrid .gimg{background:#fff}
+video.glazy{opacity:0;transition:opacity .15s}
+video.glazy.ok{opacity:1}
+/* 리깅 움짤 : 마우스를 올려도 위로 떠오르지 않음 (그림자도 없음) */
+.gimg:hover{transform:none;box-shadow:none}
+/* 비교 움짤 이름(베이직 · 퀄리티업) : 움짤 안 오른쪽 아래 */
+.gcmp-m{position:relative}
+.gcmp-t{position:absolute;right:10px;bottom:8px;color:#A4A5BF;font-size:12.5px;font-weight:600;line-height:1.4}   /* '* 마우스를 올려 비교해 보세요'와 같은 색 */
+/* 리깅 움짤 페이지 : 양옆 화살표 (움짤 묶음의 세로 가운데) */
+.gpages{position:relative}
+/* 리깅 움짤 줄 : 가운데 정렬 (한 줄에 1~2개뿐인 줄도 가운데). 칸 폭 · 간격은 그대로 (PC 220px · 사이 29.5px, 모바일 3칸 · 사이 10px) */
+.ggrid.c3{--cg:29.5px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;row-gap:20px;column-gap:var(--cg);max-width:720px}
+.ggrid.c3>li{flex:0 0 220px;min-width:0}
+@media (max-width:760px){
+  .ggrid.c3{--cg:10px;row-gap:14px;column-gap:var(--cg);max-width:none}
+  .ggrid.c3>li{flex-basis:calc((100% - 20px) / 3)}
 }
 </style>
 </head>
@@ -1384,6 +1432,12 @@ a.g-tag{cursor:pointer;transition:color .2s}
     var el = e.target, tag = el && el.tagName;
     if (tag !== 'IMG' && tag !== 'VIDEO') return;
     var src = el.getAttribute('src') || '';
+    /* 목록용 작은 움짤(images/thumb/…)이 없으면 원본으로 */
+    var full = el.getAttribute('data-full');
+    if (full) {
+      el.removeAttribute('data-full');   /* 한 번만 (원본도 실패하면 아래 raw 재시도) */
+      if (src !== full) { el.setAttribute('src', full); if (el.getAttribute('data-vis') === '1' && el.play) el.play().catch(function () {}); return; }
+    }
     var m = src.match(/^(?:\.\/)?(images\/[^?#]+)(#.*)?$/);
     if (!m) return;          /* raw 주소는 images/ 로 시작하지 않으므로 한 번만 재시도됨 */
     el.setAttribute('src', RAW + m[1] + '?t=' + Date.now() + (m[2] || ''));
@@ -1455,6 +1509,9 @@ a.g-tag{cursor:pointer;transition:color .2s}
   /* 동그라미 화살표 : 글자(‹ ›) 대신 선으로 그려 원의 정중앙에 오도록 */
   var ARW_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>';
   var ARW_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>';
+  /* 리깅 움짤 페이지 화살표 : 꺾쇠 폭(6)의 가운데를 정확히 12 에 → 동그라미 정중앙 */
+  var ARW_PL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+  var ARW_PR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   function won(p) { p = String(p == null ? '' : p).trim(); return /^[\d,]+$/.test(p) ? '₩' + p : p; }
   function num(p) { p = String(p == null ? '' : p).trim(); return /^[\d,]+$/.test(p) ? (parseInt(p.replace(/,/g, ''), 10) || 0) : 0; }
   function comma(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
@@ -1739,13 +1796,20 @@ a.g-tag{cursor:pointer;transition:color .2s}
   var lbv = null;
   /* PC 에서 움짤은 화면에 꽉 차게 보이던 크기의 가로 · 세로 각각 75% (정사각형 움짤 · EXPRESSION 은 60%) */
   var lbSmall = false, lbZoom = 0.75, lbZoom0 = 0.75, lbSq = false;
+  /* 확대 보기 영상 요소 (작은 움짤 → 원본으로 바꿔 끼울 때 같은 모양으로 새로 만듦) */
+  var lbLoader = null;
+  function newLbv() {
+    var v = document.createElement('video'); v.muted = true; v.loop = true; v.autoplay = true; v.setAttribute('playsinline', '');
+    v.addEventListener('loadedmetadata', function () { if (v === lbv) { fitSmall(v, v.videoWidth, v.videoHeight); lbArrows(); lbCap(); } });
+    return v;
+  }
   function fitSmall(el, w, h) {
     if (!lbSmall || !w || !h) return;
     var cs = getComputedStyle(lbm);
     var bw = lbm.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var bh = lbm.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    /* 정사각형 움짤은 EXPRESSION 과 같은 60% */
-    var k = Math.min(1, bw / w, bh / h) * (lbSq && w === h ? 0.6 : lbZoom);
+    /* 정사각형 움짤은 EXPRESSION 과 같은 60% · 작은 움짤(pre)을 먼저 띄울 땐 원본과 같은 크기가 되도록 '원본 크기 이하' 제한 없이 */
+    var k = Math.min(el && el._pre ? Infinity : 1, bw / w, bh / h) * (lbSq && w === h ? 0.6 : lbZoom);
     el.style.width = Math.round(w * k) + 'px';
     el.style.height = Math.round(h * k) + 'px';
   }
@@ -1769,6 +1833,7 @@ a.g-tag{cursor:pointer;transition:color .2s}
     var m = lbi.style.display === 'none' ? lbv : lbi;
     if (!m || !m.offsetHeight) return;
     lbc.style.top = (m.offsetTop + m.offsetHeight + 10) + 'px';
+    lbc.style.visibility = '';   /* 자리를 잡은 뒤에만 보이게 */
   }
   window.addEventListener('resize', function () { lbCap(); });
   /* list : [{ src, alt, cap, zoom }] · cap : 확대 시 아래에 보일 이름 · zoom : 그 움짤만 다른 크기 · i : 처음 보여줄 번호 · o.gif : 움짤 · o.onIndex(i) : 넘길 때마다 호출 (뒤의 캐러셀도 같이 이동)
@@ -1785,7 +1850,7 @@ a.g-tag{cursor:pointer;transition:color .2s}
     if (inFrame && lbHost) {
       try {
         parent.postMessage({ leuinZoom: {
-          items: lbList.map(function (x) { return { src: new URL(x.src, location.href).href, video: isFile(x.src), alt: x.alt || '', cap: x.cap || '', zoom: x.zoom || 0 }; }),
+          items: lbList.map(function (x) { return { src: new URL(x.src, location.href).href, pre: x.pre ? new URL(x.pre, location.href).href : '', video: isFile(x.src), alt: x.alt || '', cap: x.cap || '', zoom: x.zoom || 0 }; }),
           i: i || 0, gif: !!o.gif, zoom: o.zoom || 0.75
         } }, '*');
         return;
@@ -1802,7 +1867,8 @@ a.g-tag{cursor:pointer;transition:color .2s}
         lbDots.appendChild(d);
         var t = document.createElement('button');
         t.type = 'button'; t.setAttribute('aria-label', (k + 1) + '번 이미지 보기');
-        t.innerHTML = isFile(x.src) ? '<video src="' + esc(x.src) + '#t=0.1" muted playsinline preload="metadata"></video>'
+        /* 아래 작은 목록은 작은 움짤(pre)로 → 원본 여러 개를 동시에 받느라 확대가 늦어지지 않게 */
+        t.innerHTML = isFile(x.src) ? '<video src="' + esc(x.pre || x.src) + '#t=0.1" muted playsinline preload="metadata"></video>'
                                     : '<img src="' + esc(x.src) + '" alt="" draggable="false" loading="lazy" decoding="async">';
         t.addEventListener('click', function () { lbShow(k); });
         lbThumbs.appendChild(t);
@@ -1821,15 +1887,34 @@ a.g-tag{cursor:pointer;transition:color .2s}
     var it = lbList[lbIdx], src = it.src;
     clearSmall(lbi); clearSmall(lbv);
     lbZoom = it.zoom || lbZoom0;
-    lbc.textContent = it.cap || ''; lbc.style.top = '';
+    /* 설명은 움짤이 떠서 자리를 잡을 때까지 숨김 (로딩 중 위쪽에 잠깐 뜨지 않게) */
+    lbc.textContent = it.cap || ''; lbc.style.top = ''; lbc.style.visibility = 'hidden';
     /* mp4 등 영상은 영상으로 크게 보기 */
+    if (lbLoader) { lbLoader.removeAttribute('src'); lbLoader.load(); lbLoader = null; }
     if (isFile(src)) {
-      if (!lbv) {
-        lbv = document.createElement('video'); lbv.muted = true; lbv.loop = true; lbv.autoplay = true; lbv.setAttribute('playsinline', ''); lbm.insertBefore(lbv, lbi);
-        lbv.addEventListener('loadedmetadata', function () { fitSmall(lbv, lbv.videoWidth, lbv.videoHeight); lbArrows(); lbCap(); });
-      }
-      lbi.style.display = 'none'; lbi.removeAttribute('src'); lbv.style.display = ''; lbv.src = src;
+      if (!lbv) { lbv = newLbv(); lbm.insertBefore(lbv, lbi); }
+      lbi.style.display = 'none'; lbi.removeAttribute('src'); lbv.style.display = '';
+      /* 빨리 띄우기 : 목록에서 이미 받아 둔 작은 움짤(pre)을 먼저 크게 보여 주고,
+         원본이 끊김 없이 재생될 만큼 받아지면 같은 자리 · 같은 재생 위치로 원본과 바꿔 끼움 */
+      lbv._pre = !!it.pre;
+      lbv.src = it.pre || src;
       var pr = lbv.play && lbv.play(); if (pr && pr.catch) pr.catch(function () {});
+      if (it.pre) {
+        var L = lbLoader = newLbv(), idx = lbIdx, old = lbv;
+        L.autoplay = false; L.preload = 'auto'; L.style.display = 'none'; L.src = src;
+        L.addEventListener('canplaythrough', function once() {
+          L.removeEventListener('canplaythrough', once);
+          if (lbLoader !== L || lbIdx !== idx || lbv !== old || !lb.classList.contains('open')) return;
+          lbLoader = null;
+          try { L.currentTime = old.currentTime % (L.duration || 1e9); } catch (e) {}
+          L.style.width = old.style.width; L.style.height = old.style.height; L.style.display = '';
+          old.parentNode.replaceChild(L, old); old.pause(); old.removeAttribute('src'); old.load();
+          lbv = L; L.autoplay = true;
+          var p2 = L.play(); if (p2 && p2.catch) p2.catch(function () {});
+          fitSmall(L, L.videoWidth, L.videoHeight); lbArrows(); lbCap();
+        });
+        L.load();
+      }
     } else {
       if (lbv) { lbv.style.display = 'none'; lbv.removeAttribute('src'); }
       lbi.style.display = ''; lbi.src = src; lbi.alt = it.alt || '';
@@ -1849,6 +1934,7 @@ a.g-tag{cursor:pointer;transition:color .2s}
     lb.classList.remove('open');
     lbi.removeAttribute('src');
     if (lbv) { lbv.pause(); lbv.removeAttribute('src'); lbv.load(); }
+    if (lbLoader) { lbLoader.removeAttribute('src'); lbLoader.load(); lbLoader = null; }
     lbThumbs.innerHTML = '';
     if (!inFrame) document.body.style.overflow = '';
   }
@@ -2139,16 +2225,38 @@ a.g-tag{cursor:pointer;transition:color .2s}
       if (!has[gi]) gi = has.indexOf(true);
       sub = '<div class="gsub" role="tablist">' + groups.map(function (g, k) {
         return (k ? '<i aria-hidden="true"></i>' : '') + '<button type="button" role="tab" data-g="' + k + '" aria-selected="' + (k === gi) + '"' +
-          (has[k] ? '' : ' disabled aria-disabled="true" title="준비중"') + '>' + esc(g) + '</button>';
+          (has[k] ? '' : ' disabled aria-disabled="true" aria-label="' + esc(g) + ' (준비중)"') + '>' + esc(g) + '</button>';
       }).join('') + '</div>';
       /* EXPRESSION(표정) : 움짤을 한 번만 깔아 두고 소메뉴는 고른 종류만 보이게 거르기 (다시 그리지 않아 영상이 새로 뜨지 않음) */
       if (/표정|EXPRESSION/i.test((cat && cat.name) || '')) var filt = true;
       else items = items.filter(function (x) { return gs(x).indexOf(groups[gi]) >= 0; });
     }
+    /* 페이지 : 움짤의 page(비우면 1)가 여러 개면 한 페이지씩, 양옆 화살표로 넘김 (앞/뒤 페이지가 없으면 그쪽 화살표 없음) */
+    var pgs = [], pi = 0, grpAll = items;   /* grpAll : 페이지로 나누기 전 이 소메뉴의 모든 움짤 (확대 보기에서 페이지를 넘나듦) */
+    function pageOf(x) { return Math.max(1, parseInt(x.page, 10) || 1); }
+    if (!filt) {
+      items.forEach(function (x) { var p = Math.max(1, parseInt(x.page, 10) || 1); if (pgs.indexOf(p) < 0) pgs.push(p); });
+      pgs.sort(function (a, b) { return a - b; });
+      if (pgs.length > 1) {
+        cat._pg = cat._pg || {};
+        var pkey = groups.length ? groups[gi] : '';
+        pi = Math.min(pgs.length - 1, Math.max(0, cat._pg[pkey] || 0));
+        items = items.filter(function (x) { return Math.max(1, parseInt(x.page, 10) || 1) === pgs[pi]; });
+      }
+    }
     function cells(from, to) {
       /* 3칸 묶음에 'XYZ' · 'XY' · '아에이오우' 움짤이 있으면 첫 줄 가운데에 따로, 나머지(X·Y·Z 등)는 둘째 줄부터 */
       var idx = [], solo = [], rest = [];
       for (var q = from; q < to; q++) idx.push(q);
+      /* 소메뉴별 한 줄 개수 (탭 설정 perRow, 각 줄 가운데)
+         숫자 { "V Bridger": 2 } → 2 · 2 · 2 … / 목록 { "V Bridger": [2, 3, 1] } → 2 · 3 · 1 (남으면 마지막 개수로 반복) */
+      var per = !filt && groups.length && cat && cat.perRow ? cat.perRow[groups[gi]] : null;
+      per = Array.isArray(per) ? per.map(function (n) { return parseInt(n, 10) || 0; }).filter(function (n) { return n > 0; }) : (parseInt(per, 10) > 0 ? [parseInt(per, 10)] : []);
+      if (per.length) {
+        var out = '', r0 = 0, rk = 0;
+        while (r0 < idx.length) { var nn = per[Math.min(rk++, per.length - 1)]; out += ul(idx.slice(r0, r0 + nn), ' gsplit grow'); r0 += nn; }
+        return out;
+      }
       if ((cols || 3) === 3) idx.forEach(function (i) { (/^\s*(xyz?|아에이오우)\s*$/i.test(items[i].caption || '') ? solo : rest).push(i); });
       if (solo.length && rest.length) return ul(solo, ' gsplit gsolo') + ul(rest, ' gsplit');
       return ul(idx, '');
@@ -2156,8 +2264,12 @@ a.g-tag{cursor:pointer;transition:color .2s}
     function ul(idx, extra) {
       return '<ul class="ggrid' + ((cols || 3) === 3 ? ' c3' : '') + extra + '" style="--gc:' + (cols || 3) + '">' + idx.map(function (i) {
         var it = items[i];
-        return '<li><button type="button" class="gimg" data-i="' + i + '" aria-label="' + esc(it.caption || ((i + 1) + '번 움짤')) + ' 크게 보기">' +
-          (isFile(it.src) ? '<video src="' + esc(it.src) + '" muted autoplay loop playsinline preload="metadata"></video>'
+        /* 거르는 탭(EXPRESSION) : perRow { "기본": 4 } 면 그 묶음 움짤은 한 줄에 4개 크기로 (전체에서도 첫 줄에 4개) */
+        var pn = 0;
+        if (filt && cat && cat.perRow) gs(it).forEach(function (g) { var n = parseInt(cat.perRow[g], 10); if (n > 0 && !Array.isArray(cat.perRow[g])) pn = pn || n; });
+        var lst = pn ? ' style="flex-basis:calc((100% - ' + (pn - 1) + ' * var(--cg)) / ' + pn + ' - .1px)"' : '';   /* .1px : 반올림으로 줄이 넘어가지 않게 */
+        return '<li' + lst + (+it.box > 0 ? ' data-box="' + (+it.box) + '"' : '') + '><button type="button" class="gimg" data-i="' + i + '" aria-label="' + esc(it.caption || ((i + 1) + '번 움짤')) + ' 크게 보기">' +
+          (isFile(it.src) ? '<video class="glazy"' + (RAT && RAT[thumbOf(it.src)] ? ' style="aspect-ratio:' + (1 / RAT[thumbOf(it.src)]) + '"' : '') + ' src="' + esc(thumbOf(it.src)) + '" data-full="' + esc(it.src) + '" muted loop playsinline preload="metadata"></video>'
                           : '<img src="' + esc(it.src) + '" alt="' + esc(it.caption || '') + '" loading="lazy" decoding="async">') + '</button>' +
           (it.caption ? '<p class="gcap">' + fmt(it.caption) + '</p>' : '') + '</li>';
       }).join('') + '</ul>';
@@ -2178,7 +2290,72 @@ a.g-tag{cursor:pointer;transition:color .2s}
     }
     else if (nb) html += '<fieldset class="og gbase">' + ((cat.baseTitle || '기본 제공') ? '<legend class="ogt">' + esc(cat.baseTitle || '기본 제공') + '</legend>' : '') + cells(0, nb) + '</fieldset>';
     if (items.length > nb) html += '<div class="grest">' + cells(nb, items.length) + '</div>';
+    /* 비교 움짤이 있는 페이지 : 오른쪽 아래에 안내 (마우스가 있는 기기만) */
+    /* 아래 줄 : 가운데 페이지 점 · 오른쪽 비교 안내 */
+    var note = items.some(function (x) { return x.cmp; }) && window.matchMedia && matchMedia('(hover:hover)').matches;
+    /* 점은 이전 페이지 상태로 그렸다가 바로 다음 프레임에 새 페이지로 → 길쭉한 점이 미끄러지듯 옮겨감 */
+    cat._pgLast = cat._pgLast || {};
+    var pPrev = pgs.length > 1 && cat._pgLast[pkey] != null && cat._pgLast[pkey] < pgs.length ? cat._pgLast[pkey] : pi;
+    if (pgs.length > 1) cat._pgLast[pkey] = pi;
+    var dots = pgs.length > 1 ? '<div class="gdots" role="tablist">' + pgs.map(function (p, k) {
+      return '<button type="button" role="tab" data-p="' + k + '" aria-selected="' + (k === pPrev) + '" aria-label="' + (k + 1) + '페이지"></button>';
+    }).join('') + '</div>' : '';
+    /* 움짤의 credit (예: 'I: 멩긴님') : 이 페이지에 보이는 움짤의 표기를 아래 줄 오른쪽에 */
+    var credits = [];
+    if (!filt) items.forEach(function (x) { var c = String(x.credit || '').trim(); if (c && credits.indexOf(c) < 0) credits.push(c); });
+    var right = [note ? '* 마우스를 올려 비교해 보세요' : ''].concat(credits).filter(Boolean).join(' · ');
+    if (right || dots) html += '<div class="gfoot">' + dots + (right ? '<p class="gcmp-note">' + esc(right) + '</p>' : '') + '</div>';
+    /* 화살표 : 양쪽 항상, 끝에서 처음으로 · 처음에서 끝으로 돌아감 */
+    if (pgs.length > 1) {
+      html = '<div class="gpages">' +
+        '<button type="button" class="sc-arrow prev gpg" data-d="-1" aria-label="이전 페이지">' + ARW_PL + '</button>' +
+        html +
+        '<button type="button" class="sc-arrow next gpg" data-d="1" aria-label="다음 페이지">' + ARW_PR + '</button>' +
+        '</div>';
+    }
+    /* 다시 그릴 때 칸이 줄었다 커지지 않게 : 새 움짤 크기를 알 때까지 이전 높이를 최소 높이로 붙잡아 둠 */
+    var h0 = root.offsetHeight;
+    if (h0) root.style.minHeight = h0 + 'px';
     root.innerHTML = sub + html;
+    if (h0) {
+      var vs = root.querySelectorAll('video.glazy'), left = vs.length, done = false;
+      var release = function () { if (done) return; done = true; root.style.minHeight = ''; placeArrows(root); };
+      if (!left) release();
+      each(vs, function (v) {
+        if (v.readyState >= 1) { if (!--left) release(); }
+        else { var f = function () { v.removeEventListener('loadedmetadata', f); v.removeEventListener('error', f); if (!--left) release(); }; v.addEventListener('loadedmetadata', f); v.addEventListener('error', f); }
+      });
+      setTimeout(release, 2500);
+    }
+    each(root.querySelectorAll('ul.ggrid'), fitRows);   /* 칸 비율 지정(data-box)은 영상이 오기 전부터 */
+    placeArrows(root);
+    /* 비교 움짤 (cmp) : 마우스를 올리면 상대 쪽(퀄리티업 ↔ 베이직)의 같은 움짤을 옆에 (cmpSide: left 면 왼쪽, 아니면 오른쪽) */
+    if (window.matchMedia && matchMedia('(hover:hover)').matches) each(root.querySelectorAll('.gimg'), function (b) {
+      var it = items[+b.getAttribute('data-i')];
+      if (!it || !it.cmp) return;
+      var li = b.parentNode, pop = null;
+      li.classList.add('gcmp-host');
+      b.addEventListener('mouseenter', function () {
+        if (pop) return;
+        pop = document.createElement('div');
+        pop.className = 'gcmp' + (it.cmpSide === 'left' ? ' left' : '');
+        /* 올린 움짤 칸과 똑같은 위치 · 크기 (실제 칸을 재서 그대로, 영상은 비율 유지해 칸 안에) */
+        pop.innerHTML = '<div class="gcmp-m" style="width:' + b.offsetWidth + 'px;height:' + b.offsetHeight + 'px"><video src="' + esc(thumbOf(it.cmp)) + '" data-full="' + esc(it.cmp) + '" muted loop playsinline autoplay></video>' +
+          (it.cmpLabel ? '<span class="gcmp-t">' + esc(it.cmpLabel) + '</span>' : '') + '</div>';
+        li.appendChild(pop);
+        requestAnimationFrame(function () { if (pop) pop.classList.add('on'); });
+      });
+      b.addEventListener('mouseleave', function () { if (pop) { pop.remove(); pop = null; } });
+    });
+    each(root.querySelectorAll('.gpg'), function (b) {
+      b.addEventListener('click', function () { var n = pgs.length; cat._pg[pkey] = (pi + (+b.getAttribute('data-d')) + n) % n; GifGrid(root, list, cols, cat); });
+    });
+    if (pPrev !== pi) requestAnimationFrame(function () { requestAnimationFrame(function () {
+      each(root.querySelectorAll('.gdots button'), function (b) { b.setAttribute('aria-selected', String(+b.getAttribute('data-p') === pi)); });
+    }); });
+    each(root.querySelectorAll('.gdots button'), function (b) {
+      b.addEventListener('click', function () { var k = +b.getAttribute('data-p'); if (k === pi) return; cat._pg[pkey] = k; GifGrid(root, list, cols, cat); });
+    });
     var cur = gi;
     function show(k) {
       cur = k;
@@ -2188,8 +2365,10 @@ a.g-tag{cursor:pointer;transition:color .2s}
         if (on && li.hidden) { li.hidden = false; li.classList.remove('gin'); void li.offsetWidth; li.classList.add('gin'); }
         else li.hidden = !on;
       });
+      each(root.querySelectorAll('ul.ggrid'), fitRows);
     }
     if (filt) show(gi);
+    each(root.querySelectorAll('video.glazy'), watchVid);
     each(root.querySelectorAll('.gsub button'), function (b) {
       b.addEventListener('click', function () {
         cat._gi = +b.getAttribute('data-g');
@@ -2199,12 +2378,31 @@ a.g-tag{cursor:pointer;transition:color .2s}
     each(root.querySelectorAll('.gimg'), function (b) {
       b.addEventListener('click', function () {
         /* 확대 시 아래에 이름 표시 (정사각형 움짤은 EXPRESSION 과 같은 60% 크기) · 거르는 탭은 지금 보이는 움짤끼리만 넘김 */
-        var vis = filt ? items.filter(function (x) { return gs(x).indexOf(groups[cur]) >= 0; }) : items;
-        openLB(vis.map(function (x) {
-          var cap = String(x.caption || '').replace(/\*\*/g, '').replace(/\[\[|\]\]/g, '').trim();
-          return { src: x.src, alt: cap, cap: cap };
-        }), vis.indexOf(items[+b.getAttribute('data-i')]),
-          { gif: true, zoom: /표정|EXPRESSION/i.test((cat && cat.name) || '') ? 0.6 : 0.75 });
+        /* 페이지가 여러 개면 확대 보기는 모든 페이지를 페이지 순서대로 이어서 (마지막 움짤 → 다음 페이지 첫 움짤) */
+        var multiPg = !filt && pgs.length > 1;
+        var vis = filt ? items.filter(function (x) { return gs(x).indexOf(groups[cur]) >= 0; })
+                : multiPg ? grpAll.map(function (x, k) { return [pageOf(x), k, x]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (a) { return a[2]; })
+                : items;
+        /* 확대용 묶음 영상(lb)이 같은 움짤끼리는 한 장으로 (예: 아에이오우 두 개 → 나란히 붙인 영상 하나) */
+        var slides = [], keys = [], owners = [];
+        vis.forEach(function (x) {
+          var k = x.lb || x.src;
+          if (keys.indexOf(k) >= 0) return;
+          owners.push(x);
+          var cap = String(x.lb ? (x.lbCap || x.caption || '') : (x.caption || '')).replace(/\*\*/g, '').replace(/\[\[|\]\]/g, '').replace(/\s*\n\s*/g, ' ').trim();
+          var pre = !x.lb && isFile(k) && thumbOf(k) !== k ? thumbOf(k) : '';   /* 목록용 작은 움짤을 먼저 */
+          var zm = x.lb && +x.lbZoom > 0 && +x.lbZoom <= 1 ? +x.lbZoom : 0;   /* 묶음 영상 확대 크기 따로 (예: 아에이오우 0.375 = 기본 0.75 의 절반) */
+          keys.push(k); slides.push({ src: k, pre: pre, alt: cap, cap: cap, zoom: zm });
+        });
+        var me = items[+b.getAttribute('data-i')];
+        openLB(slides, keys.indexOf(me.lb || me.src),
+          { gif: true, zoom: /표정|EXPRESSION/i.test((cat && cat.name) || '') ? 0.6 : 0.75,
+            /* 확대 보기에서 다른 페이지의 움짤로 넘어가면 바깥 목록도 그 페이지로 */
+            onIndex: multiPg ? function (k) {
+              var x = owners[k]; if (!x) return;
+              var np = pgs.indexOf(pageOf(x));
+              if (np >= 0 && np !== (cat._pg[pkey] || 0)) { cat._pg[pkey] = np; GifGrid(root, list, cols, cat); }
+            } : null });
       });
     });
   }
@@ -2237,6 +2435,86 @@ a.g-tag{cursor:pointer;transition:color .2s}
   /* ---------- 리깅 캐러셀 : 가운데 큰 영상 카드 + 양옆 카드 일부 / 화살표·스와이프·드래그 / 점 + 썸네일 줄 ---------- */
   function ytId(u) { var m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : ''; }
   function isFile(u) { return /\.(mp4|webm|mov)(\?|$)/i.test(String(u || '')); }
+  /* 목록용 작은 움짤 : images/head/X1.mp4 → images/thumb/head/X1.mp4 (가로 660px). 없으면 원본으로 (맨 위 오류 처리) */
+  function thumbOf(u) { u = String(u || ''); return /^images\/(?!thumb\/)[^?#]+\.mp4$/i.test(u) ? u.replace(/^images\//, 'images/thumb/') : u; }
+  /* 움짤은 화면에 보일 때만 재생 (화면 밖 · 숨긴 소메뉴는 멈춤) → 여러 개를 동시에 돌리지 않아 덜 버벅임 */
+  var vidIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      v.setAttribute('data-vis', e.isIntersecting ? '1' : '0');
+      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { rootMargin: '200px 0px' }) : null;
+  /* 한 줄(3칸)에 세로 길이가 다른 움짤이 있으면 : 칸 높이를 그 줄에서 가장 짧은 움짤에 맞추고,
+     긴 움짤은 그 높이에 맞춰 비율 그대로 줄임 (칸 가로폭은 그대로 → 양옆 흰 여백) */
+  function fitRows(ul) {
+    if (!ul || !ul.classList.contains('c3')) return;   /* 3칸 줄만 */
+    var lis = Array.prototype.filter.call(ul.children, function (li) { return !li.hidden; });
+    Array.prototype.forEach.call(ul.children, function (li) { if (li.hidden) fitCell(li, 0); });
+    for (var s = 0; s < lis.length; s += 3) {
+      var row = lis.slice(s, s + 3), rs = row.map(function (li) {
+        var m = li.querySelector('video,img'), w = m && (m.videoWidth || m.naturalWidth), h = m && (m.videoHeight || m.naturalHeight);
+        return w && h ? h / w : 0;
+      });
+      var known = rs.filter(Boolean), min = known.length ? Math.min.apply(null, known) : 0;
+      row.forEach(function (li, k) {
+        /* data-box : 칸 비율(세로/가로) 직접 지정 (예: BODY 베이직 여캐 → 퀄리티업과 같은 세로 길이) */
+        var bx = +li.getAttribute('data-box') || 0;
+        fitCell(li, bx ? bx : (rs[k] && rs[k] > min + 0.005 ? min : 0));
+      });
+    }
+  }
+  function fitCell(li, r) {
+    var b = li.querySelector('.gimg'), m = b && b.querySelector('video,img');
+    if (!m) return;
+    b.style.aspectRatio = r ? String(1 / r) : '';
+    b.style.background = r ? '#fff' : '';
+    m.style.height = r ? '100%' : '';
+    m.style.objectFit = r ? 'contain' : '';
+  }
+  /* 한 번 본 움짤의 세로/가로 비율 기억 → 다음에 그릴 때 영상이 오기 전부터 칸 크기를 잡아 둠 */
+  var RAT = {};
+  /* 페이지 화살표 : 칸 안에서 움짤 묶음 양옆의 빈 여백 정중앙 (여백이 화살표보다 좁으면 칸 안쪽 끝에 붙임) */
+  function placeArrows(root) {
+    var gp = root.querySelector('.gpages');
+    if (!gp) return;
+    var gr = gp.getBoundingClientRect(), L = Infinity, R = -Infinity;
+    each(gp.querySelectorAll('.ggrid>li:not([hidden])'), function (li) { var r = li.getBoundingClientRect(); if (r.width) { L = Math.min(L, r.left); R = Math.max(R, r.right); } });
+    if (!isFinite(L)) return;
+    var ml = L - gr.left, mr = gr.right - R;
+    /* 높이 : 첫째 줄 움짤 아래 모서리 ~ 둘째 줄 움짤 위 모서리 사이 정중앙 (줄이 하나뿐이면 묶음 세로 가운데) */
+    var rows = {};
+    each(gp.querySelectorAll('.ggrid>li:not([hidden]) .gimg'), function (g) {
+      var r = g.getBoundingClientRect(), t = Math.round(r.top);
+      rows[t] = Math.max(rows[t] || 0, r.bottom);
+    });
+    var tops = Object.keys(rows).map(Number).sort(function (a, b) { return a - b; });
+    var cy = tops.length > 1 ? (rows[tops[0]] + tops[1]) / 2 - gr.top : gr.height / 2;
+    each(gp.querySelectorAll('.gpg'), function (b) {
+      b.style.top = cy + 'px'; b.style.marginTop = (-b.offsetHeight / 2) + 'px';
+      var w = b.offsetWidth, prev = b.classList.contains('prev'), m = prev ? ml : mr;
+      var x = (m >= w + 8 ? (m - w) / 2 : 0) - 9;   /* 여백 정중앙에서 바깥으로 9px */
+      if (prev) { b.style.left = x + 'px'; b.style.right = 'auto'; }
+      else { b.style.right = x + 'px'; b.style.left = 'auto'; }
+    });
+  }
+  window.addEventListener('resize', function () { each(document.querySelectorAll('.gpages'), function (g) { placeArrows(g.parentNode); }); });
+  function watchVid(v) {
+    var fit = function () {
+      if (v.videoWidth) { var s = v.getAttribute('src'); RAT[s] = v.videoHeight / v.videoWidth; v.style.aspectRatio = ''; }
+      fitRows(v.closest('ul'));
+      var gp = v.closest('.gpages'); if (gp) placeArrows(gp.parentNode);   /* 움짤 크기가 정해지면 화살표 높이 다시 */
+    };
+    v.addEventListener('loadedmetadata', fit);
+    if (v.readyState >= 1) fit();
+    /* 첫 장면이 그려질 수 있을 때 보이게 */
+    var shown = function () { v.classList.add('ok'); };
+    if (v.readyState >= 2) shown(); else { v.addEventListener('loadeddata', shown); v.addEventListener('error', shown); }
+    setTimeout(shown, 3000);   /* 혹시 신호가 안 와도 3초 뒤엔 보이게 */
+    if (vidIO) vidIO.observe(v);
+    else { v.autoplay = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  }
   function ytThumb(id) { return 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg'; }
   /* 큰 카드는 고화질 썸네일로 교체 : maxresdefault(1280) → sddefault(640) 순서로 시도,
      없으면(유튜브는 120px 회색 그림을 줌) 기존 hqdefault 를 그대로 둡니다. */
