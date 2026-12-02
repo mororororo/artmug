@@ -3596,6 +3596,8 @@ video.glazy.ok{opacity:1}
     var start = inFrame ? viewTop : window.pageYOffset, dist = y - start;
     if (Math.abs(dist) < 2) return 300;
     var dur = reduce ? 1 : Math.min(1100, Math.max(600, Math.abs(dist) * 0.32)), t0 = performance.now();
+    /* 아트머그 안 : 이동은 바깥 페이지(embed.js)가 직접 스크롤 (아이폰 사파리는 다른 주소의 iframe 이 바깥 화면을 스크롤하지 못하게 막음) */
+    if (inFrame && lbHost) { try { parent.postMessage({ leuinScroll: { y: y, dur: dur } }, '*'); return dur; } catch (e) {} }
     function step(now) {
       var p = Math.min(1, (now - t0) / dur);
       var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;

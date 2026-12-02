@@ -542,6 +542,27 @@
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
 
+  /* 메뉴 이동 : 본문이 알려 준 위치(본문 iframe 안 y)로 아트머그 화면을 부드럽게 스크롤
+     (아이폰 사파리는 다른 주소의 iframe 이 바깥 화면을 직접 스크롤하지 못해서 바깥에서 대신 함) */
+  var scRaf = 0;
+  function hostScroll(d) {
+    var y = +d.y, dur = Math.max(1, Math.min(1500, +d.dur || 700));
+    if (!isFinite(y)) return;
+    var start = window.pageYOffset, to = Math.max(0, Math.round(frame.getBoundingClientRect().top + start + y)), dist = to - start, t0 = 0;
+    cancelAnimationFrame(scRaf);
+    if (Math.abs(dist) < 2) return;
+    function step(now) {
+      if (!t0) t0 = now;
+      var p = Math.min(1, (now - t0) / dur), k = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, Math.round(start + dist * k));
+      if (p < 1) scRaf = requestAnimationFrame(step);
+    }
+    scRaf = requestAnimationFrame(step);
+  }
+  /* 손가락으로 화면을 만지면 진행 중인 메뉴 이동은 멈춤 */
+  window.addEventListener('touchstart', function () { cancelAnimationFrame(scRaf); }, { passive: true });
+  window.addEventListener('wheel', function () { cancelAnimationFrame(scRaf); }, { passive: true });
+
   /* 본문 높이 자동 조절 · 문의 창 열기 */
   function hello() { try { frame.contentWindow.postMessage({ leuinHost: 1 }, ORIGIN); } catch (er) {} }
   frame.addEventListener('load', hello);
@@ -564,6 +585,7 @@
     }
     /* 사진 · 움짤 확대 보기 : 아트머그 화면 전체를 어둡게 하고 그 위에 크게 */
     if (e.data.leuinZoom) { zoom(e.data.leuinZoom); return; }
+    if (e.data.leuinScroll) { hostScroll(e.data.leuinScroll); return; }
     if (typeof e.data === 'object' && 'leuinCmp' in e.data) { cmpShow(e.data.leuinCmp); return; }
     if (typeof e.data === 'object' && 'leuinTip' in e.data) { if (e.data.leuinTip) tipShow(e.data.leuinTip); else tipHide(); return; }
     var h = +e.data.leuinHeight;
