@@ -164,8 +164,15 @@
     zthumbs.innerHTML = '';
     document.documentElement.style.overflow = zOverflow;
   }
-  var zLoader = null;
+  var zLoader = null, zSpinT = 0;
+  function zSpin(on) {
+    var s = zbox && zbox.querySelector('.lzm-s'); if (!s) return;
+    clearTimeout(zSpinT);
+    if (on) zSpinT = setTimeout(function () { s.classList.add('on'); }, 150);
+    else s.classList.remove('on');
+  }
   function zClearMedia() {
+    zSpin(false);
     if (zLoader) { zLoader.removeAttribute('src'); zLoader.load(); zLoader = null; }
     if (zmedia) { if (zmedia.pause) zmedia.pause(); zmedia.removeAttribute('src'); if (zmedia.load) zmedia.load(); zmedia.parentNode.removeChild(zmedia); zmedia = null; }
   }
@@ -181,6 +188,10 @@
       '.lzm.cap .lzm-w{padding-bottom:40px}' +
       '.lzm-c{position:absolute;left:0;right:0;top:0;display:none;margin:0;padding:0 16px;color:#fff;font:15px/1.4 sans-serif;text-align:center;pointer-events:none}' +
       '.lzm.cap .lzm-c{display:block}' +
+      '.lzm-c .lzm-cs{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}' +
+      /* 로딩 표시 : 움짤 · 이미지가 뜰 때까지 가운데에서 도는 원 (0.15초 뒤부터) */
+      '.lzm-s{position:absolute;left:50%;top:50%;z-index:3;width:38px;height:38px;margin:-19px 0 0 -19px;border:3px solid rgba(255,255,255,.22);border-top-color:#fff;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .2s}' +
+      '.lzm-s.on{opacity:1;animation:lzmspin .8s linear infinite}@keyframes lzmspin{to{transform:rotate(360deg)}}' +
       '.lzm-w img,.lzm-w video{display:block;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}' +
       '.lzm-a{position:absolute;top:50%;z-index:2;display:none;place-items:center;width:46px;height:46px;margin-top:-23px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;opacity:.85;outline:none;transition:opacity .2s,background .2s;-webkit-tap-highlight-color:transparent}' +
       '@media (hover:hover){.lzm-a:hover{opacity:1;background:rgba(255,255,255,.24)}}' +
@@ -198,6 +209,9 @@
       '.lzm-t button{position:relative;flex:none;width:58px;height:58px;padding:0;border:2px solid transparent;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;cursor:pointer;opacity:.5;transition:opacity .2s,border-color .2s}' +
       '.lzm-t button:hover{opacity:.85}' +
       '.lzm-t button[aria-current="true"]{border-color:#fff;opacity:1}' +
+      '.lzm-t .lzm-tl{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);max-width:92%;overflow:hidden;color:#fff;font:800 13px/1.1 sans-serif;letter-spacing:.02em;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 0 3px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.7);pointer-events:none}' +
+      '.lzm-t button.pgs{margin-left:4px}' +
+      '@media (max-width:760px){.lzm-t button.pgs{margin-left:3px}.lzm-t .lzm-tl{font-size:11px}}' +
       '.lzm-t img,.lzm-t video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none;border-radius:0}' +
       '@media (max-width:760px){.lzm.multi .lzm-w{padding:0}.lzm.multi{padding-bottom:39px}.lzm-a,.lzm-a:hover,.lzm-a:active,.lzm-a:focus{width:38px;height:38px;margin-top:-19px;background:rgba(0,0,0,.35);opacity:.85;transition:none}.lzm-a svg{width:22px;height:22px}' +
       '.lzm-d button{width:6px;height:6px}.lzm-t{gap:6px}.lzm-t button{width:48px;height:48px;border-radius:8px}}';
@@ -206,7 +220,7 @@
     zbox.className = 'lzm';
     zbox.innerHTML = '<button type="button" class="lzm-x" aria-label="닫기">✕</button>' +
       '<div class="lzm-w"><button type="button" class="lzm-a p" aria-label="이전 이미지">' + ZARW.replace('__', '14.5 6l-6 6 6 6') + '</button>' +
-      '<button type="button" class="lzm-a n" aria-label="다음 이미지">' + ZARW.replace('__', '9.5 6l6 6-6 6') + '</button><p class="lzm-c" aria-live="polite"></p></div>' +
+      '<button type="button" class="lzm-a n" aria-label="다음 이미지">' + ZARW.replace('__', '9.5 6l6 6-6 6') + '</button><p class="lzm-c" aria-live="polite"></p><div class="lzm-s" aria-hidden="true"></div></div>' +
       '<div class="lzm-nav"><div class="lzm-d"></div><div class="lzm-t"></div></div>';
     zwrap = zbox.querySelector('.lzm-w'); zdots = zbox.querySelector('.lzm-d'); zthumbs = zbox.querySelector('.lzm-t');
     zbox.querySelector('.lzm-a.p').addEventListener('click', function (e) { e.stopPropagation(); zStep(-1); });
@@ -230,13 +244,31 @@
     document.documentElement.appendChild(zbox);
   }
   function zStep(d) { if (zList.length > 1) zShow(zIdx + d); }
-  /* 화살표 : 화면 끝이 아니라 보이는 이미지 좌우 25px 바깥 (자리가 모자라면 화면 안쪽 끝에 붙음) */
+  /* 확대 크기 배율 : it = 그 장, (w, h) = 영상 · 이미지 크기, noCap = 작은 움짤(pre)이라 '원본 크기 이하' 제한 없음 */
+  var zDims = [];   /* 장마다 크기 [w, h, pre] : 아래 작은 목록이 불러오는 대로 채움 → 화살표를 가장 넓은 장 기준으로 고정 */
+  function zBox() {
+    var cs = getComputedStyle(zwrap);
+    return [zwrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), zwrap.clientHeight - parseFloat(cs.paddingBottom) - parseFloat(cs.paddingTop)];
+  }
+  function zK(it, w, h, noCap, box) {
+    var bw = box[0], bh = box[1], cap = noCap ? Infinity : 1;
+    if (!zSmall) return Math.min(cap, bw / w, bh / h);   /* 휴대폰 · 일러스트 : 칸 안에 꽉 (원본보다 키우지 않음) */
+    /* zw(아에이오우 묶음 : 정사각형 두 개를 나란히) : 높이를 다른 정사각형 움짤과 똑같이 (가용 가로 · 세로 중 짧은 쪽의 60%),
+       나란히 놓아 화면 가로를 넘을 때만 가로에 맞춰 줄임 */
+    if (it && it.zw) return Math.min(0.6 * Math.min(bw, bh) / h, bw / w);
+    /* 정사각형 움짤은 EXPRESSION 과 같은 60% */
+    return Math.min(cap, bw / w, bh / h) * (w === h ? 0.6 : ((it && it.zoom) || zZoom));
+  }
+  /* 화살표 : 이 목록에서 가장 넓게 뜨는 장의 좌우 25px 바깥에 고정 → 넘겨도 화살표가 움직이지 않음 (자리가 모자라면 화면 안쪽 끝) */
   function zArrows() {
-    if (!zOpen() || zList.length < 2 || !zmedia || !zmedia.offsetWidth) return;
+    if (!zOpen() || zList.length < 2) return;
     var P = zbox.querySelector('.lzm-a.p'), N = zbox.querySelector('.lzm-a.n');
-    var W = zwrap.clientWidth, aw = P.offsetWidth || 46;
-    P.style.left = Math.max(0, zmedia.offsetLeft - 25 - aw) + 'px';
-    N.style.right = Math.max(0, W - zmedia.offsetLeft - zmedia.offsetWidth - 25 - aw) + 'px';
+    var box = zBox(), mw = zmedia && zmedia.offsetWidth || 0;
+    zDims.forEach(function (d, k) { if (d && d[0] && d[1]) mw = Math.max(mw, d[0] * zK(zList[k], d[0], d[1], d[2], box)); });
+    if (!mw) return;
+    var W = zwrap.clientWidth, aw = P.offsetWidth || 46, side = (W - mw) / 2;
+    P.style.left = Math.max(0, side - 25 - aw) + 'px';
+    N.style.right = Math.max(0, side - 25 - aw) + 'px';
   }
   window.addEventListener('resize', zArrows);
   /* 리깅 샘플 이름 : 확대한 움짤 바로 아래 */
@@ -244,6 +276,8 @@
     if (!zOpen() || !zmedia || !zmedia.offsetHeight) return;
     var c = zbox.querySelector('.lzm-c');
     c.style.top = (zmedia.offsetTop + zmedia.offsetHeight + 10) + 'px';
+    var ss = c.querySelectorAll('.lzm-cs');
+    for (var q = 0; q < ss.length; q++) ss[q].style.left = (zmedia.offsetLeft + (+ss[q].getAttribute('data-x')) * zmedia.offsetWidth - c.offsetLeft) + 'px';
     c.style.visibility = '';   /* 자리를 잡은 뒤에만 보이게 */
   }
   window.addEventListener('resize', function () { zCap(); });
@@ -254,26 +288,31 @@
     zClearMedia();
     /* 설명은 움짤이 떠서 자리를 잡을 때까지 숨김 (로딩 중 위쪽에 잠깐 뜨지 않게) */
     var zc = zbox.querySelector('.lzm-c'); zc.textContent = it.cap || ''; zc.style.top = ''; zc.style.visibility = 'hidden';
+    /* 칸마다 이름(caps) : 따로따로, 위치는 zCap 에서 움짤 칸 정중앙에 */
+    if (it.caps && it.caps.length) {
+      zc.textContent = '';
+      it.caps.forEach(function (c) { var s = document.createElement('span'); s.className = 'lzm-cs'; s.textContent = c[0]; s.setAttribute('data-x', c[1]); zc.appendChild(s); });
+    }
     var m = document.createElement(it.video ? 'video' : 'img');
     function fit(w, h) {
       fit0(w, h);
       zArrows(); zCap();
     }
     function fit0(w, h) {
-      if (!zSmall || !w || !h) return;
-      var cs = getComputedStyle(zwrap);
-      var bw = zwrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), bh = zwrap.clientHeight;
-      var bh2 = bh - parseFloat(cs.paddingBottom) - parseFloat(cs.paddingTop);
-      /* 정사각형 움짤은 EXPRESSION 과 같은 60% */
-      /* 작은 움짤(pre)을 먼저 띄울 땐 원본과 같은 크기가 되도록 '원본 크기 이하' 제한 없이 */
-      var k = Math.min(m._pre ? Infinity : 1, bw / w, bh2 / h) * (w === h ? 0.6 : (it.zoom || zZoom));
+      if (!w || !h) return;
+      zDims[zIdx] = [w, h, !!m._pre];
+      if (!zSmall) return;
+      var k = zK(it, w, h, m._pre, zBox());
       m.style.width = Math.round(w * k) + 'px';
       m.style.height = Math.round(h * k) + 'px';
     }
+    zSpin(true);
     if (it.video) {
       m.muted = true; m.loop = true; m.autoplay = true; m.setAttribute('playsinline', '');
       m.addEventListener('loadedmetadata', function () { fit(m.videoWidth, m.videoHeight); });
-    } else { m.alt = it.alt || ''; m.draggable = false; m.addEventListener('load', function () { fit(m.naturalWidth, m.naturalHeight); }); }
+      m.addEventListener('loadeddata', function () { zSpin(false); });
+    } else { m.alt = it.alt || ''; m.draggable = false; m.addEventListener('load', function () { zSpin(false); fit(m.naturalWidth, m.naturalHeight); }); }
+    m.addEventListener('error', function () { zSpin(false); });
     /* 빨리 띄우기 : 이미 받아 둔 작은 움짤(pre)을 먼저 보여 주고, 원본이 끊김 없이 재생될 만큼 받아지면 같은 재생 위치로 바꿔 끼움 */
     m._pre = !!(it.video && it.pre);
     m.src = m._pre ? it.pre : it.src;
@@ -296,7 +335,7 @@
       });
       L.load();
     }
-    else if (m.complete) fit(m.naturalWidth, m.naturalHeight);
+    else if (m.complete) { zSpin(false); fit(m.naturalWidth, m.naturalHeight); }
     var k;
     for (k = 0; k < zdots.children.length; k++) zdots.children[k].setAttribute('aria-current', k === zIdx ? 'true' : 'false');
     for (k = 0; k < zthumbs.children.length; k++) zthumbs.children[k].setAttribute('aria-current', k === zIdx ? 'true' : 'false');
@@ -310,7 +349,8 @@
     /* 예전 형식 { src, video } 도 받음 */
     var list = d.items && d.items.length ? d.items : [{ src: d.src, video: d.video }];
     list = list.filter(function (x) { return x && /^https:\/\//.test(String(x.src || '')); })
-               .map(function (x) { var z = +x.zoom; return { src: String(x.src), pre: /^https:\/\//.test(String(x.pre || '')) ? String(x.pre) : '', video: !!x.video, alt: String(x.alt || ''), cap: String(x.cap || ''), zoom: z > 0 && z <= 1 ? z : 0 }; });
+               .map(function (x) { var z = +x.zoom; return { src: String(x.src), pre: /^https:\/\//.test(String(x.pre || '')) ? String(x.pre) : '', zw: !!x.zw, tl: String(x.tl || ''), pg: +x.pg || 0,
+                 caps: Array.isArray(x.caps) ? x.caps.filter(function (c) { return c && c[0]; }).map(function (c) { return [String(c[0]), +c[1] || 0.5]; }) : null, video: !!x.video, alt: String(x.alt || ''), cap: String(x.cap || ''), zoom: z > 0 && z <= 1 ? z : 0 }; });
     if (!list.length) return;
     if (!zbox) zBuild();
     zoomClose();
@@ -320,7 +360,7 @@
     var multi = list.length > 1;
     zbox.classList.toggle('multi', multi);
     zbox.classList.toggle('cap', list.some(function (x) { return !!x.cap; }));
-    zdots.innerHTML = ''; zthumbs.innerHTML = '';
+    zdots.innerHTML = ''; zthumbs.innerHTML = ''; zDims = [];
     if (multi) list.forEach(function (x, k) {
       var b = document.createElement('button');
       b.type = 'button'; b.setAttribute('aria-label', (k + 1) + '번 이미지');
@@ -333,6 +373,14 @@
       if (x.video) { tm.muted = true; tm.setAttribute('playsinline', ''); tm.preload = 'metadata'; tm.src = (x.pre || x.src) + '#t=0.1'; }
       else { tm.alt = ''; tm.loading = 'lazy'; tm.draggable = false; tm.src = x.src; }
       t.appendChild(tm);
+      /* 가운데 이름 (X · Y · Z · XY · XYZ 등) · 다음 페이지가 시작되는 곳은 간격 1.5배 */
+      if (x.tl) { var tl = document.createElement('span'); tl.className = 'lzm-tl'; tl.textContent = x.tl; t.appendChild(tl); }
+      if (k && x.pg && list[k - 1].pg && x.pg !== list[k - 1].pg) t.classList.add('pgs');
+      /* 이 장의 크기를 기억 → 화살표 고정 위치 계산 */
+      tm.addEventListener(x.video ? 'loadedmetadata' : 'load', function () {
+        var w = tm.videoWidth || tm.naturalWidth, h = tm.videoHeight || tm.naturalHeight;
+        if (w && h && !(zDims[k] && !zDims[k][2])) { zDims[k] = [w, h, !!(x.video && x.pre)]; zArrows(); }
+      });
       t.addEventListener('click', function () { zShow(k); });
       zthumbs.appendChild(t);
     });

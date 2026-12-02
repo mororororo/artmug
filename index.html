@@ -541,6 +541,10 @@ body.inframe .follow{position:relative;top:0;transition:transform .45s cubic-bez
 .lbp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:64px 16px}
 .lb.multi .lbp{padding-bottom:14px}
 .lbm{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+/* 확대 보기 로딩 표시 : 움짤 · 이미지가 뜰 때까지 가운데에서 도는 원 (금방 뜨면 안 보이게 0.15초 뒤부터) */
+.lbspin{position:absolute;left:50%;top:50%;z-index:3;width:38px;height:38px;margin:-19px 0 0 -19px;border:3px solid rgba(255,255,255,.22);border-top-color:#fff;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .2s}
+.lbspin.on{opacity:1;animation:lbspin .8s linear infinite}
+@keyframes lbspin{to{transform:rotate(360deg)}}
 .lbm img{display:block;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 /* 여러 장일 때 : 좌우 화살표 + 아래 동그라미 · 작은 썸네일 (확대 상태 그대로 넘김) */
 .lb.multi .lbm{padding:0 74px}
@@ -564,6 +568,10 @@ body.inframe .follow{position:relative;top:0;transition:transform .45s cubic-bez
 .lbt button:hover{opacity:.85}
 .lbt button[aria-current="true"]{border-color:#fff;opacity:1}
 .lbt img,.lbt video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+/* 아래 작은 목록 : 가운데 이름(X · Y · Z · XY · XYZ 등), 다음 페이지가 시작되는 곳은 간격 1.5배 (8 → 12px, 모바일 6 → 9px) */
+.lbt .lbtl{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);max-width:92%;overflow:hidden;color:#fff;font:800 13px/1.1 var(--en);letter-spacing:.02em;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 0 3px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.7);pointer-events:none}
+.lbt button.pgs{margin-left:4px}
+@media (max-width:760px){.lbt button.pgs{margin-left:3px}.lbt .lbtl{font-size:11px}}
 @media (max-width:760px){
   .lb.multi .lbm{padding:0}
   /* 눌러도 색 · 투명도 그대로 */
@@ -578,6 +586,8 @@ body.inframe .follow{position:relative;top:0;transition:transform .45s cubic-bez
 .lb.cap .lbm{padding-bottom:40px}
 .lbc{position:absolute;left:0;right:0;top:0;display:none;margin:0;padding:0 16px;color:#fff;font-size:15px;line-height:1.4;text-align:center;pointer-events:none}
 .lb.cap .lbc{display:block}
+/* 칸마다 이름 (예: 아에이오우 V Bridger O · X) : 각 칸 정중앙 아래 */
+.lbc .lbcs{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
 .lbx{position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer;opacity:.85;transition:opacity .2s}
 .lbx:hover{opacity:1}
 .lbx:focus,.lbx:focus-visible{outline:none;box-shadow:none}
@@ -1801,29 +1811,56 @@ video.glazy.ok{opacity:1}
   function newLbv() {
     var v = document.createElement('video'); v.muted = true; v.loop = true; v.autoplay = true; v.setAttribute('playsinline', '');
     v.addEventListener('loadedmetadata', function () { if (v === lbv) { fitSmall(v, v.videoWidth, v.videoHeight); lbArrows(); lbCap(); } });
+    v.addEventListener('loadeddata', function () { if (v === lbv) lbSpin(false); });
+    v.addEventListener('error', function () { if (v === lbv) lbSpin(false); });
     return v;
+  }
+  /* 로딩 표시 */
+  var lbSpinEl = document.createElement('div'), lbSpinT = 0;
+  lbSpinEl.className = 'lbspin'; lbSpinEl.setAttribute('aria-hidden', 'true');
+  lbm.appendChild(lbSpinEl);
+  function lbSpin(on) {
+    clearTimeout(lbSpinT);
+    if (on) lbSpinT = setTimeout(function () { lbSpinEl.classList.add('on'); }, 150);
+    else lbSpinEl.classList.remove('on');
+  }
+  lbi.addEventListener('load', function () { lbSpin(false); });
+  lbi.addEventListener('error', function () { lbSpin(false); });
+  /* 확대 크기 배율 : it = 그 장, (w, h) = 영상 · 이미지 크기, noCap = 작은 움짤(pre)이라 '원본 크기 이하' 제한 없음 */
+  function lbBox() {
+    var cs = getComputedStyle(lbm);
+    return [lbm.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), lbm.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)];
+  }
+  function lbK(it, w, h, noCap, box) {
+    var bw = box[0], bh = box[1], cap = noCap ? Infinity : 1;
+    if (!lbSmall) return Math.min(cap, bw / w, bh / h);   /* 휴대폰 · 일러스트 : 칸 안에 꽉 (원본보다 키우지 않음) */
+    /* zw(아에이오우 묶음 : 정사각형 두 개를 나란히) : 높이를 다른 정사각형 움짤과 똑같이 (가용 가로 · 세로 중 짧은 쪽의 60%),
+       나란히 놓아 화면 가로를 넘을 때만 가로에 맞춰 줄임 */
+    if (it && it.zw) return Math.min(0.6 * Math.min(bw, bh) / h, bw / w);
+    /* 정사각형 움짤은 EXPRESSION 과 같은 60% */
+    return Math.min(cap, bw / w, bh / h) * (lbSq && w === h ? 0.6 : ((it && it.zoom) || lbZoom0));
   }
   function fitSmall(el, w, h) {
     if (!lbSmall || !w || !h) return;
-    var cs = getComputedStyle(lbm);
-    var bw = lbm.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var bh = lbm.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    /* 정사각형 움짤은 EXPRESSION 과 같은 60% · 작은 움짤(pre)을 먼저 띄울 땐 원본과 같은 크기가 되도록 '원본 크기 이하' 제한 없이 */
-    var k = Math.min(el && el._pre ? Infinity : 1, bw / w, bh / h) * (lbSq && w === h ? 0.6 : lbZoom);
+    var k = lbK(lbList[lbIdx], w, h, el && el._pre, lbBox());
     el.style.width = Math.round(w * k) + 'px';
     el.style.height = Math.round(h * k) + 'px';
+    lbDims[lbIdx] = [w, h, !!(el && el._pre)];
   }
+  /* 장마다 크기 [w, h, pre] : 아래 작은 목록이 불러오는 대로 채움 → 화살표를 가장 넓은 장 기준으로 고정 */
+  var lbDims = [];
   function clearSmall(el) { if (el) { el.style.width = ''; el.style.height = ''; } }
   lbi.addEventListener('load', function () { fitSmall(lbi, lbi.naturalWidth, lbi.naturalHeight); lbArrows(); lbCap(); });
-  /* 화살표 : 화면 끝이 아니라 보이는 이미지 좌우 25px 바깥 (자리가 모자라면 화면 안쪽 끝에 붙음) */
+  /* 화살표 : 이 목록에서 가장 넓게 뜨는 장의 좌우 25px 바깥에 고정 → 넘겨도 화살표가 움직이지 않음 (자리가 모자라면 화면 안쪽 끝) */
   function lbArrows() {
     if (!lb.classList.contains('open') || lbList.length < 2) return;
     var m = lbi.style.display === 'none' ? lbv : lbi, P = $('lbPrev'), N = $('lbNext');
-    if (!m || !m.offsetWidth) return;
-    var W = lbm.clientWidth, aw = P.offsetWidth || 46;
-    var l = m.offsetLeft, r = W - (m.offsetLeft + m.offsetWidth);
-    P.style.left = Math.max(0, l - 25 - aw) + 'px';
-    N.style.right = Math.max(0, r - 25 - aw) + 'px';
+    var box = lbBox(), mw = m && m.offsetWidth || 0;
+    lbDims.forEach(function (d, k) { if (d && d[0] && d[1]) mw = Math.max(mw, d[0] * lbK(lbList[k], d[0], d[1], d[2], box)); });
+    if (!mw) return;
+    var W = lbm.clientWidth, aw = P.offsetWidth || 46, side = (W - mw) / 2;
+    P.style.left = Math.max(0, side - 25 - aw) + 'px';
+    N.style.right = Math.max(0, side - 25 - aw) + 'px';
   }
   window.addEventListener('resize', lbArrows);
   /* 리깅 샘플 이름 : 확대한 움짤 바로 아래 */
@@ -1833,6 +1870,7 @@ video.glazy.ok{opacity:1}
     var m = lbi.style.display === 'none' ? lbv : lbi;
     if (!m || !m.offsetHeight) return;
     lbc.style.top = (m.offsetTop + m.offsetHeight + 10) + 'px';
+    each(lbc.querySelectorAll('.lbcs'), function (s) { s.style.left = (m.offsetLeft + (+s.getAttribute('data-x')) * m.offsetWidth - lbc.offsetLeft) + 'px'; });
     lbc.style.visibility = '';   /* 자리를 잡은 뒤에만 보이게 */
   }
   window.addEventListener('resize', function () { lbCap(); });
@@ -1850,7 +1888,7 @@ video.glazy.ok{opacity:1}
     if (inFrame && lbHost) {
       try {
         parent.postMessage({ leuinZoom: {
-          items: lbList.map(function (x) { return { src: new URL(x.src, location.href).href, pre: x.pre ? new URL(x.pre, location.href).href : '', video: isFile(x.src), alt: x.alt || '', cap: x.cap || '', zoom: x.zoom || 0 }; }),
+          items: lbList.map(function (x) { return { src: new URL(x.src, location.href).href, pre: x.pre ? new URL(x.pre, location.href).href : '', zw: x.zw ? 1 : 0, tl: x.tl || '', pg: x.pg || 0, caps: x.caps || null, video: isFile(x.src), alt: x.alt || '', cap: x.cap || '', zoom: x.zoom || 0 }; }),
           i: i || 0, gif: !!o.gif, zoom: o.zoom || 0.75
         } }, '*');
         return;
@@ -1858,7 +1896,7 @@ video.glazy.ok{opacity:1}
     }
     var multi = lbList.length > 1;
     lb.classList.toggle('multi', multi);
-    lbDots.innerHTML = ''; lbThumbs.innerHTML = '';
+    lbDots.innerHTML = ''; lbThumbs.innerHTML = ''; lbDims = [];
     if (multi) {
       lbList.forEach(function (x, k) {
         var d = document.createElement('button');
@@ -1868,8 +1906,20 @@ video.glazy.ok{opacity:1}
         var t = document.createElement('button');
         t.type = 'button'; t.setAttribute('aria-label', (k + 1) + '번 이미지 보기');
         /* 아래 작은 목록은 작은 움짤(pre)로 → 원본 여러 개를 동시에 받느라 확대가 늦어지지 않게 */
-        t.innerHTML = isFile(x.src) ? '<video src="' + esc(x.pre || x.src) + '#t=0.1" muted playsinline preload="metadata"></video>'
-                                    : '<img src="' + esc(x.src) + '" alt="" draggable="false" loading="lazy" decoding="async">';
+        t.innerHTML = (isFile(x.src) ? '<video src="' + esc(x.pre || x.src) + '#t=0.1" muted playsinline preload="metadata"></video>'
+                                    : '<img src="' + esc(x.src) + '" alt="" draggable="false" loading="lazy" decoding="async">') +
+                      (x.tl ? '<span class="lbtl">' + esc(x.tl) + '</span>' : '');
+        if (k && x.pg && lbList[k - 1].pg && x.pg !== lbList[k - 1].pg) t.classList.add('pgs');   /* 다음 페이지 시작 */
+        /* 이 장의 크기를 기억 → 화살표 고정 위치 계산 */
+        var tm = t.querySelector('video,img');
+        if (tm) {
+          var rec = function () {
+            var w = tm.videoWidth || tm.naturalWidth, h = tm.videoHeight || tm.naturalHeight;
+            if (w && h && !(lbDims[k] && !lbDims[k][2])) { lbDims[k] = [w, h, tm.tagName === 'VIDEO' && !!x.pre]; lbArrows(); }
+          };
+          tm.addEventListener(tm.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', rec);
+          if (tm.tagName === 'IMG' && tm.complete) rec();
+        }
         t.addEventListener('click', function () { lbShow(k); });
         lbThumbs.appendChild(t);
       });
@@ -1889,8 +1939,14 @@ video.glazy.ok{opacity:1}
     lbZoom = it.zoom || lbZoom0;
     /* 설명은 움짤이 떠서 자리를 잡을 때까지 숨김 (로딩 중 위쪽에 잠깐 뜨지 않게) */
     lbc.textContent = it.cap || ''; lbc.style.top = ''; lbc.style.visibility = 'hidden';
+    /* 칸마다 이름(caps) : 각 이름을 따로, 위치는 lbCap 에서 움짤 칸 정중앙에 맞춤 */
+    if (it.caps && it.caps.length) {
+      lbc.textContent = '';
+      it.caps.forEach(function (c) { var s = document.createElement('span'); s.className = 'lbcs'; s.textContent = c[0]; s.setAttribute('data-x', c[1]); lbc.appendChild(s); });
+    }
     /* mp4 등 영상은 영상으로 크게 보기 */
     if (lbLoader) { lbLoader.removeAttribute('src'); lbLoader.load(); lbLoader = null; }
+    lbSpin(true);
     if (isFile(src)) {
       if (!lbv) { lbv = newLbv(); lbm.insertBefore(lbv, lbi); }
       lbi.style.display = 'none'; lbi.removeAttribute('src'); lbv.style.display = '';
@@ -1918,7 +1974,7 @@ video.glazy.ok{opacity:1}
     } else {
       if (lbv) { lbv.style.display = 'none'; lbv.removeAttribute('src'); }
       lbi.style.display = ''; lbi.src = src; lbi.alt = it.alt || '';
-      if (lbi.complete) { if (lbSmall) fitSmall(lbi, lbi.naturalWidth, lbi.naturalHeight); lbArrows(); lbCap(); }
+      if (lbi.complete) { lbSpin(false); if (lbSmall) fitSmall(lbi, lbi.naturalWidth, lbi.naturalHeight); lbArrows(); lbCap(); }
     }
     each(lbDots.children, function (d, k) { d.setAttribute('aria-current', k === lbIdx ? 'true' : 'false'); });
     each(lbThumbs.children, function (t, k) { t.setAttribute('aria-current', k === lbIdx ? 'true' : 'false'); });
@@ -1935,6 +1991,7 @@ video.glazy.ok{opacity:1}
     lbi.removeAttribute('src');
     if (lbv) { lbv.pause(); lbv.removeAttribute('src'); lbv.load(); }
     if (lbLoader) { lbLoader.removeAttribute('src'); lbLoader.load(); lbLoader = null; }
+    lbSpin(false);
     lbThumbs.innerHTML = '';
     if (!inFrame) document.body.style.overflow = '';
   }
@@ -2392,7 +2449,11 @@ video.glazy.ok{opacity:1}
           var cap = String(x.lb ? (x.lbCap || x.caption || '') : (x.caption || '')).replace(/\*\*/g, '').replace(/\[\[|\]\]/g, '').replace(/\s*\n\s*/g, ' ').trim();
           var pre = !x.lb && isFile(k) && thumbOf(k) !== k ? thumbOf(k) : '';   /* 목록용 작은 움짤을 먼저 */
           var zm = x.lb && +x.lbZoom > 0 && +x.lbZoom <= 1 ? +x.lbZoom : 0;   /* 묶음 영상 확대 크기 따로 (예: 아에이오우 0.375 = 기본 0.75 의 절반) */
-          keys.push(k); slides.push({ src: k, pre: pre, alt: cap, cap: cap, zoom: zm });
+          /* tl : 아래 작은 목록 가운데 표시 (X · Y · Z · XY · XYZ 등 이름, [[ ]] 설명은 뺌) · pg : 페이지 (페이지가 바뀌는 곳은 간격 1.5배) */
+          var tl = String(x.caption || '').replace(/\[\[[\s\S]*?\]\]/g, '').replace(/\*\*/g, '').split('\n')[0].trim();
+          /* caps : 묶음 영상의 칸마다 이름 [[이름, 가로 위치 0~1], …] → 각 칸 정중앙 아래 */
+          var caps = x.lb && Array.isArray(x.lbCaps) ? x.lbCaps.filter(function (c) { return c && c[0]; }).map(function (c) { return [String(c[0]), +c[1] || 0.5]; }) : null;
+          keys.push(k); slides.push({ src: k, pre: pre, alt: cap, cap: cap, caps: caps, zoom: zm, zw: zm ? 1 : 0, tl: tl, pg: multiPg ? pageOf(x) : 0 });
         });
         var me = items[+b.getAttribute('data-i')];
         openLB(slides, keys.indexOf(me.lb || me.src),

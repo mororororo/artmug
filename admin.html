@@ -786,7 +786,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
      작업물은 { video } 만 남깁니다. (예전에 올린 이미지가 있으면 src 도 유지) */
   function rigItem(x, type) {
     x = x || {};
-    if (type === 'gif') { var g = { src: x.src || '', caption: x.caption || '', group: x.group || '' }; if (+x.page > 1) g.page = +x.page; if (x.lb) { g.lb = x.lb; if (x.lbCap) g.lbCap = x.lbCap; if (+x.lbZoom > 0) g.lbZoom = +x.lbZoom; } if (+x.box > 0) g.box = +x.box; if (x.credit) g.credit = x.credit; if (x.cmp) { g.cmp = x.cmp; if (x.cmpLabel) g.cmpLabel = x.cmpLabel; if (x.cmpSide) g.cmpSide = x.cmpSide; } return g; }
+    if (type === 'gif') { var g = { src: x.src || '', caption: x.caption || '', group: x.group || '' }; if (+x.page > 1) g.page = +x.page; if (x.lb) { g.lb = x.lb; if (x.lbCap) g.lbCap = x.lbCap; if (+x.lbZoom > 0) g.lbZoom = +x.lbZoom; if (Array.isArray(x.lbCaps)) g.lbCaps = x.lbCaps; } if (+x.box > 0) g.box = +x.box; if (x.credit) g.credit = x.credit; if (x.cmp) { g.cmp = x.cmp; if (x.cmpLabel) g.cmpLabel = x.cmpLabel; if (x.cmpSide) g.cmpSide = x.cmpSide; } return g; }
     var o = { video: x.video || '' };
     if (x.src) o.src = x.src;
     /* 영상 아래 표시 : 태그 · 기업세 · 그룹명 · 모델명 */

@@ -225,16 +225,36 @@
             "caption": "아에이오우",
             "group": "V Bridger",
             "lb": "images/head/AEIOU-pair.mp4",
-            "lbCap": "아에이오우 · 아에이오우 (V Bridger 미추가)",
-            "lbZoom": 0.375
+            "lbCap": "V Bridger O · V Bridger X",
+            "lbZoom": 0.375,
+            "lbCaps": [
+              [
+                "V Bridger O",
+                0.2449
+              ],
+              [
+                "V Bridger X",
+                0.7551
+              ]
+            ]
           },
           {
             "src": "images/head/AEIOUx.mp4",
             "caption": "아에이오우\n[[(V Bridger 미추가)]]",
             "group": "V Bridger",
             "lb": "images/head/AEIOU-pair.mp4",
-            "lbCap": "아에이오우 · 아에이오우 (V Bridger 미추가)",
-            "lbZoom": 0.375
+            "lbCap": "V Bridger O · V Bridger X",
+            "lbZoom": 0.375,
+            "lbCaps": [
+              [
+                "V Bridger O",
+                0.2449
+              ],
+              [
+                "V Bridger X",
+                0.7551
+              ]
+            ]
           },
           {
             "src": "images/head/V-Chewing1.mp4",
