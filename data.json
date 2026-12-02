@@ -141,84 +141,98 @@
           {
             "src": "images/head/hair-long2.mp4",
             "caption": "펌헤어",
-            "group": "헤어"
+            "group": "헤어",
+            "ar": 1.25
           },
           {
             "src": "images/head/hair-long1.mp4",
             "caption": "생머리",
-            "group": "헤어"
+            "group": "헤어",
+            "ar": 1.25
           },
           {
             "src": "images/head/XY1.mp4",
             "caption": "XY",
-            "group": "베이직"
+            "group": "베이직",
+            "ar": 1.0
           },
           {
             "src": "images/head/XY2.mp4",
             "caption": "XY",
             "group": "베이직",
-            "page": 2
+            "page": 2,
+            "ar": 1.0
           },
           {
             "src": "images/head/XY3.mp4",
             "caption": "XY",
             "group": "베이직",
             "page": 3,
-            "credit": "I: 멩긴님"
+            "credit": "I: 멩긴님",
+            "ar": 1.0
           },
           {
             "src": "images/head/X1.mp4",
             "caption": "X[[(40˚)]]",
-            "group": "베이직"
+            "group": "베이직",
+            "ar": 1.0
           },
           {
             "src": "images/head/Y1.mp4",
             "caption": "Y",
-            "group": "베이직"
+            "group": "베이직",
+            "ar": 1.0
           },
           {
             "src": "images/head/Z1.mp4",
             "caption": "Z",
-            "group": "베이직"
+            "group": "베이직",
+            "ar": 1.0
           },
           {
             "src": "images/head/X2.mp4",
             "caption": "X[[(40˚)]]",
             "group": "베이직",
-            "page": 2
+            "page": 2,
+            "ar": 1.0
           },
           {
             "src": "images/head/Y2.mp4",
             "caption": "Y",
             "group": "베이직",
-            "page": 2
+            "page": 2,
+            "ar": 1.0
           },
           {
             "src": "images/head/Z2.mp4",
             "caption": "Z",
             "group": "베이직",
-            "page": 2
+            "page": 2,
+            "ar": 1.0
           },
           {
             "src": "images/head/X3.mp4",
             "caption": "X[[(40˚)]]",
             "group": "베이직",
             "page": 3,
-            "credit": "I: 멩긴님"
+            "credit": "I: 멩긴님",
+            "ar": 1.0
           },
           {
             "src": "images/head/Y3.mp4",
             "caption": "Y",
             "group": "베이직",
             "page": 3,
-            "credit": "I: 멩긴님"
+            "credit": "I: 멩긴님",
+            "ar": 1.0
           },
           {
             "src": "images/head/Z3.mp4",
             "caption": "Z",
             "group": "베이직",
             "page": 3,
-            "credit": "I: 멩긴님"
+            "credit": "I: 멩긴님",
+            "ar": 1.0
           },
           {
             "src": "images/head/AEIOU1.mp4",
@@ -236,7 +250,8 @@
                 "V Bridger X",
                 0.7551
               ]
-            ]
+            ],
+            "ar": 1.0
           },
           {
             "src": "images/head/AEIOUx.mp4",
@@ -254,42 +269,50 @@
                 "V Bridger X",
                 0.7551
               ]
-            ]
+            ],
+            "ar": 1.0
           },
           {
             "src": "images/head/V-Chewing1.mp4",
             "caption": "오물오물",
-            "group": "V Bridger"
+            "group": "V Bridger",
+            "ar": 1.0
           },
           {
             "src": "images/head/V-MouthX1.mp4",
             "caption": "삐죽입",
-            "group": "V Bridger"
+            "group": "V Bridger",
+            "ar": 1.0
           },
           {
             "src": "images/head/V-Puff1.mp4",
             "caption": "볼빵빵",
-            "group": "V Bridger"
+            "group": "V Bridger",
+            "ar": 1.0
           },
           {
             "src": "images/head/V-Tongue1.mp4",
             "caption": "혀내밀기",
-            "group": "V Bridger"
+            "group": "V Bridger",
+            "ar": 1.0
           },
           {
             "src": "images/head/Acc-Horn1.mp4",
             "caption": "뿔",
-            "group": "소품"
+            "group": "소품",
+            "ar": 1.0
           },
           {
             "src": "images/head/AnimalEar1.mp4",
             "caption": "염소귀",
-            "group": "소품"
+            "group": "소품",
+            "ar": 1.0
           },
           {
             "src": "images/head/C-Cloak1.mp4",
             "caption": "망토",
-            "group": "소품"
+            "group": "소품",
+            "ar": 1.0
           }
         ],
         "name": "HEAD",
@@ -320,7 +343,8 @@
             "caption": "XYZ",
             "group": "퀄리티업",
             "cmp": "images/body/BXYZ1.mp4",
-            "cmpLabel": "베이직"
+            "cmpLabel": "베이직",
+            "ar": 1.8278
           },
           {
             "src": "images/body/BX-Q1.mp4",
@@ -328,21 +352,24 @@
             "group": "퀄리티업",
             "cmp": "images/body/BX1.mp4",
             "cmpLabel": "베이직",
-            "cmpSide": "left"
+            "cmpSide": "left",
+            "ar": 1.8278
           },
           {
             "src": "images/body/BY-Q1.mp4",
             "caption": "Y",
             "group": "퀄리티업",
             "cmp": "images/body/BY1.mp4",
-            "cmpLabel": "베이직"
+            "cmpLabel": "베이직",
+            "ar": 1.8278
           },
           {
             "src": "images/body/BZ-Q1.mp4",
             "caption": "Z",
             "group": "퀄리티업",
             "cmp": "images/body/BZ1.mp4",
-            "cmpLabel": "베이직"
+            "cmpLabel": "베이직",
+            "ar": 1.8278
           },
           {
             "src": "images/body/BXYZ1.mp4",
@@ -350,14 +377,16 @@
             "group": "베이직",
             "cmp": "images/body/BXYZ-Q1.mp4",
             "cmpLabel": "퀄리티업",
-            "box": 1.8278
+            "box": 1.8278,
+            "ar": 1.9042
           },
           {
             "src": "images/body/BXYZ2.mp4",
             "caption": "XYZ",
             "group": "베이직",
             "page": 2,
-            "box": 1.8278
+            "box": 1.8278,
+            "ar": 2.2
           },
           {
             "src": "images/body/BX1.mp4",
@@ -366,7 +395,8 @@
             "cmp": "images/body/BX-Q1.mp4",
             "cmpLabel": "퀄리티업",
             "cmpSide": "left",
-            "box": 1.8278
+            "box": 1.8278,
+            "ar": 2.1424
           },
           {
             "src": "images/body/BY1.mp4",
@@ -374,7 +404,8 @@
             "group": "베이직",
             "cmp": "images/body/BY-Q1.mp4",
             "cmpLabel": "퀄리티업",
-            "box": 1.8278
+            "box": 1.8278,
+            "ar": 2.1424
           },
           {
             "src": "images/body/BZ1.mp4",
@@ -382,63 +413,74 @@
             "group": "베이직",
             "cmp": "images/body/BZ-Q1.mp4",
             "cmpLabel": "퀄리티업",
-            "box": 1.8278
+            "box": 1.8278,
+            "ar": 2.1424
           },
           {
             "src": "images/body/BX2.mp4",
             "caption": "X",
             "group": "베이직",
             "page": 2,
-            "box": 1.8278
+            "box": 1.8278,
+            "ar": 2.2
           },
           {
             "src": "images/body/BY2.mp4",
             "caption": "Y",
             "group": "베이직",
             "page": 2,
-            "box": 1.8278
+            "box": 1.8278,
+            "ar": 2.2
           },
           {
             "src": "images/body/BZ2.mp4",
             "caption": "Z",
             "group": "베이직",
             "page": 2,
-            "box": 1.8278
+            "box": 1.8278,
+            "ar": 2.2
           },
           {
             "src": "images/body/Upper1.mp4",
             "caption": "상체물리",
-            "group": "의상"
+            "group": "의상",
+            "ar": 1.0
           },
           {
             "src": "images/body/C-Skirt1.mp4",
             "caption": "치마",
-            "group": "의상"
+            "group": "의상",
+            "ar": 1.0
           },
           {
             "src": "images/body/Pose-Pray1.mp4",
             "caption": "기도",
-            "group": "포즈"
+            "group": "포즈",
+            "ar": 1.4
           },
           {
             "src": "images/body/Pose-MIC1.mp4",
             "caption": "마이크",
-            "group": "포즈"
+            "group": "포즈",
+            "ar": 1.4
           },
           {
             "src": "images/body/Acc-Keyring1.mp4",
             "caption": "인형키링",
-            "group": "소품"
+            "group": "소품",
+            "ar": 1.0
           },
           {
             "src": "images/body/Acc-Necklace1.mp4",
             "caption": "목걸이",
-            "group": "소품"
+            "group": "소품",
+            "ar": 1.0
           },
           {
             "src": "images/body/Acc-Tassel1.mp4",
             "caption": "노리개",
-            "group": "소품"
+            "group": "소품",
+            "ar": 1.0
           }
         ],
         "name": "BODY",
@@ -457,37 +499,44 @@
           {
             "src": "images/expression/E-Flush1.mp4",
             "caption": "발그레",
-            "group": "전체, 기본제공"
+            "group": "전체, 기본제공",
+            "ar": 1.0
           },
           {
             "src": "images/expression/E-Serious1.mp4",
             "caption": "정색",
-            "group": "전체, 기본제공"
+            "group": "전체, 기본제공",
+            "ar": 1.0
           },
           {
             "src": "images/expression/E-Twinkle1.mp4",
             "caption": "반짝눈",
-            "group": "전체, 기본제공"
+            "group": "전체, 기본제공",
+            "ar": 1.0
           },
           {
             "src": "images/expression/E-Heart1.mp4",
             "caption": "하트눈",
-            "group": "전체, 기본제공"
+            "group": "전체, 기본제공",
+            "ar": 1.0
           },
           {
             "src": "images/expression/E-Tears1.mp4",
             "caption": "눈물",
-            "group": "전체, 단축키"
+            "group": "전체, 단축키",
+            "ar": 1.0
           },
           {
             "src": "images/expression/E-Tears2.mp4",
             "caption": "눈물[[(I: 멩긴님)]]",
-            "group": "전체, 단축키"
+            "group": "전체, 단축키",
+            "ar": 1.0
           },
           {
             "src": "images/expression/E-TearsAni1.mp4",
             "caption": "눈물",
-            "group": "전체, 애니메이션"
+            "group": "전체, 애니메이션",
+            "ar": 1.0
           }
         ],
         "name": "EXPRESSION",
@@ -526,7 +575,7 @@
     "post": "https://artmug.kr/index.php?channel=view&uid=36914"
   },
   "notice": {
-    "announce": "리깅 퀄리티업 타입 추가로 5만원 할인 이벤트를 진행하고 있습니다. (최신 샘플은 HEAD, BODY 탭을 참고 부탁드립니다)",
+    "announce": "리깅 퀄리티업 타입 추가로 5만원 할인 이벤트를 진행하고 있습니다.",
     "details": [
       {
         "body": "**문의**\n가격 안내를 통해 대략적인 견적 확인 후 **신청서를 작성하여 문의글을 남겨주시면** 내용에 따른 견적 및 일정을 안내드립니다.\n**의뢰 여부를 결정하는 데 필요한 중요한 사항**을 먼저 확인하고 싶으신 경우에는 양식 없이 문의하셔도 괜찮습니다.\n단, 의뢰 의사와 무관한 단순 문의, 페이지에 기재되어 있는 내용에 대한 재질문은 답변하지 않을 수 있습니다.\n\n**견적 및 추가금**\n페이지에 기재된 금액은 기본 작업 기준의 최소 금액이며, **==디자인의 복잡도와 세부 작업 내용에 따라 안내 견적은 다를 수 있습니다.==**\n파츠 분리 난이도, 추가 파츠 및 기능, 물리 연산 난이도 등 **작업량이 증가하는 요청**에는 추가금이 발생할 수 있습니다.\n**견적에 포함되지 않은 추가 요청이나 확정된 작업 내용의 변경** 또한 진행이 제한되거나 추가금이 발생할 수 있습니다.\n\n**예약 및 응답 **\n문의는 확인 후 순차적으로 답변드립니다.\n평균 응답 시간은 2시간 이내이며, 주 응답 시간대는 낮 12시부터 새벽 1시까지입니다.\n견적 안내 후 **==24시간 이내==**에 회신하지 않으시는 경우 의뢰 의사가 없는 것으로 간주합니다.\n견적 확인만으로는 작업 일정이 예약되지 않으며, 의뢰 진행 의사를 회신한 후 **{{전액 입금}}**이 확인되어야 예약이 확정됩니다.\n동일한 시간대에 문의가 겹치는 경우, **입금 순서에 따라 작업 일정이 다른 의뢰자에게 먼저 배정**될 수 있습니다.\n이에 대해 최대한 사전에 안내드리나, 회신이 늦는 경우에는 안내가 어려울 수 있습니다.",

@@ -1820,6 +1820,33 @@ video.glazy.ok{opacity:1}
   var lbSmall = false, lbZoom = 0.75, lbZoom0 = 0.75, lbSq = false;
   /* 확대 보기 영상 요소 (작은 움짤 → 원본으로 바꿔 끼울 때 같은 모양으로 새로 만듦) */
   var lbLoader = null;
+  /* 원본으로 바꿔 끼울 때 재생 위치 맞추기 : 모바일(특히 iOS)은 한 번도 재생하지 않은 영상의 재생 위치 지정을 무시하거나 늦게 반영해
+     원본이 처음(0초)부터 다시 도는 문제 → 원본을 먼저 작은 움짤 위치로 옮겨 'seeked' 를 확인한 뒤 바꿔 끼우고,
+     재생이 시작된 뒤 다시 어긋나 있으면 한 번 더 맞춤 */
+  function syncSwap(L, old, ok, swap) {
+    var d = L.duration || 0, done = false, tm;
+    function pos() { return d ? old.currentTime % d : old.currentTime; }
+    function go() {
+      if (done) return; done = true; clearTimeout(tm); L.removeEventListener('seeked', go);
+      if (!ok()) return;
+      var at = pos(), t1 = Date.now();
+      if (Math.abs(L.currentTime - at) > 0.25) { try { L.currentTime = at; } catch (e) {} }
+      swap();
+      function fix() {
+        L.removeEventListener('playing', fix);
+        if (!ok2()) return;
+        var want = at + (Date.now() - t1) / 1000; if (d) want %= d;
+        var gap = Math.abs(L.currentTime - want);
+        if (gap > 0.5 && (!d || gap < d - 0.5)) { try { L.currentTime = want; } catch (e) {} }
+      }
+      function ok2() { return L.parentNode && !L.paused; }
+      L.addEventListener('playing', fix);
+      setTimeout(fix, 800);
+    }
+    L.addEventListener('seeked', go);
+    tm = setTimeout(go, 1500);
+    try { L.currentTime = (pos() + 0.2) % (d || 1e9); } catch (e) { go(); }
+  }
   function newLbv() {
     var v = document.createElement('video'); v.muted = true; v.loop = true; v.autoplay = true; v.setAttribute('playsinline', '');
     v.addEventListener('loadedmetadata', function () { if (v === lbv) { fitSmall(v, v.videoWidth, v.videoHeight); lbArrows(); lbCap(); } });
@@ -1973,13 +2000,14 @@ video.glazy.ok{opacity:1}
         L.addEventListener('canplaythrough', function once() {
           L.removeEventListener('canplaythrough', once);
           if (lbLoader !== L || lbIdx !== idx || lbv !== old || !lb.classList.contains('open')) return;
-          lbLoader = null;
-          try { L.currentTime = old.currentTime % (L.duration || 1e9); } catch (e) {}
-          L.style.width = old.style.width; L.style.height = old.style.height; L.style.display = '';
-          old.parentNode.replaceChild(L, old); old.pause(); old.removeAttribute('src'); old.load();
-          lbv = L; L.autoplay = true;
-          var p2 = L.play(); if (p2 && p2.catch) p2.catch(function () {});
-          fitSmall(L, L.videoWidth, L.videoHeight); lbArrows(); lbCap();
+          syncSwap(L, old, function () { return lbLoader === L && lbIdx === idx && lbv === old && lb.classList.contains('open'); }, function () {
+            lbLoader = null;
+            L.style.width = old.style.width; L.style.height = old.style.height; L.style.display = '';
+            old.parentNode.replaceChild(L, old); old.pause(); old.removeAttribute('src'); old.load();
+            lbv = L; L.autoplay = true;
+            var p2 = L.play(); if (p2 && p2.catch) p2.catch(function () {});
+            fitSmall(L, L.videoWidth, L.videoHeight); lbArrows(); lbCap();
+          });
         });
         L.load();
       }
@@ -2279,6 +2307,7 @@ video.glazy.ok{opacity:1}
   /* baseCount 가 있으면 앞에서부터 그만큼을 '기본 제공' 같은 묶음 상자(가격 안내 묶음과 같은 모양)로 표시 */
   function GifGrid(root, list, cols, cat) {
     showLayout = null;
+    if (inFrame && lbHost) { try { parent.postMessage({ leuinCmp: null }, '*'); } catch (e) {} }   /* 다시 그릴 때 떠 있던 비교 영상 닫기 */
     var items = (list || []).filter(function (x) { return x && x.src; });
     if (!items.length) { root.innerHTML = '<div class="ph gph">작업물 준비 중입니다.</div>'; return; }
     /* 소메뉴 : 움짤의 '묶음 이름(group)' 순서대로. 고른 묶음의 움짤만 표시 */
@@ -2344,7 +2373,7 @@ video.glazy.ok{opacity:1}
         if (filt && cat && cat.perRow) gs(it).forEach(function (g) { var n = parseInt(cat.perRow[g], 10); if (n > 0 && !Array.isArray(cat.perRow[g])) pn = pn || n; });
         var lst = pn ? ' style="flex-basis:calc((100% - ' + (pn - 1) + ' * var(--cg)) / ' + pn + ' - .1px)"' : '';   /* .1px : 반올림으로 줄이 넘어가지 않게 */
         return '<li' + lst + (+it.box > 0 ? ' data-box="' + (+it.box) + '"' : '') + '><button type="button" class="gimg" data-i="' + i + '" aria-label="' + esc(it.caption || ((i + 1) + '번 움짤')) + ' 크게 보기">' +
-          (isFile(it.src) ? '<video class="glazy"' + (RAT && RAT[thumbOf(it.src)] ? ' style="aspect-ratio:' + (1 / RAT[thumbOf(it.src)]) + '"' : '') + ' src="' + esc(thumbOf(it.src)) + '" data-full="' + esc(it.src) + '" muted loop playsinline preload="metadata"></video>'
+          (isFile(it.src) ? '<video class="glazy"' + ((RAT && RAT[thumbOf(it.src)]) || +it.ar > 0 ? ' style="aspect-ratio:' + (1 / ((RAT && RAT[thumbOf(it.src)]) || +it.ar)) + '"' : '') + ' src="' + esc(thumbOf(it.src)) + '" data-full="' + esc(it.src) + '" muted loop playsinline preload="metadata"></video>'
                           : '<img src="' + esc(it.src) + '" alt="' + esc(it.caption || '') + '" loading="lazy" decoding="async">') + '</button>' +
           (it.caption ? '<p class="gcap">' + fmt(it.caption) + '</p>' : '') + '</li>';
       }).join('') + '</ul>';
@@ -2412,6 +2441,12 @@ video.glazy.ok{opacity:1}
       li.classList.add('gcmp-host');
       b.addEventListener('mouseenter', function () {
         if (pop) return;
+        /* 아트머그 안 : 본문 iframe 가장자리에서 잘리지 않도록 바깥 페이지(embed.js)가 같은 자리에 대신 띄움 */
+        if (inFrame && lbHost) {
+          var r = b.getBoundingClientRect(), L = it.cmpSide === 'left';
+          try { parent.postMessage({ leuinCmp: { src: new URL(thumbOf(it.cmp), location.href).href, label: it.cmpLabel || '',
+            x: L ? r.left - 12 - r.width : r.right + 12, y: r.top, w: r.width, h: r.height } }, '*'); pop = 'host'; return; } catch (e) {}
+        }
         pop = document.createElement('div');
         pop.className = 'gcmp' + (it.cmpSide === 'left' ? ' left' : '');
         /* 올린 움짤 칸과 똑같은 위치 · 크기 (실제 칸을 재서 그대로, 영상은 비율 유지해 칸 안에) */
@@ -2420,7 +2455,10 @@ video.glazy.ok{opacity:1}
         li.appendChild(pop);
         requestAnimationFrame(function () { if (pop) pop.classList.add('on'); });
       });
-      b.addEventListener('mouseleave', function () { if (pop) { pop.remove(); pop = null; } });
+      b.addEventListener('mouseleave', function () {
+        if (pop === 'host') { try { parent.postMessage({ leuinCmp: null }, '*'); } catch (e) {} pop = null; return; }
+        if (pop) { pop.remove(); pop = null; }
+      });
     });
     each(root.querySelectorAll('.gpg'), function (b) {
       b.addEventListener('click', function () { var n = pgs.length; cat._pg[pkey] = (pi + (+b.getAttribute('data-d')) + n) % n; GifGrid(root, list, cols, cat); });

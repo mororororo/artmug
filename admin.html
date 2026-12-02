@@ -244,6 +244,54 @@ code{padding:1px 6px;border-radius:6px;background:var(--chalk);font-size:12.5px}
 ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:decimal}
 .card{padding:26px;border:1px solid var(--line);border-radius:20px;background:#fff}
 .card h2{margin-bottom:14px;font-size:17px}
+/* 리깅 움짤 : 페이지처럼 소메뉴 → 페이지 → 칸 (2026-12) */
+.rg-subs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:2px 0 14px}
+.rg-subs button{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid #D5D6EE;border-radius:999px;background:#fff;color:var(--sub);font-size:13px;font-weight:700}
+.rg-subs button i{min-width:18px;padding:0 5px;border-radius:999px;background:var(--panel);color:var(--sub);font:700 11px/18px var(--en);font-style:normal;text-align:center}
+.rg-subs button[aria-selected="true"]{border-color:var(--bell);background:var(--chalk);color:var(--bell-deep)}
+.rg-subs button.empty{color:#B6B7CC}
+.rg-subs .add-sub{border-style:dashed;color:var(--bell-deep)}
+.rg-pages{display:grid;gap:18px}
+.rg-page{padding:14px;border:1.5px solid #D9DAF4;border-radius:22px;background:#fff}
+.rg-pt{margin:-2px 0 10px;color:var(--bell-deep);font:800 12px var(--en);letter-spacing:.08em;text-align:center}
+.rg-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px 18px;max-width:760px;margin:0 auto}
+.rg-cell{flex:0 0 calc((100% - (var(--rc) - 1) * 18px) / var(--rc));max-width:230px;display:grid;gap:6px;padding:6px;border:2px solid transparent;border-radius:16px;background:none;text-align:center}
+.rg-cell:hover{border-color:#D9DAF4}
+.rg-cell.on{border-color:var(--bell);background:var(--panel)}
+.rg-m{width:100%;aspect-ratio:1;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px #ECECF6}
+.rg-m video,.rg-m img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.rg-cap{font-size:13.5px;font-weight:700;line-height:1.4}
+.rg-cap small{color:#A4A5BF;font-size:11.5px;font-weight:600}
+.rg-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.rg-badges em{padding:0 7px;border-radius:999px;background:var(--panel);color:var(--sub);font:600 10.5px/17px var(--font);font-style:normal}
+.rg-badges em.new{background:var(--bell);color:var(--on-bell)}
+.rg-up{margin-top:16px}
+.rg-drop{display:grid;gap:4px;padding:18px;border:2px dashed #C9CAEA;border-radius:16px;background:#fff;color:var(--bell-deep);text-align:center;cursor:pointer;transition:background .2s,border-color .2s}
+.rg-drop span{color:var(--sub);font-size:12px}
+.rg-drop:hover,.rg-drop.over{border-color:var(--bell);background:var(--panel)}
+.rg-upopt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.rg-upopt select{width:auto;padding:6px 10px;font-size:12.5px}
+.rg-edit{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.rg-ev video,.rg-ev img{display:block;width:100%;border-radius:12px;background:#fff}
+.rg-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.rg-chips{display:flex;flex-wrap:wrap;gap:4px 14px}
+.rg-cmp{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;margin:4px 0 12px;padding:12px;border:1px solid #D9DAF4;border-radius:14px;background:#fff}
+.rg-cmppv{display:grid;place-items:center;width:92px;aspect-ratio:1/1.2;border-radius:10px;background:var(--panel);color:#A4A5BF;font-size:11px;overflow:hidden}
+.rg-cmppv video,.rg-cmppv img{display:block;width:100%;height:100%;object-fit:contain}
+.rg-adv summary,.rg-set summary{color:var(--bell-deep);font-size:12.5px;font-weight:700;cursor:pointer}
+.rg-set{margin-top:20px;padding:12px 16px;border:1px solid var(--line);border-radius:14px}
+@media(max-width:720px){.rg-edit{grid-template-columns:1fr}.rg-cell{flex-basis:calc(50% - 9px)}}
+/* 변환 진행 창 */
+.cv{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;gap:12px;align-items:center;width:380px;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(76,80,178,.2)}
+.cv[hidden]{display:none}
+.cv-pv{flex:none;width:72px;height:72px;border-radius:10px;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/12px 12px;overflow:hidden}
+.cv-pv video{width:100%;height:100%;object-fit:contain}
+.cv-body{display:grid;gap:5px;min-width:0;flex:1}
+.cv-name{overflow:hidden;font-size:13px;white-space:nowrap;text-overflow:ellipsis}
+.cv-bar{height:6px;border-radius:999px;background:var(--panel);overflow:hidden}
+.cv-bar i{display:block;height:100%;width:0;background:var(--bell);transition:width .2s}
+.cv-msg{color:var(--sub);font-size:12px}
+.cv-tip{color:#A4A5BF;font-size:11px;line-height:1.4}
 @media(max-width:720px){.grid2,.oc .row3{grid-template-columns:1fr}.srow{grid-template-columns:60px 1fr auto}.sec{padding:22px 16px}.ss{display:none}}
 </style>
 </head>
@@ -261,6 +309,8 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
 <main id="main"></main>
 
 <script src="defaults.js"></script>
+<script src="lib/mp4-muxer.js"></script>
+<script src="lib/webm2mp4.js"></script>
 <script>
 (function () {
   'use strict';
@@ -786,7 +836,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
      작업물은 { video } 만 남깁니다. (예전에 올린 이미지가 있으면 src 도 유지) */
   function rigItem(x, type) {
     x = x || {};
-    if (type === 'gif') { var g = { src: x.src || '', caption: x.caption || '', group: x.group || '' }; if (+x.page > 1) g.page = +x.page; if (x.lb) { g.lb = x.lb; if (x.lbCap) g.lbCap = x.lbCap; if (+x.lbZoom > 0) g.lbZoom = +x.lbZoom; if (Array.isArray(x.lbCaps)) g.lbCaps = x.lbCaps; } if (+x.box > 0) g.box = +x.box; if (x.credit) g.credit = x.credit; if (x.cmp) { g.cmp = x.cmp; if (x.cmpLabel) g.cmpLabel = x.cmpLabel; if (x.cmpSide) g.cmpSide = x.cmpSide; } return g; }
+    if (type === 'gif') { var g = { src: x.src || '', caption: x.caption || '', group: x.group || '' }; if (+x.page > 1) g.page = +x.page; if (x.lb) { g.lb = x.lb; if (x.lbCap) g.lbCap = x.lbCap; if (+x.lbZoom > 0) g.lbZoom = +x.lbZoom; if (Array.isArray(x.lbCaps)) g.lbCaps = x.lbCaps; } if (+x.box > 0) g.box = +x.box; if (+x.ar > 0) g.ar = +x.ar; if (x.credit) g.credit = x.credit; if (x.cmp) { g.cmp = x.cmp; if (x.cmpLabel) g.cmpLabel = x.cmpLabel; if (x.cmpSide) g.cmpSide = x.cmpSide; } return g; }
     var o = { video: x.video || '' };
     if (x.src) o.src = x.src;
     /* 영상 아래 표시 : 태그 · 기업세 · 그룹명 · 모델명 */
@@ -962,6 +1012,9 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
     var kids = [tabs];
     if (cur.type === 'gif') gifEditor(cur, kids);
     else videoEditor(cur, kids);
+    /* 움짤 탭 : 탭 설정은 접어 둠 (자주 안 바꿈) */
+    var setKids = kids;
+    if (cur.type === 'gif') { var setBox = h('details', { class: 'rg-set' }, [h('summary', { text: '탭 설정 (탭 이름 · 소메뉴 순서 · 한 줄 개수 · 탭 추가/삭제)' })]); kids.push(setBox); kids = { push: function (x) { setBox.appendChild(x); } }; }
     kids.push(h('div', { class: 'grid2', style: 'margin-top:18px' }, [
       field('탭 이름', inp(cur, 'name')),
       field('종류', (function () {
@@ -986,7 +1039,10 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
       h('button', { type: 'button', class: 'btn sm', text: '+ 탭 추가', onclick: function () { cats.push({ name: 'NEW', type: 'gif', cols: 3, items: [] }); rCat = cats.length - 1; touch(); render(); } }),
       cats.length > 1 ? h('button', { type: 'button', class: 'btn sm danger', text: '이 탭 삭제', onclick: function () { if (!confirm('"' + cur.name + '" 탭을 통째로 삭제할까요?')) return; cats.splice(rCat, 1); rCat = 0; touch(); render(); } }) : null
     ])]));
-    m.appendChild(guide('영상 캐러셀 탭은 YouTube 주소만 넣으면 썸네일과 재생 버튼이 자동으로 만들어져요. 움짤 탭은 GIF(또는 이미지)를 올리고 아래에 보일 짧은 설명을 적어요. GIF 는 움직임이 유지되도록 변환 없이 그대로 올라갑니다. ↑ / ↓ 로 순서를 바꾸고, "준비중"을 켠 탭은 페이지에서 회색(선택 불가)으로 보여요.'));
+    kids = setKids;
+    m.appendChild(guide(cur.type === 'gif'
+      ? '페이지와 같은 순서예요 : 위 탭 → 소메뉴 → 페이지. 움짤을 누르면 아래에서 이름 · 소메뉴 · 페이지 · 순서를 고칠 수 있어요. webm(Live2D 에서 내보낸 투명 배경)을 끌어 놓으면 이 브라우저가 흰 배경 mp4 와 목록용 작은 움짤로 바꿔 줘요. 파일 이름이 같은 움짤이 있으면 그 움짤을 교체하고, 없으면 새로 추가돼요. 다 고친 뒤 "저장 및 게시"를 눌러야 페이지에 올라가요. (PC 의 Chrome · Edge 에서만 변환돼요)'
+      : '영상 캐러셀 탭은 YouTube 주소만 넣으면 썸네일과 재생 버튼이 자동으로 만들어져요. "준비중"을 켠 탭은 페이지에서 회색(선택 불가)으로 보여요.'));
     m.appendChild(sec('5', '리깅', kids));
   }
 
@@ -1073,36 +1129,337 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
     box.appendChild(h('button', { type: 'button', class: 'btn sm', text: '+ 태그 추가', onclick: go }));
     return card('영상 태그 종류', [box], '영상마다 위에서 태그를 눌러 고르면 영상 아래 왼쪽에 태그로 표시돼요. 순서는 자동(퀄리티업 · V Bridger · ios → 신의상 · 신헤어 → 가나다)이고, 퀄리티업 · V Bridger · ios 는 연보라색이에요. 오른쪽 끝에는 모델 이름이 표시되며, 기업세 · 그룹이면 "기업세｜그룹명｜모델명"으로 나와요.');
   }
-  function gifEditor(cur, kids) {
-    var list = h('div', { class: 'rlist' });
-    cur.items.forEach(function (it, i) {
-      var th = h('div', { class: 'rthumb sq' });
-      var tsrc = mediaSrc(it.src);
-      if (tsrc && /\.(mp4|webm|mov)$/i.test(it.src)) th.appendChild(h('video', { src: tsrc, muted: true, autoplay: true, loop: true, playsinline: true }));
-      else if (tsrc) th.appendChild(h('img', { src: tsrc, alt: '' })); else th.textContent = '이미지 없음';
-      list.appendChild(h('div', { class: 'rrow' }, [
-        h('b', { class: 'rnum', text: String(i + 1) }),
-        th,
-        h('div', { style: 'display:grid;gap:6px' }, [
-          h('input', { type: 'text', value: it.caption || '', placeholder: '작은 설명 (예: 눈 깜빡임)', 'aria-label': (i + 1) + '번 설명',
-            oninput: function (e) { it.caption = e.target.value; touch(); } }),
-          h('input', { type: 'text', value: it.group || '', placeholder: '소메뉴 이름 (예: 퀄리티업 · 여러 개는 쉼표로: 전체, 애니메이션)', 'aria-label': (i + 1) + '번 묶음',
-            oninput: function (e) { it.group = e.target.value; touch(); } }),
-          h('input', { type: 'number', min: '1', step: '1', value: it.page || '', placeholder: '페이지 (비우면 1 · 같은 소메뉴 안에서 2, 3… 은 화살표로 넘겨 봄)', 'aria-label': (i + 1) + '번 페이지',
-            oninput: function (e) { var n = parseInt(e.target.value, 10); if (n > 1) it.page = n; else delete it.page; touch(); } })
-        ]),
-        (function () { var t = tools(cur.items, i, (i + 1) + '번 움짤'); t.insertBefore(replaceBtn(it, 'image/gif,.gif,image/*,video/mp4,.mp4,video/webm,.webm', '교체'), t.firstChild); return t; })()
-      ]));
+  /* ---------- 리깅 움짤 (HEAD · BODY · EXPRESSION) : 페이지와 같은 순서로 보기 ----------
+     메인 탭 → 소메뉴 → 페이지(1, 2, 3 …) → 움짤 칸. 칸을 누르면 아래에서 설명 · 소메뉴 · 페이지 등을 고침.
+     webm 을 올리면 이 브라우저에서 바로 mp4(흰 배경 · 원래 fps) + 목록용 작은 움짤(가로 660)로 바꿔서 저장 대기 */
+  var rSub = {}, rPick = {};
+  function gsOf(x) { return String(x.group || '').split(',').map(function (g) { return g.trim(); }).filter(Boolean); }
+  function thumbOf(u) { u = String(u || ''); return /^images\/(?!thumb\/)[^?#]+\.mp4$/i.test(u) ? u.replace(/^images\//, 'images/thumb/') : u; }
+  function isVid(u) { return /\.(mp4|webm|mov)(\?|#|$)/i.test(String(u || '')); }
+  function capNode(s) {
+    /* [[작은 글자]] → 작고 연한 회색 · **굵게** 는 글자만 · 줄바꿈 유지 (페이지와 같게) */
+    var p = h('p', { class: 'rg-cap' });
+    String(s || '').split(/(\[\[[\s\S]*?\]\])/).forEach(function (part) {
+      if (!part) return;
+      var m = part.match(/^\[\[([\s\S]*?)\]\]$/);
+      var t = (m ? m[1] : part).replace(/\*\*/g, '');
+      var el = m ? h('small', {}) : document.createElement('span');
+      t.split('\n').forEach(function (ln, k) { if (k) el.appendChild(h('br')); el.appendChild(document.createTextNode(ln)); });
+      p.appendChild(el);
     });
-    if (!cur.items.length) list.appendChild(h('p', { class: 'hint', style: 'margin:0', text: '등록된 움짤이 없습니다.' }));
-    var file = h('input', { type: 'file', accept: 'image/gif,.gif,image/*,video/mp4,.mp4,video/webm,.webm', multiple: true, style: 'display:none', onchange: function (e) {
-      var fs = Array.prototype.slice.call(e.target.files || []); e.target.value = ''; if (!fs.length) return;
-      busy++; setStatus('움짤 처리 중… (' + fs.length + '개)', '');
-      fs.reduce(function (p, f) { return p.then(function () { return processImage(f, rigDir(cur)).then(function (r) { pending[r.path] = { blob: r.blob, url: r.url }; cur.items.push({ src: r.path, caption: '' }); }); }); }, Promise.resolve())
-        .then(function () { busy--; touch(); render(); }, function (er) { busy--; setStatus(er.message, 'err'); render(); });
+    return p;
+  }
+  function mediaEl(src, small) {
+    if (!src) return h('div', { class: 'ph', text: '파일 없음' });
+    if (!isVid(src)) return h('img', { src: mediaSrc(src), alt: '' });
+    var v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+    var u = small ? mediaSrc(thumbOf(src)) : mediaSrc(src);
+    v.src = u;
+    /* 작은 움짤이 아직 없으면 원본으로 */
+    if (small && u !== mediaSrc(src)) v.addEventListener('error', function () { if (v.src.indexOf(mediaSrc(src)) < 0) v.src = mediaSrc(src); }, { once: true });
+    return v;
+  }
+  function rigNameOf(file) {
+    var n = String(file.name || 'clip').replace(/\.[^.]+$/, '').trim().replace(/\s+/g, '-').replace(/[^\w.\-가-힣]/g, '');
+    return n || ('clip-' + Date.now().toString(36));
+  }
+  function findRigItem(src) {
+    var hit = null;
+    (S.gallery.rigging || []).forEach(function (c) { (c.items || []).forEach(function (x) { if (!hit && x.src === src) hit = x; }); });
+    return hit;
+  }
+  function vidWidth(src) {
+    return new Promise(function (res) {
+      if (!src || !isVid(src)) return res(0);
+      var v = document.createElement('video'), t = setTimeout(function () { res(0); }, 6000);
+      v.muted = true; v.preload = 'metadata';
+      v.onloadedmetadata = function () { clearTimeout(t); res(v.videoWidth || 0); v.removeAttribute('src'); v.load(); };
+      v.onerror = function () { clearTimeout(t); res(0); };
+      v.src = mediaSrc(src);
+    });
+  }
+
+  /* 변환 진행 창 (화면 오른쪽 아래 고정 · 다시 그려도 유지) */
+  var cvBox = null;
+  function convBox() {
+    if (cvBox) return cvBox;
+    var pv = h('div', { class: 'cv-pv' }), name = h('b', { class: 'cv-name' }), msg = h('span', { class: 'cv-msg' }), bar = h('i');
+    var el = h('div', { class: 'cv', hidden: true }, [pv, h('div', { class: 'cv-body' }, [name, h('div', { class: 'cv-bar' }, [bar]), msg,
+      h('span', { class: 'cv-tip', text: '변환이 끝날 때까지 이 탭을 화면에 띄워 두세요. (다른 탭으로 가면 멈춰요)' })])]);
+    document.body.appendChild(el);
+    cvBox = { el: el, pv: pv, name: name, msg: msg, bar: bar };
+    return cvBox;
+  }
+  var convQ = Promise.resolve(), convN = 0;
+  function convWidthSel() {
+    var KEY = 'artmug-admin-convw', cur = '';
+    try { cur = localStorage.getItem(KEY) || ''; } catch (e) {}
+    var s = h('select', { class: 'rg-w', title: '변환할 mp4 가로 크기', onchange: function (e) { try { localStorage.setItem(KEY, e.target.value); } catch (er) {} } }, [
+      h('option', { value: '', text: '가로 크기: 자동 (교체는 기존과 같게 · 새 움짤은 최대 2000)' }),
+      h('option', { value: '2500', text: '가로 2500 (긴 BODY 움짤)' }),
+      h('option', { value: '2000', text: '가로 2000' }),
+      h('option', { value: '1440', text: '가로 1440' }),
+      h('option', { value: '1080', text: '가로 1080' }),
+      h('option', { value: 'orig', text: '원본 크기 그대로' })
+    ]);
+    s.value = cur;
+    return s;
+  }
+  function convWidthPref() { try { return localStorage.getItem('artmug-admin-convw') || ''; } catch (e) { return ''; } }
+
+  /* 파일 하나 올리기 : webm · mp4 · mov → 변환 / GIF · 이미지 → 예전처럼 그대로
+     target : 바꿀 움짤(교체) 또는 null(새로 추가 → cat 의 sub 소메뉴, page 페이지) */
+  function rigUpload(cat, files, sub, page, target) {
+    var list = Array.prototype.slice.call(files || []);
+    if (!list.length) return;
+    list.forEach(function (file) {
+      convN++; busy++;
+      convQ = convQ.then(function () { return rigOne(cat, file, sub, page, target); }).then(function () {
+        convN--; busy--; touch(); render();
+      }, function (er) {
+        convN--; busy--; setStatus((er && er.message) || '변환에 실패했습니다.', 'err'); render();
+      }).then(function () { if (!convN) convBox().el.hidden = true; });
+    });
+  }
+  function rigOne(cat, file, sub, page, target) {
+    var dir = rigDir(cat), orig = target ? target.src : '';
+    /* 변환 중에 화면을 다시 그리면 움짤 객체가 새로 만들어지므로, 끝난 뒤 주소로 다시 찾음 */
+    function live(p) { return (orig && findRigItem(orig)) || (p && findRigItem(p)) || null; }
+    var isMov = (file.type || '').indexOf('video/') === 0 || /\.(webm|mp4|mov|m4v)$/i.test(file.name || '');
+    if (!isMov) {
+      return processImage(file, dir).then(function (r) {
+        pending[r.path] = { blob: r.blob, url: r.url };
+        var t = target ? live('') : null;
+        if (t) t.src = r.path; else addNew(r.path, 0);
+      });
+    }
+    if (!window.Webm2Mp4 || !Webm2Mp4.supported()) return Promise.reject(new Error('이 브라우저는 영상 변환을 지원하지 않습니다. PC 의 Chrome 또는 Edge 에서 admin 을 열어 주세요.'));
+    var path = target && /^images\/[^?#]+\.mp4$/i.test(target.src || '') && !/^images\/thumb\//.test(target.src) ? target.src : 'images/' + dir + '/' + rigNameOf(file) + '.mp4';
+    var same = live(path);
+    var box = convBox();
+    box.el.hidden = false; box.name.textContent = file.name + (convN > 1 ? '  (남은 파일 ' + convN + '개)' : '');
+    box.bar.style.width = '0%'; box.msg.textContent = '준비 중…';
+    setStatus('움짤 변환 중… ' + file.name, '');
+    var pref = convWidthPref();
+    var wp = pref === 'orig' ? Promise.resolve(0) : pref ? Promise.resolve(+pref) : (same ? vidWidth(same.src) : Promise.resolve(0)).then(function (w) { return w || 2000; });
+    return wp.then(function (w) {
+      return Webm2Mp4.convert(file, { width: w || 0, thumbWidth: 660, preview: box.pv, onProgress: function (p, m) {
+        box.bar.style.width = Math.round(p * 100) + '%'; box.msg.textContent = (m || '') + ' · ' + Math.round(p * 100) + '%';
+      } });
+    }).then(function (r) {
+      if (pending[path] && pending[path].url) URL.revokeObjectURL(pending[path].url);
+      pending[path] = { blob: r.main, url: URL.createObjectURL(r.main) };
+      pending[thumbOf(path)] = { blob: r.thumb, url: URL.createObjectURL(r.thumb) };
+      var ar = Math.round(r.height / r.width * 10000) / 10000;
+      same = live(path);
+      if (same) { same.src = path; same.ar = ar; }
+      else addNew(path, ar);
+      setStatus(file.name + ' → ' + path + ' (' + r.width + '×' + r.height + ', ' + r.fps + 'fps' + (r.dups ? ', 빠진 프레임 ' + r.dups + '개 채움' : '') + ') · "저장 및 게시"를 눌러야 올라가요.', 'ok');
+    });
+    function addNew(p, ar) {
+      var it = { src: p, caption: p.replace(/^.*\//, '').replace(/\.[^.]+$/, ''), group: sub || '' };
+      if (page > 1) it.page = page;
+      if (ar) it.ar = ar;
+      cat.items.push(it);
+      rPick[cat.name] = p;
+    }
+  }
+
+  function gifEditor(cur, kids) {
+    var items = cur.items, key = cur.name || '';
+    /* 소메뉴 : 탭 설정의 순서 + 움짤에만 있는 이름 + (소메뉴 없음) */
+    var subs = (cur.subs || []).map(function (g) { return String(g || '').trim(); }).filter(Boolean);
+    items.forEach(function (x) { gsOf(x).forEach(function (g) { if (subs.indexOf(g) < 0) subs.push(g); }); });
+    var noGroup = items.some(function (x) { return !gsOf(x).length; });
+    var opts = subs.slice(); if (noGroup || !opts.length) opts.push('');
+    var sub = rSub[key];
+    if (opts.indexOf(sub) < 0) { sub = opts.filter(function (g) { return items.some(function (x) { return g ? gsOf(x).indexOf(g) >= 0 : !gsOf(x).length; }); })[0]; if (sub == null) sub = opts[0]; }
+    rSub[key] = sub;
+    function inSub(x) { return sub ? gsOf(x).indexOf(sub) >= 0 : !gsOf(x).length; }
+    function pageOf(x) { return Math.max(1, parseInt(x.page, 10) || 1); }
+
+    var bar = h('div', { class: 'rg-subs', role: 'tablist' });
+    opts.forEach(function (g) {
+      var n = items.filter(function (x) { return g ? gsOf(x).indexOf(g) >= 0 : !gsOf(x).length; }).length;
+      bar.appendChild(h('button', { type: 'button', role: 'tab', class: n ? '' : 'empty', 'aria-selected': String(g === sub), onclick: function () { rSub[key] = g; render(); } },
+        [g || '(소메뉴 없음)', h('i', { text: String(n) })]));
+    });
+    bar.appendChild(h('button', { type: 'button', class: 'add-sub', text: '+ 소메뉴', onclick: function () {
+      var nm = (prompt('새 소메뉴 이름') || '').trim();
+      if (!nm) return;
+      cur.subs = cur.subs || [];
+      if (cur.subs.indexOf(nm) < 0) cur.subs.push(nm);
+      rSub[key] = nm; touch(); render();
+    } }));
+    kids.push(bar);
+
+    /* 페이지별 칸 */
+    var idx = []; items.forEach(function (x, i) { if (inSub(x)) idx.push(i); });
+    var pages = []; idx.forEach(function (i) { var p = pageOf(items[i]); if (pages.indexOf(p) < 0) pages.push(p); });
+    pages.sort(function (a, b) { return a - b; });
+    var per = cur.perRow && sub ? cur.perRow[sub] : null;
+    var cols = Array.isArray(per) ? Math.max.apply(null, per.map(Number)) : (parseInt(per, 10) || cur.cols || 3);
+    var pick = rPick[key], picked = null;
+    idx.forEach(function (i) { if (items[i].src === pick && pick) picked = items[i]; });
+    if (!picked && idx.length) { picked = items[idx[0]]; rPick[key] = picked.src; }
+
+    var wrap = h('div', { class: 'rg-pages' });
+    pages.forEach(function (p) {
+      var row = idx.filter(function (i) { return pageOf(items[i]) === p; });
+      var grid = h('div', { class: 'rg-grid', style: '--rc:' + cols });
+      row.forEach(function (i, k) {
+        var x = items[i];
+        var cell = h('button', { type: 'button', class: 'rg-cell' + (x === picked ? ' on' : ''), title: x.src, onclick: function () { rPick[key] = x.src; render(); } }, [
+          h('div', { class: 'rg-m', style: +x.ar > 0 ? 'aspect-ratio:' + (1 / +x.ar) : '' }, [mediaEl(x.src, true)]),
+          capNode(x.caption || '(설명 없음)'),
+          h('span', { class: 'rg-badges' }, [
+            pending[x.src] ? h('em', { class: 'new', text: '저장 전 새 파일' }) : null,
+            x.cmp ? h('em', { text: '비교' }) : null,
+            x.lb ? h('em', { text: '확대 묶음' }) : null,
+            x.credit ? h('em', { text: x.credit }) : null
+          ])
+        ]);
+        grid.appendChild(cell);
+      });
+      wrap.appendChild(h('div', { class: 'rg-page' }, [pages.length > 1 ? h('div', { class: 'rg-pt', text: p + ' 페이지' }) : null, grid]));
+    });
+    if (!idx.length) wrap.appendChild(h('p', { class: 'hint', style: 'margin:10px 0;text-align:center', text: '이 소메뉴에 움짤이 없습니다. 아래에 webm 을 올려 주세요.' }));
+    kids.push(wrap);
+
+    /* 올리기 : 끌어 놓기 또는 눌러서 고르기 */
+    var lastPage = pages.length ? pages[pages.length - 1] : 1;
+    var pageSel = h('select', { class: 'rg-psel', title: '올릴 페이지' });
+    for (var pp = 1; pp <= Math.max(lastPage + 1, 2); pp++) pageSel.appendChild(h('option', { value: String(pp), text: pp + ' 페이지' + (pages.indexOf(pp) < 0 ? ' (새)' : '') }));
+    pageSel.value = String(picked ? pageOf(picked) : 1);
+    var file = h('input', { type: 'file', multiple: true, accept: 'video/webm,.webm,video/mp4,.mp4,.mov,image/gif,.gif,image/*', style: 'display:none', onchange: function (e) {
+      var fs = e.target.files; rigUpload(cur, fs, sub, +pageSel.value, null); e.target.value = '';
     } });
-    kids.push(list);
-    kids.push(h('div', {}, [addBtn('+ 움짤 올리기 (GIF · 이미지 · mp4, 여러 개 가능)', function () { file.click(); }), file]));
+    var drop = h('div', { class: 'rg-drop', tabindex: '0', role: 'button', onclick: function () { file.click(); }, onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } } }, [
+      h('b', { text: 'webm 파일을 여기로 끌어 놓거나 눌러서 고르기' }),
+      h('span', { text: '→ "' + (sub || '소메뉴 없음') + '" 에 추가 · 파일 이름이 같은 움짤이 있으면 그 움짤을 새 파일로 교체해요 (설명 · 순서는 그대로)' })
+    ]);
+    drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('over'); });
+    drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
+    drop.addEventListener('drop', function (e) { e.preventDefault(); drop.classList.remove('over'); rigUpload(cur, e.dataTransfer.files, sub, +pageSel.value, null); });
+    kids.push(h('div', { class: 'rg-up' }, [drop, h('div', { class: 'rg-upopt' }, [pageSel, convWidthSel(), file]),
+      convN ? h('p', { class: 'hint', style: 'margin:6px 0 0', text: '변환 중… (' + convN + '개 남음) · 끝나면 자동으로 목록에 들어가요.' }) : null]));
+
+    /* 고른 움짤 고치기 */
+    if (picked) kids.push(gifItemPanel(cur, picked, subs, idx, pageOf));
+  }
+
+  function cmpPicker(cur, it) {
+    var QB = /^(퀄리티업|베이직)$/;
+    function qbOf(x) { return gsOf(x).filter(function (g) { return QB.test(g); })[0] || ''; }
+    function nameOf(x) { return String(x.caption || '').replace(/\[\[[\s\S]*?\]\]/g, '').replace(/\*\*/g, '').replace(/\n/g, ' ').trim() || '(이름 없음)'; }
+    var mine = qbOf(it);
+    /* 고를 수 있는 움짤 : 같은 탭의 다른 움짤 (반대쪽 퀄리티업/베이직 먼저) */
+    var cands = cur.items.filter(function (x) { return x !== it && x.src && isVid(x.src); });
+    cands.sort(function (a, b) { var A = qbOf(a), B = qbOf(b); var ra = A && A !== mine ? 0 : A ? 1 : 2, rb = B && B !== mine ? 0 : B ? 1 : 2; return ra - rb; });
+    var sel = h('select', {}, [h('option', { value: '', text: '없음 (비교 안 함)' })].concat(cands.map(function (x) {
+      var g = qbOf(x) || gsOf(x)[0] || '소메뉴 없음', pg = Math.max(1, parseInt(x.page, 10) || 1);
+      return h('option', { value: x.src, text: '[' + g + (pg > 1 ? ' · ' + pg + '페이지' : '') + '] ' + nameOf(x) + '  —  ' + x.src.replace(/^.*\//, '') });
+    })));
+    sel.value = it.cmp || '';
+    if (it.cmp && sel.value !== it.cmp) { sel.appendChild(h('option', { value: it.cmp, text: '(목록에 없는 파일) ' + it.cmp })); sel.value = it.cmp; }
+    var both = h('input', { type: 'checkbox', checked: true });
+    var pv = h('div', { class: 'rg-cmppv' });
+    function paint() { pv.innerHTML = ''; if (it.cmp) pv.appendChild(mediaEl(it.cmp, true)); else pv.appendChild(h('span', { text: '비교 없음' })); }
+    paint();
+    sel.addEventListener('change', function () {
+      var v = sel.value, old = it.cmp;
+      if (!v) {
+        /* 상대 움짤도 이 움짤을 가리키고 있었으면 함께 풀기 */
+        var o = old && findInTab(old); if (both.checked && o && o.cmp === it.src) { delete o.cmp; delete o.cmpLabel; delete o.cmpSide; }
+        delete it.cmp; delete it.cmpLabel; delete it.cmpSide;
+      } else {
+        var t = findInTab(v);
+        it.cmp = v; it.cmpLabel = (t && qbOf(t)) || it.cmpLabel || '';
+        if (!it.cmpLabel) delete it.cmpLabel;
+        if (both.checked && t) { t.cmp = it.src; if (mine) t.cmpLabel = mine; }
+      }
+      touch(); render();
+    });
+    function findInTab(src) { return cur.items.filter(function (x) { return x.src === src; })[0] || null; }
+    var side = h('select', { onchange: function (e) { if (e.target.value) it.cmpSide = e.target.value; else delete it.cmpSide; touch(); } }, [h('option', { value: '', text: '오른쪽 (기본)' }), h('option', { value: 'left', text: '왼쪽' })]);
+    side.value = it.cmpSide || '';
+    return h('div', { class: 'rg-cmp' }, [
+      pv,
+      h('div', { style: 'display:grid;gap:8px;min-width:0' }, [
+        field('비교 움짤 (마우스를 올리면 옆에 뜨는 영상)', sel),
+        h('label', { class: 'chk' }, [both, '상대 움짤에도 이 움짤을 비교로 같이 연결']),
+        it.cmp ? h('div', { class: 'grid2' }, [
+          field('비교 영상 아래 이름', inp(it, 'cmpLabel', { placeholder: '베이직' })),
+          field('비교 영상이 뜰 쪽', side)
+        ]) : null
+      ])
+    ]);
+  }
+  function gifItemPanel(cur, it, subs, idx, pageOf) {
+    var items = cur.items, key = cur.name || '';
+    var row = idx.filter(function (i) { return pageOf(items[i]) === pageOf(it); });
+    var me = items.indexOf(it), k = row.indexOf(me);
+    function swap(d) {
+      var j = row[k + d]; if (j == null) return;
+      var t = items[me]; items[me] = items[j]; items[j] = t; touch(); render();
+    }
+    var rep = h('input', { type: 'file', accept: 'video/webm,.webm,video/mp4,.mp4,.mov,image/gif,.gif,image/*', style: 'display:none', onchange: function (e) {
+      var f = e.target.files; rigUpload(cur, f, '', 1, it); e.target.value = '';
+    } });
+    var groupBox = h('div', { class: 'rg-chips' });
+    var mine = gsOf(it);
+    subs.forEach(function (g) {
+      groupBox.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: mine.indexOf(g) >= 0, onchange: function (e) {
+        var a = gsOf(it), i = a.indexOf(g);
+        if (e.target.checked && i < 0) a.push(g);
+        if (!e.target.checked && i >= 0) a.splice(i, 1);
+        a.sort(function (x, y) { return subs.indexOf(x) - subs.indexOf(y); });
+        it.group = a.join(', '); touch();
+        if (a.length) rSub[key] = rSub[key] && a.indexOf(rSub[key]) >= 0 ? rSub[key] : a[0];
+        render();
+      } }), g]));
+    });
+    var capIn = h('textarea', { rows: 1, value: it.caption || '', placeholder: '움짤 아래 이름 (예: X[[(40˚)]] · [[ ]] 안은 작은 회색 글자 · 줄바꿈 가능)', oninput: function (e) { it.caption = e.target.value; touch(); } });
+    capIn.addEventListener('change', function () { render(); });
+    /* HEAD · BODY 의 퀄리티업 · 베이직 움짤 : 비교 움짤(마우스를 올리면 옆에 뜨는 영상)을 목록에서 고름 */
+    var QB = /^(퀄리티업|베이직)$/, isQB = /HEAD|BODY/i.test(cur.name || '') && gsOf(it).some(function (g) { return QB.test(g); });
+    var cmpBox = isQB ? cmpPicker(cur, it) : null;
+    var adv = h('details', { class: 'rg-adv' }, [h('summary', { text: isQB ? '더 보기 (확대 묶음 · 칸 비율)' : '더 보기 (비교 움짤 · 확대 묶음 · 칸 비율)' }),
+      h('div', { class: 'grid2', style: 'margin-top:10px' }, [
+        isQB ? null : field('비교 움짤 주소 (마우스를 올리면 바뀜)', inp(it, 'cmp', { placeholder: 'images/body/BX1.mp4' })),
+        isQB ? null : field('비교 움짤 이름', inp(it, 'cmpLabel', { placeholder: '베이직' })),
+        isQB ? null : field('비교 영상 위치', (function () { var s = h('select', { onchange: function (e) { if (e.target.value) it.cmpSide = e.target.value; else delete it.cmpSide; touch(); } }, [h('option', { value: '', text: '오른쪽 (기본)' }), h('option', { value: 'left', text: '왼쪽' })]); s.value = it.cmpSide || ''; return s; })()),
+        field('칸 비율 맞춤 box (세로/가로, 비우면 없음)', h('input', { type: 'number', step: '0.0001', min: '0', value: it.box || '', oninput: function (e) { var n = +e.target.value; if (n > 0) it.box = n; else delete it.box; touch(); } })),
+        field('확대 보기 묶음 영상 (lb)', inp(it, 'lb', { placeholder: 'images/head/AEIOU-pair.mp4' })),
+        field('확대 보기 설명 (lbCap)', inp(it, 'lbCap'))
+      ])
+    ]);
+    return h('div', { class: 'rg-edit' }, [
+      h('div', { class: 'rg-ev' }, [mediaEl(it.src, false)]),
+      h('div', { class: 'rg-ef' }, [
+        h('div', { class: 'rg-path' }, [h('code', { text: it.src || '(파일 없음)' }), pending[it.src] ? h('span', { class: 'badge-new', text: '저장 전 새 파일' }) : null,
+          +it.ar > 0 ? h('span', { class: 'hint', style: 'margin:0', text: '세로/가로 ' + it.ar }) : null]),
+        field('이름', capIn),
+        h('div', { class: 'field' }, [h('span', { text: '소메뉴 (여러 개 가능)' }), groupBox]),
+        h('div', { class: 'grid2' }, [
+          field('페이지', h('input', { type: 'number', min: '1', step: '1', value: String(pageOf(it)), onchange: function (e) { var n = parseInt(e.target.value, 10); if (n > 1) it.page = n; else delete it.page; touch(); render(); } })),
+          field('크레딧 (예: I: 멩긴님 · 비우면 없음)', inp(it, 'credit'))
+        ]),
+        cmpBox,
+        adv,
+        h('div', { class: 'tl', style: 'flex-wrap:wrap;margin-top:12px' }, [
+          h('button', { type: 'button', class: 'btn sm', text: '◀ 앞으로', disabled: k <= 0, onclick: function () { swap(-1); } }),
+          h('button', { type: 'button', class: 'btn sm', text: '뒤로 ▶', disabled: k >= row.length - 1, onclick: function () { swap(1); } }),
+          h('button', { type: 'button', class: 'btn sm', text: '새 webm 으로 교체', onclick: function () { rep.click(); } }),
+          h('button', { type: 'button', class: 'btn sm danger', text: '삭제', onclick: function () {
+            if (!confirm('"' + String(it.caption || it.src).replace(/\[\[|\]\]/g, '') + '" 움짤을 목록에서 뺄까요?')) return;
+            items.splice(items.indexOf(it), 1); rPick[key] = ''; touch(); render();
+          } }),
+          rep
+        ])
+      ])
+    ]);
   }
 
   function viewPlatforms(m) {
@@ -1271,7 +1628,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
   function usedSrcs() {
     var all = [];
     S.gallery.illustration.forEach(function (c) { c.items.forEach(function (i) { all.push(i.src); }); });
-    rigCats(S.gallery.rigging).forEach(function (c) { (c.items || []).forEach(function (i) { all.push(i.src); }); });
+    rigCats(S.gallery.rigging).forEach(function (c) { (c.items || []).forEach(function (i) { all.push(i.src, thumbOf(i.src)); if (i.cmp) all.push(i.cmp); if (i.lb) all.push(i.lb); }); });
     var lg = (S.platforms && S.platforms.logos) || {};
     Object.keys(lg).forEach(function (k) { all.push(lg[k]); });
     return all;

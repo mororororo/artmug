@@ -32,6 +32,18 @@ ul{list-style:none}
 /* └ 를 선으로 그려서 왼쪽 끝이 다른 메뉴 글자 시작과 정확히 맞게 (글자 └ 는 가운데 쏠림) */
 .remote .subm{display:inline-block;width:.5em;height:.55em;margin-right:0;border-left:1px solid currentColor;border-bottom:1px solid currentColor;font-size:inherit;line-height:0;color:inherit;text-indent:-99em;overflow:hidden;vertical-align:.2em;opacity:.3}
 .remote-top{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--bell-deep);font:800 12px var(--en);letter-spacing:.06em;text-align:center;text-decoration:none}
+/* 모바일 하단 바 (remote.html?m=1) : 흰 둥근 사각형 바 + 고른 메뉴는 연보라 둥근 사각형 */
+/* 오른쪽 : 화면 오른쪽 아래 TOP 동그라미 버튼과 겹치지 않게, 바 높이만큼의 정사각형 자리(+ 8px 간격)를 비워 둠 */
+html.mob body{align-items:flex-end;justify-content:flex-start;padding:0 calc(12px + var(--bh,49px) + 8px) calc(10px + env(safe-area-inset-bottom)) 12px}
+html.mob .remote{width:100%;border-radius:16px;box-shadow:0 6px 22px rgba(76,80,178,.2);transform:translateY(14px)}
+html.mob .remote.show{transform:none}
+html.mob .remote-head,html.mob .remote-top{display:none}
+html.mob .remote ul{display:flex;padding:5px}
+html.mob .remote li:not(.ind){flex:1 1 0;min-width:0}
+html.mob .remote li a{justify-content:center;padding:10px 2px;border-radius:11px;font-size:12.5px;font-weight:700;letter-spacing:-.02em;-webkit-tap-highlight-color:transparent}
+html.mob .remote li a i{display:none}
+html.mob .ind{border-radius:11px;transition:opacity .25s}
+html.mob .ind.off{opacity:0}
 </style>
 </head>
 <body>
@@ -46,6 +58,10 @@ ul{list-style:none}
   var remote = document.getElementById('remote'), list = document.getElementById('list');
   var ind = document.getElementById('ind'), topBtn = document.getElementById('topBtn');
   var main = null, links = [], active = 0, hover = -1, built = '', pending = null;
+  /* 모바일 하단 바 : 네 메뉴만 · 마우스 올림 표시 없음 */
+  var MOB = /[?&]m=1(&|$)/.test(location.search), KEEP = ['illust', 'rigging', 'price', 'apply'], all = [];
+  if (MOB) document.documentElement.className = 'mob';
+  function barH() { if (MOB && remote.offsetHeight) document.documentElement.style.setProperty('--bh', remote.offsetHeight + 'px'); }
 
   function send(w, msg) { msg.leuin = 'remote'; try { w.postMessage(msg, location.origin); } catch (e) {} }
   /* 연결된 본문 창이 아직 살아 있는지 : 아트머그가 예전 본문 iframe 을 지우면 그 창은 닫힘(closed) 상태가 됨 */
@@ -80,6 +96,9 @@ ul{list-style:none}
   function move(instant) {
     if (!links.length) return;
     links.forEach(function (a, k) { a.classList.toggle('on', k === active); a.classList.toggle('hov', k === hover); });
+    /* 모바일 : 지금 보는 곳이 네 메뉴가 아니면 연보라 표시를 숨김 (자리는 그대로) */
+    ind.classList.toggle('off', MOB && active < 0);
+    if (MOB && active < 0) return;
     tgt = box(hover >= 0 ? hover : Math.min(active, links.length - 1));
     if (!cur || instant || !remote.classList.contains('show')) { cur = { x: tgt.x, y: tgt.y, w: tgt.w, h: tgt.h }; paint(cur); return; }
     if (!raf) raf = requestAnimationFrame(step);
@@ -89,6 +108,8 @@ ul{list-style:none}
     var key = JSON.stringify(items);
     if (key === built) return;
     built = key;
+    all = items;
+    if (MOB) items = items.filter(function (it) { return KEEP.indexOf(it.id) >= 0; });
     links.forEach(function (a) { list.removeChild(a.parentNode); });
     links = items.map(function (it) {
       var li = document.createElement('li'), a = document.createElement('a'), i = document.createElement('i'), s = document.createElement('span');
@@ -108,8 +129,9 @@ ul{list-style:none}
         if (alive(main)) send(main, { t: 'go', id: items[k].id });
         else { main = null; pending = { t: 'go', id: items[k].id }; hello(); }
       });
-      a.addEventListener('mouseenter', function () { hover = k; move(); });
+      if (!MOB) a.addEventListener('mouseenter', function () { hover = k; move(); });
     });
+    barH();
     move(true);
   }
 
@@ -138,6 +160,7 @@ ul{list-style:none}
       else { topBtn.href = '#'; topBtn.removeAttribute('target'); }
     } else if (d.t === 'state') {
       active = d.active || 0;
+      if (MOB) { var id = all[active] && all[active].id, j = -1; links.forEach(function (a, k) { if (a.hash === '#' + id) j = k; }); active = j; }
       remote.classList.toggle('show', links.length > 0);   /* 화면에 늘 표시 (배너를 가려도 됨) */
       move();
     }
@@ -145,7 +168,7 @@ ul{list-style:none}
 
   hello();
   window.addEventListener('load', hello);
-  window.addEventListener('resize', function () { hello(); move(true); });
+  window.addEventListener('resize', function () { hello(); barH(); move(true); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { move(true); });
   /* 본문 iframe 이 늦게 열리는 경우를 대비해 연결될 때까지 몇 번 더 인사 */
   var tries = 0, t = setInterval(function () { if (main || ++tries > 20) { clearInterval(t); return; } hello(); }, 500);

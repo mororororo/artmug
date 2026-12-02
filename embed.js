@@ -14,7 +14,8 @@
   if (window.__leuinEmbed) return;
   window.__leuinEmbed = true;
 
-  var ORIGIN = 'https://mororororo.github.io', BASE = ORIGIN + '/artmug/';
+  /* LEUIN_ORIGIN · LEUIN_BASE · LEUIN_TOUCH : 내 PC 미리보기(_preview/phone.html)에서만 씀 */
+  var ORIGIN = window.LEUIN_ORIGIN || 'https://mororororo.github.io', BASE = window.LEUIN_BASE || ORIGIN + '/artmug/';
   var CREAM = '#FDF8F1', RW = 180, RH = 440;
 
   /* 방문 통계 (GoatCounter : https://leuin.goatcounter.com)
@@ -34,6 +35,7 @@
     '#detailViews .detailinfo.showstep1{max-height:none!important}' +
     '#detailViews .btn_open{display:none!important}' +
     '#leuin-frame{display:block;width:100%;height:9100px;border:0;background:transparent}' +
+    '#leuin-mremote{position:fixed;left:0;right:0;bottom:0;width:100%;height:calc(62px + env(safe-area-inset-bottom));border:0;background:transparent;z-index:9999;color-scheme:normal}' +
     '#leuin-remote{position:fixed;top:50%;left:50%;width:' + RW + 'px;height:' + RH + 'px;margin:-' + (RH / 2) + 'px 0 0 570px;border:0;background:transparent;z-index:9999}';
   document.head.appendChild(css);
 
@@ -60,7 +62,7 @@
 
   /* 아트머그 편집기에서 글을 다시 저장하면, 화면에 그려져 있던 iframe 들까지 본문에 같이 저장됨.
      그렇게 남은 예전 iframe 은 이 파일과 연결되지 않아(확대 보기 · 높이 조절 안 됨) 지우고 새로 만듦 */
-  var stale = document.querySelectorAll('#leuin-frame, #leuin-remote');
+  var stale = document.querySelectorAll('#leuin-frame, #leuin-remote, #leuin-mremote');
   for (var si = 0; si < stale.length; si++) stale[si].parentNode.removeChild(stale[si]);
 
   /* 본문 iframe */
@@ -95,8 +97,18 @@
   setTimeout(padTop, 1500);
 
   /* 리모컨 iframe : 화면 고정 (휴대폰 · 태블릿에서는 표시하지 않음) */
-  var touch = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches);
-  var remote = null;
+  var touch = !!window.LEUIN_TOUCH || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches);
+  var remote = null, mremote = null;
+  /* 휴대폰 · 태블릿 : 화면 아래 고정 메뉴 바 (일러스트 샘플 · 리깅 샘플 · 가격안내 · 신청서 작성) */
+  if (touch) {
+    mremote = document.createElement('iframe');
+    mremote.id = 'leuin-mremote';
+    mremote.src = BASE + 'remote.html?m=1&v=' + Date.now();
+    mremote.title = '페이지 메뉴';
+    mremote.setAttribute('scrolling', 'no');
+    mremote.setAttribute('frameborder', '0');
+    document.body.appendChild(mremote);
+  }
   if (!touch) {
     remote = document.createElement('iframe');
     remote.id = 'leuin-remote';
@@ -111,10 +123,10 @@
   /* 글을 다시 저장할 때 함께 저장된 예전 리모컨 · 본문 iframe 이 페이지에 남아 본문 위를 투명하게 덮음
      (작업과정 STEP 6·7 호버, 가격 옵션 + 버튼이 안 눌리던 원인) → 새로 만든 것 말고는 모두 지움 */
   function sweep() {
-    var olds = document.querySelectorAll('iframe[src*="mororororo.github.io/artmug"], #leuin-remote, #leuin-frame');
+    var olds = document.querySelectorAll('iframe[src*="mororororo.github.io/artmug"], #leuin-remote, #leuin-mremote, #leuin-frame');
     for (var k = 0; k < olds.length; k++) {
       var o = olds[k];
-      if (o !== remote && o !== frame && o.parentNode) o.parentNode.removeChild(o);
+      if (o !== remote && o !== mremote && o !== frame && o.parentNode) o.parentNode.removeChild(o);
     }
   }
   function placeRemote() {
@@ -282,6 +294,33 @@
     c.style.visibility = '';   /* 자리를 잡은 뒤에만 보이게 */
   }
   window.addEventListener('resize', function () { zCap(); });
+  /* 원본으로 바꿔 끼울 때 재생 위치 맞추기 : 모바일(특히 iOS)은 한 번도 재생하지 않은 영상의 재생 위치 지정을 무시하거나 늦게 반영해
+     원본이 처음(0초)부터 다시 도는 문제 → 원본을 먼저 작은 움짤 위치로 옮겨 'seeked' 를 확인한 뒤 바꿔 끼우고,
+     재생이 시작된 뒤 다시 어긋나 있으면 한 번 더 맞춤 */
+  function syncSwap(L, old, ok, swap) {
+    var d = L.duration || 0, done = false, tm;
+    function pos() { return d ? old.currentTime % d : old.currentTime; }
+    function go() {
+      if (done) return; done = true; clearTimeout(tm); L.removeEventListener('seeked', go);
+      if (!ok()) return;
+      var at = pos(), t1 = Date.now();
+      if (Math.abs(L.currentTime - at) > 0.25) { try { L.currentTime = at; } catch (e) {} }
+      swap();
+      function fix() {
+        L.removeEventListener('playing', fix);
+        if (!ok2()) return;
+        var want = at + (Date.now() - t1) / 1000; if (d) want %= d;
+        var gap = Math.abs(L.currentTime - want);
+        if (gap > 0.5 && (!d || gap < d - 0.5)) { try { L.currentTime = want; } catch (e) {} }
+      }
+      function ok2() { return L.parentNode && !L.paused; }
+      L.addEventListener('playing', fix);
+      setTimeout(fix, 800);
+    }
+    L.addEventListener('seeked', go);
+    tm = setTimeout(go, 1500);
+    try { L.currentTime = (pos() + 0.2) % (d || 1e9); } catch (e) { go(); }
+  }
   function zShow(i, first) {
     var n = zList.length;
     zIdx = ((i % n) + n) % n;
@@ -326,13 +365,14 @@
       L.addEventListener('canplaythrough', function once() {
         L.removeEventListener('canplaythrough', once);
         if (zLoader !== L || zmedia !== old || !zOpen()) return;
-        zLoader = null;
-        try { L.currentTime = old.currentTime % (L.duration || 1e9); } catch (e) {}
-        L.style.width = old.style.width; L.style.height = old.style.height;
-        old.parentNode.replaceChild(L, old); old.pause(); old.removeAttribute('src'); old.load();
-        zmedia = m = L; L.autoplay = true;
-        var p2 = L.play(); if (p2 && p2.catch) p2.catch(function () {});
-        fit(L.videoWidth, L.videoHeight);
+        syncSwap(L, old, function () { return zLoader === L && zmedia === old && zOpen(); }, function () {
+          zLoader = null;
+          L.style.width = old.style.width; L.style.height = old.style.height;
+          old.parentNode.replaceChild(L, old); old.pause(); old.removeAttribute('src'); old.load();
+          zmedia = m = L; L.autoplay = true;
+          var p2 = L.play(); if (p2 && p2.catch) p2.catch(function () {});
+          fit(L.videoWidth, L.videoHeight);
+        });
       });
       L.load();
     }
@@ -466,6 +506,42 @@
     if (n > 0 && g >= 1 && g <= 4) ul.style.setProperty('gap', g.toFixed(2) + 'px', 'important');
   }
 
+  /* 리깅 BODY 비교 영상 (마우스를 올린 움짤 옆) : 본문 iframe 밖으로 나가도 잘리지 않게 바깥 페이지에 띄움
+     위치는 본문 iframe 기준 좌표로 받아, 스크롤해도 iframe 을 따라 같은 자리에 */
+  var cmpEl = null, cmpD = null;
+  function cmpPlace() {
+    if (!cmpEl || !cmpD) return;
+    var fr = frame.getBoundingClientRect();
+    cmpEl.style.left = Math.round(fr.left + cmpD.x) + 'px'; cmpEl.style.top = Math.round(fr.top + cmpD.y) + 'px';
+  }
+  function cmpHide() { cmpD = null; if (cmpEl) { cmpEl.className = ''; var v = cmpEl.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } cmpEl.innerHTML = ''; } }
+  function cmpShow(d) {
+    if (!d || typeof d.src !== 'string' || d.src.indexOf(BASE) !== 0 || !(+d.w > 0) || !(+d.h > 0)) { cmpHide(); return; }
+    if (!cmpEl) {
+      var st = document.createElement('style');
+      st.textContent = '#leuin-cmp{position:fixed;z-index:2147481000;display:none;box-sizing:border-box;border:1px solid #9699E1;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(80,84,170,.22);pointer-events:none;opacity:0;transition:opacity .18s}' +
+        '#leuin-cmp.show{display:block}#leuin-cmp.on{opacity:1}' +
+        '#leuin-cmp video{display:block;width:100%;height:100%;object-fit:contain}' +
+        '#leuin-cmp span{position:absolute;right:10px;bottom:8px;color:#A4A5BF;font:600 12.5px/1.4 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif}';
+      document.head.appendChild(st);
+      cmpEl = document.createElement('div'); cmpEl.id = 'leuin-cmp'; document.body.appendChild(cmpEl);
+      window.addEventListener('scroll', cmpPlace, { passive: true });
+      window.addEventListener('resize', cmpHide);
+    }
+    cmpHide();
+    cmpD = { x: +d.x, y: +d.y };
+    cmpEl.style.width = Math.round(+d.w) + 'px'; cmpEl.style.height = Math.round(+d.h) + 'px';
+    var v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.src = d.src;
+    cmpEl.appendChild(v);
+    if (d.label) { var sp = document.createElement('span'); sp.textContent = String(d.label); cmpEl.appendChild(sp); }
+    cmpPlace();
+    cmpEl.className = 'show';
+    var on = function () { if (cmpD) cmpEl.className = 'show on'; };
+    requestAnimationFrame(on); setTimeout(on, 60);
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+
   /* 본문 높이 자동 조절 · 문의 창 열기 */
   function hello() { try { frame.contentWindow.postMessage({ leuinHost: 1 }, ORIGIN); } catch (er) {} }
   frame.addEventListener('load', hello);
@@ -488,6 +564,7 @@
     }
     /* 사진 · 움짤 확대 보기 : 아트머그 화면 전체를 어둡게 하고 그 위에 크게 */
     if (e.data.leuinZoom) { zoom(e.data.leuinZoom); return; }
+    if (typeof e.data === 'object' && 'leuinCmp' in e.data) { cmpShow(e.data.leuinCmp); return; }
     if (typeof e.data === 'object' && 'leuinTip' in e.data) { if (e.data.leuinTip) tipShow(e.data.leuinTip); else tipHide(); return; }
     var h = +e.data.leuinHeight;
     if (h > 100) frame.style.height = Math.ceil(h) + 'px';
