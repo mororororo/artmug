@@ -366,6 +366,11 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}
 .sc-dots button[aria-current="true"]{background:var(--bell-deep);transform:scale(1.25)}
 /* 리깅 움짤 그리드 (얼굴·몸 3장, 표정 4장 / 모바일은 2장) */
 .ggrid{display:grid;grid-template-columns:repeat(var(--gc,3),minmax(0,1fr));gap:18px 14px}
+/* EXPRESSION 소메뉴 거르기 : 숨긴 움짤은 자리도 비우고, 다시 보이는 움짤은 살짝 나타나게 */
+.ggrid>li[hidden]{display:none!important}
+.ggrid>li.gin{animation:gin .25s ease-out}
+@keyframes gin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ggrid>li.gin{animation:none}}
 .gimg{display:block;width:100%;aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
 .gimg:hover{transform:translateY(-2px);box-shadow:0 3px 8px rgba(110,114,205,.2)}
 .gimg img{display:block;width:100%;height:100%;object-fit:cover}
@@ -2134,7 +2139,9 @@ a.g-tag{cursor:pointer;transition:color .2s}
         return (k ? '<i aria-hidden="true"></i>' : '') + '<button type="button" role="tab" data-g="' + k + '" aria-selected="' + (k === gi) + '"' +
           (has[k] ? '' : ' disabled aria-disabled="true" title="준비중"') + '>' + esc(g) + '</button>';
       }).join('') + '</div>';
-      items = items.filter(function (x) { return gs(x).indexOf(groups[gi]) >= 0; });
+      /* EXPRESSION(표정) : 움짤을 한 번만 깔아 두고 소메뉴는 고른 종류만 보이게 거르기 (다시 그리지 않아 영상이 새로 뜨지 않음) */
+      if (/표정|EXPRESSION/i.test((cat && cat.name) || '')) var filt = true;
+      else items = items.filter(function (x) { return gs(x).indexOf(groups[gi]) >= 0; });
     }
     function cells(from, to) {
       /* 3칸 묶음에 'XYZ' · 'XY' · '아에이오우' 움짤이 있으면 첫 줄 가운데에 따로, 나머지(X·Y·Z 등)는 둘째 줄부터 */
@@ -2170,16 +2177,31 @@ a.g-tag{cursor:pointer;transition:color .2s}
     else if (nb) html += '<fieldset class="og gbase">' + ((cat.baseTitle || '기본 제공') ? '<legend class="ogt">' + esc(cat.baseTitle || '기본 제공') + '</legend>' : '') + cells(0, nb) + '</fieldset>';
     if (items.length > nb) html += '<div class="grest">' + cells(nb, items.length) + '</div>';
     root.innerHTML = sub + html;
+    var cur = gi;
+    function show(k) {
+      cur = k;
+      each(root.querySelectorAll('.gsub button'), function (b) { b.setAttribute('aria-selected', String(+b.getAttribute('data-g') === k)); });
+      each(root.querySelectorAll('.gimg'), function (b) {
+        var li = b.parentNode, on = gs(items[+b.getAttribute('data-i')]).indexOf(groups[k]) >= 0;
+        if (on && li.hidden) { li.hidden = false; li.classList.remove('gin'); void li.offsetWidth; li.classList.add('gin'); }
+        else li.hidden = !on;
+      });
+    }
+    if (filt) show(gi);
     each(root.querySelectorAll('.gsub button'), function (b) {
-      b.addEventListener('click', function () { cat._gi = +b.getAttribute('data-g'); GifGrid(root, list, cols, cat); });
+      b.addEventListener('click', function () {
+        cat._gi = +b.getAttribute('data-g');
+        if (filt) show(cat._gi); else GifGrid(root, list, cols, cat);
+      });
     });
     each(root.querySelectorAll('.gimg'), function (b) {
       b.addEventListener('click', function () {
-        /* 확대 시 아래에 이름 표시 (정사각형 움짤은 EXPRESSION 과 같은 60% 크기) */
-        openLB(items.map(function (x) {
+        /* 확대 시 아래에 이름 표시 (정사각형 움짤은 EXPRESSION 과 같은 60% 크기) · 거르는 탭은 지금 보이는 움짤끼리만 넘김 */
+        var vis = filt ? items.filter(function (x) { return gs(x).indexOf(groups[cur]) >= 0; }) : items;
+        openLB(vis.map(function (x) {
           var cap = String(x.caption || '').replace(/\*\*/g, '').replace(/\[\[|\]\]/g, '').trim();
           return { src: x.src, alt: cap, cap: cap };
-        }), +b.getAttribute('data-i'),
+        }), vis.indexOf(items[+b.getAttribute('data-i')]),
           { gif: true, zoom: /표정|EXPRESSION/i.test((cat && cat.name) || '') ? 0.6 : 0.75 });
       });
     });
