@@ -545,9 +545,24 @@
   /* 메뉴 이동 : 본문이 알려 준 위치(본문 iframe 안 y)로 아트머그 화면을 부드럽게 스크롤
      (아이폰 사파리는 다른 주소의 iframe 이 바깥 화면을 직접 스크롤하지 못해서 바깥에서 대신 함) */
   var scRaf = 0;
+  /* 모바일 아트머그는 본문을 1500px 에서 접어 두고 '내용 더 보기' 버튼으로 펼침
+     → 메뉴로 이동할 때는 먼저 펼쳐야 아래쪽(리깅 · 가격 · 신청서)까지 내려갈 수 있음 */
+  function unfold() {
+    var box = frame.closest ? frame.closest('.detailinfo') : null;
+    if (!box) return;
+    if (getComputedStyle(box).maxHeight === 'none' && box.scrollHeight <= box.clientHeight + 2) return;
+    var btn = box.parentNode && box.parentNode.querySelector('.btn_open');
+    if (btn && btn.offsetWidth) { try { btn.click(); } catch (e) {} }   /* 아트머그 쪽 상태도 '펼침'으로 */
+    /* 버튼이 천천히 펼치거나 안 펼쳐도 바로 전체가 보이게 */
+    box.style.setProperty('max-height', 'none', 'important');
+    box.style.setProperty('height', 'auto', 'important');
+    box.style.setProperty('transition', 'none', 'important');
+    if (btn) btn.style.setProperty('display', 'none', 'important');
+  }
   function hostScroll(d) {
     var y = +d.y, dur = Math.max(1, Math.min(1500, +d.dur || 700));
     if (!isFinite(y)) return;
+    unfold();
     var start = window.pageYOffset, to = Math.max(0, Math.round(frame.getBoundingClientRect().top + start + y)), dist = to - start, t0 = 0;
     cancelAnimationFrame(scRaf);
     if (Math.abs(dist) < 2) return;
