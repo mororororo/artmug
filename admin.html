@@ -1086,7 +1086,7 @@ ol.steps{margin:8px 0 0 18px;display:grid;gap:4px;font-size:13px;list-style:deci
         h('div', { style: 'display:grid;gap:6px' }, [
           h('input', { type: 'text', value: it.caption || '', placeholder: '작은 설명 (예: 눈 깜빡임)', 'aria-label': (i + 1) + '번 설명',
             oninput: function (e) { it.caption = e.target.value; touch(); } }),
-          h('input', { type: 'text', value: it.group || '', placeholder: '묶음 이름 (예: 퀄리티업 · 이어진 같은 이름끼리 한 상자, 비우면 묶지 않음)', 'aria-label': (i + 1) + '번 묶음',
+          h('input', { type: 'text', value: it.group || '', placeholder: '소메뉴 이름 (예: 퀄리티업 · 여러 개는 쉼표로: 전체, 애니메이션)', 'aria-label': (i + 1) + '번 묶음',
             oninput: function (e) { it.group = e.target.value; touch(); } })
         ]),
         (function () { var t = tools(cur.items, i, (i + 1) + '번 움짤'); t.insertBefore(replaceBtn(it, 'image/gif,.gif,image/*,video/mp4,.mp4,video/webm,.webm', '교체'), t.firstChild); return t; })()

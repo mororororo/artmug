@@ -248,7 +248,6 @@
         "subs": [
           "퀄리티업",
           "베이직",
-          "헤어",
           "의상",
           "포즈"
         ]
@@ -259,11 +258,18 @@
           {
             "src": "images/head/E-Tears1.mp4",
             "caption": "눈물",
-            "group": ""
+            "group": "전체, 애니메이션"
           }
         ],
         "name": "EXPRESSION",
-        "type": "gif"
+        "type": "gif",
+        "subs": [
+          "전체",
+          "기본",
+          "추가",
+          "루프",
+          "애니메이션"
+        ]
       }
     ],
     "rigTags": [

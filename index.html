@@ -2121,9 +2121,11 @@ a.g-tag{cursor:pointer;transition:color .2s}
     if (!items.length) { root.innerHTML = '<div class="ph gph">작업물 준비 중입니다.</div>'; return; }
     /* 소메뉴 : 움짤의 '묶음 이름(group)' 순서대로. 고른 묶음의 움짤만 표시 */
     /* 소메뉴 목록 : 관리자에서 적은 소메뉴(subs) 순서 + 움짤에만 있는 묶음 이름. 움짤이 없는 소메뉴는 연한 회색(선택 불가) */
+    /* 묶음 이름은 쉼표로 여러 개 가능 (예: '전체, 애니메이션' → 두 소메뉴에 모두 표시) */
+    function gs(x) { return String(x.group || '').split(',').map(function (g) { return g.trim(); }).filter(Boolean); }
     var groups = ((cat && cat.subs) || []).map(function (g) { return String(g || '').trim(); }).filter(Boolean);
-    items.forEach(function (x) { var g = String(x.group || '').trim(); if (g && groups.indexOf(g) < 0) groups.push(g); });
-    var has = groups.map(function (g) { return items.some(function (x) { return String(x.group || '').trim() === g; }); });
+    items.forEach(function (x) { gs(x).forEach(function (g) { if (groups.indexOf(g) < 0) groups.push(g); }); });
+    var has = groups.map(function (g) { return items.some(function (x) { return gs(x).indexOf(g) >= 0; }); });
     var sub = '';
     if (groups.length && has.indexOf(true) >= 0) {
       var gi = Math.min(groups.length - 1, Math.max(0, (cat && cat._gi) || 0));
@@ -2132,7 +2134,7 @@ a.g-tag{cursor:pointer;transition:color .2s}
         return (k ? '<i aria-hidden="true"></i>' : '') + '<button type="button" role="tab" data-g="' + k + '" aria-selected="' + (k === gi) + '"' +
           (has[k] ? '' : ' disabled aria-disabled="true" title="준비중"') + '>' + esc(g) + '</button>';
       }).join('') + '</div>';
-      items = items.filter(function (x) { return String(x.group || '').trim() === groups[gi]; });
+      items = items.filter(function (x) { return gs(x).indexOf(groups[gi]) >= 0; });
     }
     function cells(from, to) {
       /* 3칸 묶음에 'XYZ' · 'XY' · '아에이오우' 움짤이 있으면 첫 줄 가운데에 따로, 나머지(X·Y·Z 등)는 둘째 줄부터 */
