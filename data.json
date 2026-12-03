@@ -467,10 +467,9 @@
           },
           {
             "src": "images/body/Acc-Keyring1.mp4",
-            "caption": "인형키링",
+            "caption": "인형키링\n[[(I: 멩긴님)]]",
             "group": "소품",
-            "ar": 1,
-            "credit": "(I: 멩긴님)"
+            "ar": 1
           },
           {
             "src": "images/body/Acc-Necklace1.mp4",
@@ -530,7 +529,7 @@
           },
           {
             "src": "images/expression/E-Tears2.mp4",
-            "caption": "눈물[[(I: 멩긴님)]]",
+            "caption": "눈물\n[[(I: 멩긴님)]]",
             "group": "전체, 단축키",
             "ar": 1
           },
