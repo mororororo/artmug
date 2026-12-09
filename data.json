@@ -42,15 +42,6 @@
       {
         "items": [
           {
-            "src": "images/illust/p-mx1yz5g0blpf.webp",
-            "alt": "",
-            "nick": "아티님",
-            "platforms": [
-              "치지직"
-            ],
-            "link": "https://chzzk.naver.com/f31b4d1066b0fad10a86e0cc416c74d0"
-          },
-          {
             "src": "images/illust/p-mx398t8u1c3o.webp",
             "alt": "",
             "nick": "류설히님",
@@ -58,6 +49,15 @@
               "치지직"
             ],
             "link": "https://chzzk.naver.com/01019087f12d3244000ba0f794dd999c"
+          },
+          {
+            "src": "images/illust/p-mx1yz5g0blpf.webp",
+            "alt": "",
+            "nick": "아티님",
+            "platforms": [
+              "치지직"
+            ],
+            "link": "https://chzzk.naver.com/f31b4d1066b0fad10a86e0cc416c74d0"
           },
           {
             "src": "images/illust/p-mx1yq03um448.webp",
