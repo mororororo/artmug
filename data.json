@@ -42,13 +42,13 @@
       {
         "items": [
           {
+            "src": "images/illust/p-mxlyswnilu90.webp",
             "alt": "",
-            "link": "https://chzzk.naver.com/f31b4d1066b0fad10a86e0cc416c74d0",
-            "nick": "아티님",
+            "nick": "유시오님",
             "platforms": [
               "치지직"
             ],
-            "src": "images/illust/p-mx1yz5g0blpf.webp"
+            "link": "https://chzzk.naver.com/9867ac4add421b5b1c198911fa766ed5"
           },
           {
             "alt": "",
@@ -61,6 +61,15 @@
           },
           {
             "alt": "",
+            "link": "https://chzzk.naver.com/f31b4d1066b0fad10a86e0cc416c74d0",
+            "nick": "아티님",
+            "platforms": [
+              "치지직"
+            ],
+            "src": "images/illust/p-mx1yz5g0blpf.webp"
+          },
+          {
+            "alt": "",
             "link": "https://chzzk.naver.com/bdf93e882bfdee135e110b2fcc7061f2",
             "nick": "유르밍님",
             "platforms": [
@@ -68,6 +77,15 @@
               "SOOP"
             ],
             "src": "images/illust/p-mx1yq03um448.webp"
+          },
+          {
+            "src": "images/illust/p-mxlysr5zcqca.webp",
+            "alt": "",
+            "nick": "김영원님",
+            "platforms": [
+              "치지직"
+            ],
+            "link": ""
           },
           {
             "alt": "",
