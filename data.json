@@ -142,7 +142,7 @@
         ],
         "name": "SHOWCASE",
         "type": "video",
-        "soon": true
+        "soon": false
       },
       {
         "cols": 3,
