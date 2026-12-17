@@ -1477,9 +1477,9 @@
         "total": 2
       },
       {
-        "booked": 1,
+        "booked": 2,
         "label": "3월",
-        "total": 3
+        "total": 4
       }
     ],
     "note": "※ 예약 현황은 수시로 변동될 수 있습니다."
