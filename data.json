@@ -1463,16 +1463,11 @@
     "months": [
       {
         "booked": 2,
-        "label": "12월",
-        "total": 2
-      },
-      {
-        "booked": 2,
         "label": "1월",
         "total": 2
       },
       {
-        "booked": 1,
+        "booked": 2,
         "label": "2월",
         "total": 2
       },
@@ -1480,6 +1475,16 @@
         "booked": 2,
         "label": "3월",
         "total": 4
+      },
+      {
+        "label": "4월",
+        "total": 0,
+        "booked": 0
+      },
+      {
+        "label": "5월",
+        "total": 2,
+        "booked": 0
       }
     ],
     "note": "※ 예약 현황은 수시로 변동될 수 있습니다."
