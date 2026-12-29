@@ -42,7 +42,7 @@
       {
         "items": [
           {
-            "src": "images/illust/p-my8hwhd9obci.webp",
+            "src": "images/illust/p-my8kirgi3dee.webp",
             "alt": "",
             "nick": "유시오님",
             "platforms": [
@@ -79,7 +79,7 @@
             "src": "images/illust/p-mx1yq03um448.webp"
           },
           {
-            "src": "images/illust/p-my8hykuwheoz.webp",
+            "src": "images/illust/p-my8kiu2p98ws.webp",
             "alt": "",
             "nick": "김영원님",
             "platforms": [
@@ -506,6 +506,18 @@
           {
             "src": "images/body/Acc-Tassel1.mp4",
             "caption": "노리개",
+            "group": "소품",
+            "ar": 1
+          },
+          {
+            "src": "images/body/Acc-Belt1.mp4",
+            "caption": "벨트",
+            "group": "소품",
+            "ar": 1
+          },
+          {
+            "src": "images/body/Acc-Tail1.mp4",
+            "caption": "꼬리",
             "group": "소품",
             "ar": 1
           }
