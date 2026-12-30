@@ -175,6 +175,9 @@
             "src": "images/head/hair-long1.mp4",
             "caption": "생머리",
             "group": "헤어",
+            "breakAfter": [
+              "헤어"
+            ],
             "ar": 1.25
           },
           {
@@ -193,31 +196,31 @@
             "src": "images/head/XY1.mp4",
             "caption": "XY",
             "group": "베이직",
-            "ar": 1,
             "breakAfter": [
               "베이직"
-            ]
+            ],
+            "ar": 1
           },
           {
             "src": "images/head/XY2.mp4",
             "caption": "XY",
             "group": "베이직",
-            "page": 2,
-            "ar": 1,
             "breakAfter": [
               "베이직"
-            ]
+            ],
+            "page": 2,
+            "ar": 1
           },
           {
             "src": "images/head/XY3.mp4",
             "caption": "XY",
             "group": "베이직",
-            "page": 3,
-            "ar": 1,
-            "credit": "I: 멩긴님",
             "breakAfter": [
               "베이직"
-            ]
+            ],
+            "page": 3,
+            "ar": 1,
+            "credit": "I: 멩긴님"
           },
           {
             "src": "images/head/X1.mp4",
@@ -305,6 +308,9 @@
             "src": "images/head/AEIOUx.mp4",
             "caption": "아에이오우\n[[(V Bridger 미추가)]]",
             "group": "V Bridger",
+            "breakAfter": [
+              "V Bridger"
+            ],
             "lb": "images/head/AEIOU-pair.mp4",
             "lbCap": "V Bridger O · V Bridger X",
             "lbZoom": 0.375,
@@ -318,10 +324,7 @@
                 0.7551
               ]
             ],
-            "ar": 1,
-            "breakAfter": [
-              "V Bridger"
-            ]
+            "ar": 1
           },
           {
             "src": "images/head/V-Chewing1.mp4",
@@ -386,12 +389,12 @@
             "src": "images/body/BXYZ-Q1.mp4",
             "caption": "XYZ",
             "group": "퀄리티업",
-            "ar": 1.8278,
-            "cmp": "images/body/BXYZ1.mp4",
-            "cmpLabel": "베이직",
             "breakAfter": [
               "퀄리티업"
-            ]
+            ],
+            "ar": 1.8278,
+            "cmp": "images/body/BXYZ1.mp4",
+            "cmpLabel": "베이직"
           },
           {
             "src": "images/body/BX-Q1.mp4",
@@ -422,24 +425,24 @@
             "src": "images/body/BXYZ1.mp4",
             "caption": "XYZ",
             "group": "베이직",
+            "breakAfter": [
+              "베이직"
+            ],
             "box": 1.8278,
             "ar": 1.9042,
             "cmp": "images/body/BXYZ-Q1.mp4",
-            "cmpLabel": "퀄리티업",
-            "breakAfter": [
-              "베이직"
-            ]
+            "cmpLabel": "퀄리티업"
           },
           {
             "src": "images/body/BXYZ2.mp4",
             "caption": "XYZ",
             "group": "베이직",
-            "page": 2,
-            "box": 1.8278,
-            "ar": 2.2,
             "breakAfter": [
               "베이직"
-            ]
+            ],
+            "page": 2,
+            "box": 1.8278,
+            "ar": 2.2
           },
           {
             "src": "images/body/BX1.mp4",
