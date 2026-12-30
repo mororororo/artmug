@@ -193,14 +193,20 @@
             "src": "images/head/XY1.mp4",
             "caption": "XY",
             "group": "베이직",
-            "ar": 1
+            "ar": 1,
+            "breakAfter": [
+              "베이직"
+            ]
           },
           {
             "src": "images/head/XY2.mp4",
             "caption": "XY",
             "group": "베이직",
             "page": 2,
-            "ar": 1
+            "ar": 1,
+            "breakAfter": [
+              "베이직"
+            ]
           },
           {
             "src": "images/head/XY3.mp4",
@@ -208,7 +214,10 @@
             "group": "베이직",
             "page": 3,
             "ar": 1,
-            "credit": "I: 멩긴님"
+            "credit": "I: 멩긴님",
+            "breakAfter": [
+              "베이직"
+            ]
           },
           {
             "src": "images/head/X1.mp4",
@@ -309,7 +318,10 @@
                 0.7551
               ]
             ],
-            "ar": 1
+            "ar": 1,
+            "breakAfter": [
+              "V Bridger"
+            ]
           },
           {
             "src": "images/head/V-Chewing1.mp4",
@@ -358,13 +370,6 @@
           "V Bridger"
         ],
         "name": "HEAD",
-        "perRow": {
-          "V Bridger": [
-            2,
-            3,
-            1
-          ]
-        },
         "subs": [
           "퀄리티업",
           "베이직",
@@ -383,7 +388,10 @@
             "group": "퀄리티업",
             "ar": 1.8278,
             "cmp": "images/body/BXYZ1.mp4",
-            "cmpLabel": "베이직"
+            "cmpLabel": "베이직",
+            "breakAfter": [
+              "퀄리티업"
+            ]
           },
           {
             "src": "images/body/BX-Q1.mp4",
@@ -417,7 +425,10 @@
             "box": 1.8278,
             "ar": 1.9042,
             "cmp": "images/body/BXYZ-Q1.mp4",
-            "cmpLabel": "퀄리티업"
+            "cmpLabel": "퀄리티업",
+            "breakAfter": [
+              "베이직"
+            ]
           },
           {
             "src": "images/body/BXYZ2.mp4",
@@ -425,7 +436,10 @@
             "group": "베이직",
             "page": 2,
             "box": 1.8278,
-            "ar": 2.2
+            "ar": 2.2,
+            "breakAfter": [
+              "베이직"
+            ]
           },
           {
             "src": "images/body/BX1.mp4",

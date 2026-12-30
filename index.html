@@ -1101,13 +1101,6 @@ a.g-tag{cursor:pointer;transition:color .2s}
 .ggrid.c3 .gcap{margin-top:7px}
 /* HEAD 베이직 · BODY 퀄리티업 : XY · XYZ 첫 줄 가운데, X·Y·Z 둘째 줄 (모바일도 3칸 유지) */
 .ggrid.gsplit{grid-template-columns:repeat(3,minmax(0,1fr))}
-/* 윗줄(XYZ · XY · 아에이오우) : 3칸과 같은 폭으로 한 줄에 가운데 정렬 (1개는 가운데, 2개는 나란히 가운데, 3개는 꽉 채움) */
-.ggrid.gsolo{grid-template-columns:repeat(6,minmax(0,1fr))}
-.ggrid.gsolo>li{grid-column:auto/span 2}
-.ggrid.gsolo>li:first-child:nth-last-child(1){grid-column:3/span 2}
-.ggrid.gsolo>li:first-child:nth-last-child(2){grid-column:2/span 2}
-.ggrid.gsolo+.ggrid.gsplit{margin-top:20px;padding-top:0!important}
-@media (max-width:760px){.ggrid.gsolo+.ggrid.gsplit{margin-top:14px}}
 /* HEAD · BODY 움짤 1.1배 : 칸 200 → 220px (3칸 + 사이 29.5px ×2 = 719px, 720px 안) */
 @media (min-width:761px){.ggrid.c3{grid-template-columns:repeat(3,minmax(0,220px))}}
 /* 가격 카드 : 위 여백 +1.5px, 타입명 ~ 가격 간격 절반 (할인 카드는 타입명 ~ 할인 전 가격 간격 1.5배) */
@@ -2345,13 +2338,33 @@ video.glazy.ok{opacity:1}
       }
     }
     var mob = !!(window.matchMedia && matchMedia('(max-width:760px)').matches), cur0 = gi;
+    function hasBreak(it, group) {
+      return Array.isArray(it.breakAfter) && it.breakAfter.indexOf(group) >= 0;
+    }
+    var manualGroup = groups[gi] || '';
+    var manual = items.some(function(it){
+      return (!filt || gs(it).indexOf(manualGroup) >= 0) && hasBreak(it, manualGroup);
+    });
     function cells(from, to) {
-      /* 3칸 묶음에 'XYZ' · 'XY' · '아에이오우' 움짤이 있으면 첫 줄 가운데에 따로, 나머지(X·Y·Z 등)는 둘째 줄부터 */
-      var idx = [], solo = [], rest = [];
+      var idx = [];
       for (var q = from; q < to; q++) idx.push(q);
-      /* 모바일 : 퀄리티업 · 베이직이 아닌 소메뉴(와 EXPRESSION)는 한 줄에 2개씩 (줄 개수 지정 · 윗줄 따로 빼기 없이) */
+      /* 모바일 : 퀄리티업 · 베이직이 아닌 소메뉴(와 EXPRESSION)는 한 줄에 2개씩 (직접 지정한 줄바꿈 유지) */
       var curG = groups.length ? groups[filt ? cur0 : gi] : '';
-      if (mob && (filt || !/^(퀄리티업|베이직)$/.test(curG))) return ul(idx, ' m2');
+      var mobilePair = mob && (filt || !/^(퀄리티업|베이직)$/.test(curG));
+      if (manual) {
+        var parts = [], chunk = [], classes = ' gsplit grow' + (mobilePair ? ' m2' : '');
+        idx.forEach(function(i){
+          if (filt && gs(items[i]).indexOf(manualGroup) < 0) return;
+          chunk.push(i);
+          if (hasBreak(items[i], manualGroup)) {
+            parts.push(ul(chunk, classes + (!parts.length && chunk.length === 1 && !mobilePair ? ' gsolo' : '')));
+            chunk = [];
+          }
+        });
+        if (chunk.length) parts.push(ul(chunk, classes));
+        return parts.join('');
+      }
+      if (mobilePair) return ul(idx, ' m2');
       /* 소메뉴별 한 줄 개수 (탭 설정 perRow, 각 줄 가운데)
          숫자 { "V Bridger": 2 } → 2 · 2 · 2 … / 목록 { "V Bridger": [2, 3, 1] } → 2 · 3 · 1 (남으면 마지막 개수로 반복) */
       var per = !filt && groups.length && cat && cat.perRow ? cat.perRow[groups[gi]] : null;
@@ -2361,8 +2374,6 @@ video.glazy.ok{opacity:1}
         while (r0 < idx.length) { var nn = per[Math.min(rk++, per.length - 1)]; out += ul(idx.slice(r0, r0 + nn), ' gsplit grow'); r0 += nn; }
         return out;
       }
-      if ((cols || 3) === 3) idx.forEach(function (i) { (/^\s*(xyz?|아에이오우)\s*$/i.test(items[i].caption || '') ? solo : rest).push(i); });
-      if (solo.length && rest.length) return ul(solo, ' gsplit gsolo') + ul(rest, ' gsplit');
       return ul(idx, '');
     }
     function ul(idx, extra) {
@@ -2485,7 +2496,9 @@ video.glazy.ok{opacity:1}
     each(root.querySelectorAll('.gsub button'), function (b) {
       b.addEventListener('click', function () {
         cat._gi = +b.getAttribute('data-g');
-        if (filt) show(cat._gi); else GifGrid(root, list, cols, cat);
+        var custom = items.some(function(it){return hasBreak(it, groups[cat._gi]);});
+        if (filt && !manual && !custom) show(cat._gi);
+        else GifGrid(root, list, cols, cat);
       });
     });
     each(root.querySelectorAll('.gimg'), function (b) {
