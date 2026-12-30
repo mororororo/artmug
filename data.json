@@ -178,6 +178,18 @@
             "ar": 1.25
           },
           {
+            "src": "images/head/hair-short1.mp4",
+            "caption": "단발",
+            "group": "헤어",
+            "ar": 1.25
+          },
+          {
+            "src": "images/head/hair-ponytail1.mp4",
+            "caption": "묶은머리",
+            "group": "헤어",
+            "ar": 1.25
+          },
+          {
             "src": "images/head/XY1.mp4",
             "caption": "XY",
             "group": "베이직",
