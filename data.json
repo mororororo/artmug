@@ -166,21 +166,6 @@
         "cols": 3,
         "items": [
           {
-            "src": "images/head/hair-long2.mp4",
-            "caption": "펌헤어",
-            "group": "헤어",
-            "ar": 1.25
-          },
-          {
-            "src": "images/head/hair-long1.mp4",
-            "caption": "생머리",
-            "group": "헤어",
-            "breakAfter": [
-              "헤어"
-            ],
-            "ar": 1.25
-          },
-          {
             "src": "images/head/hair-short1.mp4",
             "caption": "단발",
             "group": "헤어",
@@ -189,6 +174,21 @@
           {
             "src": "images/head/hair-ponytail1.mp4",
             "caption": "묶은머리",
+            "group": "헤어",
+            "breakAfter": [
+              "헤어"
+            ],
+            "ar": 1.25
+          },
+          {
+            "src": "images/head/hair-long2.mp4",
+            "caption": "펌헤어",
+            "group": "헤어",
+            "ar": 1.25
+          },
+          {
+            "src": "images/head/hair-long1.mp4",
+            "caption": "생머리",
             "group": "헤어",
             "ar": 1.25
           },
