@@ -116,7 +116,17 @@
         "name": "VTUBER"
       },
       {
-        "items": [],
+        "items": [
+          {
+            "src": "images/illust/p-mye05apxnxwe.webp",
+            "alt": "",
+            "nick": "유시오님",
+            "platforms": [
+              "치지직"
+            ],
+            "link": "https://chzzk.naver.com/9867ac4add421b5b1c198911fa766ed5"
+          }
+        ],
         "name": "SHEET",
         "wide": true
       },
